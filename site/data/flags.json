@@ -1,4 +1,4 @@
-{"version":"b91602c10740","levels":[
+{"version":"7518b50fb0de","levels":[
 {"name":"Flag spotter","points":10,"items":[
 {"id":"us","name":"United States","look":"star","clue":"It has one star for each of its 50 states.","fact":"The 13 stripes stand for the first 13 colonies."},
 {"id":"gb","name":"United Kingdom","look":"cross","clue":"London is the capital, and the flag is nicknamed the Union Jack.","fact":"The flag combines three crosses, for Saint George, Saint Andrew and Saint Patrick."},
@@ -39,7 +39,10 @@
 {"id":"vn","name":"Vietnam","look":"star","clue":"Its capital is Hanoi.","fact":"The points of the star stand for groups of people, such as farmers and workers."},
 {"id":"ke","name":"Kenya","look":"stripes","clue":"Many champion long-distance runners come from here.","fact":"The middle shows a Maasai shield and two spears."},
 {"id":"cl","name":"Chile","look":"star","clue":"This long, thin country runs down the edge of South America.","fact":"The flag is nicknamed the Lone Star."},
-{"id":"np","name":"Nepal","look":"badge","clue":"Mount Everest stands on its border.","fact":"This is the only national flag that is not a rectangle or a square."}
+{"id":"np","name":"Nepal","look":"badge","clue":"Mount Everest stands on its border.","fact":"This is the only national flag that is not a rectangle or a square."},
+{"id":"ru","name":"Russia","look":"other","clue":"Its capital is Moscow.","fact":"About 146 million people live in this country.","file":"pictures/flags/ru.svg"},
+{"id":"al","name":"Albania","look":"other","clue":"Its capital is Tirana.","fact":"About 3 million people live in this country.","file":"pictures/flags/al.svg"},
+{"id":"il","name":"Israel","look":"other","clue":"Its capital is Jerusalem.","fact":"About 10 million people live in this country.","file":"pictures/flags/il.svg"}
 ]},
 {"name":"Flag expert","points":40,"items":[
 {"id":"at","name":"Austria","look":"stripes","clue":"Mozart was born here.","fact":"This is one of the oldest flag designs in the world."},

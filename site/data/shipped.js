@@ -1,7 +1,7 @@
 // Made by npm run data. Do not edit: change the .json files instead.
 var MG=window.MG||(window.MG={});
 MG.shipped={
-"capitals":{"version":"1bb6f95bea72","levels":[
+"capitals":{"version":"b896a6e26581","levels":[
 {"name":"Day tripper","points":10,"items":[
 {"id":"fr","land":"France","region":"eu","city":"Paris","clue":"You can climb the Eiffel Tower here.","fact":"The river Seine runs right through the city."},
 {"id":"gb","land":"the United Kingdom","region":"eu","city":"London","clue":"Big Ben rings in this city.","fact":"Its Underground, opened in 1863, was the first underground railway in the world."},
@@ -36,7 +36,10 @@ MG.shipped={
 {"id":"nl","land":"the Netherlands","region":"eu","city":"Amsterdam","clue":"This city has more than 100 kilometres of canals.","fact":"It has more bicycles than people."},
 {"id":"ke","land":"Kenya","region":"af","city":"Nairobi","clue":"This African city has a national park with lions right beside it.","fact":"Its name comes from Maasai words for \"cool water\"."},
 {"id":"pe","land":"Peru","region":"am","city":"Lima","clue":"A kind of bean has the same name.","fact":"It sits by the Pacific Ocean, and it hardly ever rains there."},
-{"id":"ua","land":"Ukraine","region":"eu","city":"Kyiv","clue":"It stands on the river Dnipro.","fact":"One of its metro stations is among the deepest in the world."}
+{"id":"ua","land":"Ukraine","region":"eu","city":"Kyiv","clue":"It stands on the river Dnipro.","fact":"One of its metro stations is among the deepest in the world."},
+{"id":"ru","land":"Russia","region":"eu","city":"Moscow","clue":"The name has 6 letters and starts with M.","fact":"About 13 million people live in this city."},
+{"id":"al","land":"Albania","region":"eu","city":"Tirana","clue":"The name has 6 letters and starts with T.","fact":"About 390,000 people live in this city."},
+{"id":"ir","land":"Iran","region":"as","city":"Tehran","clue":"The name has 6 letters and starts with T.","fact":"About 9 million people live in this city."}
 ]},
 {"name":"Trailblazer","points":40,"items":[
 {"id":"ch","land":"Switzerland","region":"eu","city":"Bern","clue":"It is not Zurich or Geneva. Bears are its symbol.","fact":"The famous scientist Einstein worked in an office here."},
@@ -177,7 +180,7 @@ MG.shipped={
 {"id":"hsbc","name":"HSBC","kind":"money","clue":"This is a big bank that began in Hong Kong and Shanghai.","fact":"Its name is four letters long, and two of them stand for Hong Kong and Shanghai."}
 ]}
 ]},
-"flags":{"version":"b91602c10740","levels":[
+"flags":{"version":"7518b50fb0de","levels":[
 {"name":"Flag spotter","points":10,"items":[
 {"id":"us","name":"United States","look":"star","clue":"It has one star for each of its 50 states.","fact":"The 13 stripes stand for the first 13 colonies."},
 {"id":"gb","name":"United Kingdom","look":"cross","clue":"London is the capital, and the flag is nicknamed the Union Jack.","fact":"The flag combines three crosses, for Saint George, Saint Andrew and Saint Patrick."},
@@ -218,7 +221,10 @@ MG.shipped={
 {"id":"vn","name":"Vietnam","look":"star","clue":"Its capital is Hanoi.","fact":"The points of the star stand for groups of people, such as farmers and workers."},
 {"id":"ke","name":"Kenya","look":"stripes","clue":"Many champion long-distance runners come from here.","fact":"The middle shows a Maasai shield and two spears."},
 {"id":"cl","name":"Chile","look":"star","clue":"This long, thin country runs down the edge of South America.","fact":"The flag is nicknamed the Lone Star."},
-{"id":"np","name":"Nepal","look":"badge","clue":"Mount Everest stands on its border.","fact":"This is the only national flag that is not a rectangle or a square."}
+{"id":"np","name":"Nepal","look":"badge","clue":"Mount Everest stands on its border.","fact":"This is the only national flag that is not a rectangle or a square."},
+{"id":"ru","name":"Russia","look":"other","clue":"Its capital is Moscow.","fact":"About 146 million people live in this country.","file":"pictures/flags/ru.svg"},
+{"id":"al","name":"Albania","look":"other","clue":"Its capital is Tirana.","fact":"About 3 million people live in this country.","file":"pictures/flags/al.svg"},
+{"id":"il","name":"Israel","look":"other","clue":"Its capital is Jerusalem.","fact":"About 10 million people live in this country.","file":"pictures/flags/il.svg"}
 ]},
 {"name":"Flag expert","points":40,"items":[
 {"id":"at","name":"Austria","look":"stripes","clue":"Mozart was born here.","fact":"This is one of the oldest flag designs in the world."},
@@ -311,16 +317,16 @@ MG.shipped={
 {"id":"Montana","state":"Montana","region":"we","city":"Helena","clue":"It began as a gold mining camp called Last Chance Gulch.","fact":"Its main street is still called Last Chance Gulch."}
 ]}
 ]},
-"where-am-i":{"version":"bd178cce2192","levels":[
+"where-am-i":{"version":"f6d671b95c82","levels":[
 {"name":"Sightseer","points":10,"items":[
-{"id":"paris","place":"Paris","land":"France","region":"eu","see":"the Eiffel Tower","clue":"This tall iron tower is in a city famous for croissants.","fact":"The Eiffel Tower grows a little on hot days, because metal stretches when it warms up.","sky":"dawn","ground":"plaza","back":"houses","props":["tree","person","person"]},
-{"id":"newyork","place":"New York","land":"USA","region":"na","see":"the Statue of Liberty","clue":"The green lady with a torch lives here.","fact":"The Statue of Liberty was once shiny brown, like a penny. It slowly turned green.","sky":"day","ground":"water","back":"none","props":["boat","gull","sail"]},
+{"id":"paris","place":"Paris","land":"France","region":"eu","see":"the Eiffel Tower","clue":"This tall iron tower is in a city famous for croissants.","fact":"The Eiffel Tower grows a little on hot days, because metal stretches when it warms up.","sky":"dawn","ground":"plaza","back":"houses","props":["tree","person","person"],"photos":[{"file":"pictures/places/paris.jpg","credit":"Photo: Benh LIEU SONG, Public domain","source":"https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"}]},
+{"id":"newyork","place":"New York","land":"USA","region":"na","see":"the Statue of Liberty","clue":"The green lady with a torch lives here.","fact":"The Statue of Liberty was once shiny brown, like a penny. It slowly turned green.","sky":"day","ground":"water","back":"none","props":["boat","gull","sail"],"photos":[{"file":"pictures/places/newyork.jpg","credit":"Photo: Christian David, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_and_a_sightseeing_boat,_Liberty_Island,_New_York.jpg"}]},
 {"id":"giza","place":"Giza","land":"Egypt","region":"af","see":"the Pyramids of Giza","clue":"Pharaohs were buried in these giant stone triangles.","fact":"The Great Pyramid is about 4,500 years old.","sky":"sunset","ground":"sand","back":"dunes","props":["camel","camel","palm"]},
-{"id":"london","place":"London","land":"England","region":"eu","see":"Big Ben","clue":"Look for red buses with an upstairs.","fact":"Big Ben is really the nickname of the big bell inside the clock tower.","sky":"day","ground":"plaza","back":"houses","props":["bus","person","tree"]},
+{"id":"london","place":"London","land":"England","region":"eu","see":"Big Ben","clue":"Look for red buses with an upstairs.","fact":"Big Ben is really the nickname of the big bell inside the clock tower.","sky":"day","ground":"plaza","back":"houses","props":["bus","person","tree"],"photos":[{"file":"pictures/places/london.jpg","credit":"Photo: Christian David, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg"}]},
 {"id":"sanfrancisco","place":"San Francisco","land":"USA","region":"na","see":"the Golden Gate Bridge","clue":"This foggy city in California has a long orange bridge.","fact":"The bridge colour is called International Orange. It helps ships see it in fog.","sky":"day","ground":"water","back":"hills","props":["sail","gull","boat"]},
 {"id":"greatwall","place":"The Great Wall","land":"China","region":"as","see":"the Great Wall","clue":"Wild pandas live only in this country.","fact":"All the parts of the Great Wall together are thousands of miles long.","sky":"day","ground":"grass","back":"hills","props":["panda","bamboo","bamboo"]},
-{"id":"tajmahal","place":"Agra","land":"India","region":"as","see":"the Taj Mahal","clue":"An emperor built this white palace-like tomb for his wife.","fact":"The white marble of the Taj Mahal can look pink at sunrise.","sky":"dawn","ground":"grass","back":"none","props":["elephant","cypress","cypress"]},
-{"id":"sydney","place":"Sydney","land":"Australia","region":"oc","see":"the Sydney Opera House","clue":"Kangaroos live in this country.","fact":"The Opera House roof is covered in more than one million tiles.","sky":"day","ground":"water","back":"skyline","props":["kangaroo","gull","boat"]},
+{"id":"tajmahal","place":"Agra","land":"India","region":"as","see":"the Taj Mahal","clue":"An emperor built this white palace-like tomb for his wife.","fact":"The white marble of the Taj Mahal can look pink at sunrise.","sky":"dawn","ground":"grass","back":"none","props":["elephant","cypress","cypress"],"photos":[{"file":"pictures/places/tajmahal.jpg","credit":"Photo: Taj_Mahal,_Agra,_India_edit2.jpg : Yann ; edited by King of , CC BY-SA 3.0","source":"https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit3.jpg"}]},
+{"id":"sydney","place":"Sydney","land":"Australia","region":"oc","see":"the Sydney Opera House","clue":"Kangaroos live in this country.","fact":"The Opera House roof is covered in more than one million tiles.","sky":"day","ground":"water","back":"skyline","props":["kangaroo","gull","boat"],"photos":[{"file":"pictures/places/sydney.jpg","credit":"Photo: No machine-readable author provided. Roybb95~commonswiki ass, CC BY-SA 3.0","source":"https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_Sails.jpg"}]},
 {"id":"pisa","place":"Pisa","land":"Italy","region":"eu","see":"the Leaning Tower","clue":"Oops! This tower is tipping over.","fact":"The tower began to lean while it was still being built, because the ground was too soft.","sky":"day","ground":"grass","back":"hills","props":["cypress","person","tree"]},
 {"id":"fuji","place":"Mount Fuji","land":"Japan","region":"as","see":"Mount Fuji","clue":"Sushi comes from this country.","fact":"Mount Fuji is a volcano, and the tallest mountain in Japan.","sky":"dawn","ground":"grass","back":"none","props":["blossom","person","blossom"]}
 ]},
@@ -346,7 +352,10 @@ MG.shipped={
 {"id":"antarctica","place":"Antarctica","land":"the South Pole","region":"an","see":"Antarctica","clue":"It is so cold here that no country owns it and nobody lives here for good.","fact":"Penguins live here, but polar bears do not. They live at the other end of the world.","sky":"cold","ground":"snow","back":"none","props":["penguin","penguin","penguin"]},
 {"id":"hawaii","place":"Hawaii","land":"USA","region":"oc","see":"a Hawaiian volcano","clue":"These volcano islands in the Pacific are famous for surfing.","fact":"Lava that reaches the sea cools down and makes the island bigger.","sky":"sunset","ground":"water","back":"none","props":["palm","gull","sail"]},
 {"id":"neuschwanstein","place":"Neuschwanstein","land":"Germany","region":"eu","see":"Neuschwanstein Castle","clue":"A king built this fairy-tale castle in Bavaria.","fact":"The king who built it lived there for less than six months.","sky":"day","ground":"grass","back":"peaks","props":["pine","cow","pine"]},
-{"id":"istanbul","place":"Istanbul","land":"Turkey","region":"eu","see":"the domes of Istanbul","clue":"This city sits on two continents at once.","fact":"You can take a ferry from Europe to Asia here in about 20 minutes.","sky":"dawn","ground":"water","back":"houses","props":["boat","gull","tram"]}
+{"id":"istanbul","place":"Istanbul","land":"Turkey","region":"eu","see":"the domes of Istanbul","clue":"This city sits on two continents at once.","fact":"You can take a ferry from Europe to Asia here in about 20 minutes.","sky":"dawn","ground":"water","back":"houses","props":["boat","gull","tram"]},
+{"id":"wq5513","place":"Lake Baikal","land":"Russia","region":"eu","see":"Lake Baikal","clue":"This place is in Europe. The name has 10 letters and starts with L.","fact":"This is a World Heritage Site, a place the whole world wants to look after.","drawn":false,"photos":[{"file":"pictures/places/wq5513.jpg","credit":"Photo: Jason Rogers, CC BY 2.0","source":"https://commons.wikimedia.org/wiki/File:Olkhon_Island_and_Lake_Baikal.jpg"}]},
+{"id":"wq22647","place":"Troy","land":"Turkey","region":"as","see":"Troy","clue":"This place is in Asia. The name has 4 letters and starts with T.","fact":"This is a World Heritage Site, a place the whole world wants to look after.","drawn":false,"photos":[{"file":"pictures/places/wq22647.jpg","credit":"Photo: CherryX, CC BY-SA 3.0","source":"https://commons.wikimedia.org/wiki/File:Walls_of_Troy_(2).jpg"}]},
+{"id":"wq80344","place":"Mount Olympus","land":"Greece","region":"eu","see":"Mount Olympus","clue":"This place is in Europe. The name has 12 letters and starts with M.","fact":"This is a World Heritage Site, a place the whole world wants to look after.","drawn":false,"photos":[{"file":"pictures/places/wq80344.jpg","credit":"Photo: kallerna, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Mt_Olympus_aerial_2.jpg"}]}
 ]},
 {"name":"Adventurer","points":40,"items":[
 {"id":"santorini","place":"Santorini","land":"Greece","region":"eu","see":"the blue domes of Santorini","clue":"White houses and blue domes sit on the edge of an old volcano.","fact":"The curved shape of the island is the rim of a giant volcano.","sky":"day","ground":"water","back":"sea","props":["sail","gull","boat"]},

@@ -1,4 +1,4 @@
-{"version":"1bb6f95bea72","levels":[
+{"version":"b896a6e26581","levels":[
 {"name":"Day tripper","points":10,"items":[
 {"id":"fr","land":"France","region":"eu","city":"Paris","clue":"You can climb the Eiffel Tower here.","fact":"The river Seine runs right through the city."},
 {"id":"gb","land":"the United Kingdom","region":"eu","city":"London","clue":"Big Ben rings in this city.","fact":"Its Underground, opened in 1863, was the first underground railway in the world."},
@@ -33,7 +33,10 @@
 {"id":"nl","land":"the Netherlands","region":"eu","city":"Amsterdam","clue":"This city has more than 100 kilometres of canals.","fact":"It has more bicycles than people."},
 {"id":"ke","land":"Kenya","region":"af","city":"Nairobi","clue":"This African city has a national park with lions right beside it.","fact":"Its name comes from Maasai words for \"cool water\"."},
 {"id":"pe","land":"Peru","region":"am","city":"Lima","clue":"A kind of bean has the same name.","fact":"It sits by the Pacific Ocean, and it hardly ever rains there."},
-{"id":"ua","land":"Ukraine","region":"eu","city":"Kyiv","clue":"It stands on the river Dnipro.","fact":"One of its metro stations is among the deepest in the world."}
+{"id":"ua","land":"Ukraine","region":"eu","city":"Kyiv","clue":"It stands on the river Dnipro.","fact":"One of its metro stations is among the deepest in the world."},
+{"id":"ru","land":"Russia","region":"eu","city":"Moscow","clue":"The name has 6 letters and starts with M.","fact":"About 13 million people live in this city."},
+{"id":"al","land":"Albania","region":"eu","city":"Tirana","clue":"The name has 6 letters and starts with T.","fact":"About 390,000 people live in this city."},
+{"id":"ir","land":"Iran","region":"as","city":"Tehran","clue":"The name has 6 letters and starts with T.","fact":"About 9 million people live in this city."}
 ]},
 {"name":"Trailblazer","points":40,"items":[
 {"id":"ch","land":"Switzerland","region":"eu","city":"Bern","clue":"It is not Zurich or Geneva. Bears are its symbol.","fact":"The famous scientist Einstein worked in an office here."},
