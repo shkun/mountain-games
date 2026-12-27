@@ -1,0 +1,59 @@
+// Plays the app in Chromium. Run with: npm run test:browser
+const test=require('node:test'),assert=require('node:assert'),open=require('./helper')(test,8123);
+test('arrows reach every button on the home page, and OK opens a game',async()=>{
+  const a=await open();assert.equal(await a.focus(),'g-where-am-i');
+  const ids=await a.page.evaluate(()=>[...document.querySelectorAll('#home button')].filter(b=>b.offsetParent).map(b=>b.id)),seen=new Set(['g-where-am-i']),queue=['g-where-am-i'];
+  while(queue.length){const from=queue.shift();for(const k of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight']){await a.page.focus('#'+from);await a.page.keyboard.press(k);const to=await a.focus();if(!seen.has(to)){seen.add(to);queue.push(to)}}}
+  assert.deepEqual([...seen].sort(),ids.sort());
+  await a.page.focus('#g-flags');await a.key('Enter');await a.page.waitForSelector('#go');await a.close();
+});
+test('OK and Back work with the key codes different TVs send',async()=>{
+  const a=await open();await a.start('flags');
+  for(const code of [461,10009,166,27,8]){
+    const send=()=>a.page.evaluate(c=>document.dispatchEvent(new KeyboardEvent('keydown',{keyCode:c,which:c,bubbles:true,cancelable:true})),code);
+    await send();assert.equal(await a.text('h2'),'Menu',String(code));await a.wait(500);await send();assert.notEqual(await a.text('h2'),'Menu',String(code));await a.wait(500);
+  }
+  await a.close();
+});
+test('a resting mouse pointer does not steal the highlight',async()=>{
+  const a=await open({players:1});await a.start('states');const box=await a.page.locator('#menu').boundingBox();
+  await a.page.mouse.move(box.x+20,box.y+10);await a.page.focus('#go');await a.key('Enter');await a.wait(800);assert.equal(await a.focus(),'o0');await a.close();
+});
+test('points, clue and second try',async()=>{
+  const a=await open({players:2});await a.start('capitals');await a.key('Enter');await a.wait(1700);
+  await a.answer(false);assert.match(await a.text('#talk'),/^Good try! Clue: /);await a.answer(true);assert.equal(await a.text('h2'),'+5 points for Player 1');
+  await a.wait(600);await a.key('Enter');await a.wait(1700);await a.answer(true);assert.equal(await a.text('h2'),'+10 points for Player 2');await a.close();
+});
+test('the timer gives a clue, then the answer, and waits while the menu is open',async()=>{
+  const a=await open({players:1});await a.start('states');await a.key('Enter');await a.wait(5000);await a.key('Escape');await a.wait(60000);await a.key('Escape');
+  assert.equal(await a.text('h2'),'Question 1 of 25');await a.wait(26500);assert.match(await a.text('#talk'),/^Time's up! Clue: /);await a.wait(16500);assert.equal(await a.text('h2'),'No points this time');await a.close();
+});
+test('the timer can be switched off',async()=>{
+  const a=await open({players:1,timer:false});await a.start('states');await a.key('Enter');await a.wait(90000);assert.equal(await a.text('h2'),'Question 1 of 25');assert.equal(await a.page.isVisible('#timer'),false);await a.close();
+});
+test('an unfinished game comes back after a reload, with the same question and picture',async()=>{
+  const a=await open({players:3});await a.start('where-am-i');await a.key('Enter');await a.wait(1700);await a.answer(true);await a.wait(600);await a.key('Enter');await a.wait(1700);
+  const before=await a.game();await a.page.reload();assert.equal(await a.focus(),'resume');await a.key('Enter');await a.page.waitForSelector('#o0');
+  const after=await a.game();['i','order','opts','look','players','pts'].forEach(k=>assert.deepEqual(after[k],before[k],k));assert.equal(await a.text('h2'),'Question 2 of 45');await a.close();
+});
+test('a damaged saved game is cleared, not opened',async()=>{
+  const a=await open(null,JSON.stringify({game:'flags',players:2,phase:'play',i:3,order:[[0,1]],opts:[],miss:[],pts:[]}));
+  await a.page.click('#resume');await a.wait(100);await a.page.waitForFunction(()=>/no longer fits/.test(document.getElementById('note').textContent));assert.equal(await a.game(),null);await a.close();
+});
+test('music starts after a press, switches off, and stays off after a reload',async()=>{
+  const a=await open(),playing=()=>a.page.evaluate(()=>MG.sound.isPlaying());assert.equal(await playing(),false);
+  await a.key('ArrowDown','ArrowDown');await a.page.click('#n-3');assert.equal(await playing(),true);await a.page.click('#music');assert.equal(await playing(),false);assert.equal(await a.text('#music'),'Music: off');
+  await a.page.reload();await a.page.click('#n-2');assert.equal(await playing(),false);await a.close();
+});
+test('a game that cannot load says so, and opens on the next try',async()=>{
+  const a=await open();await a.page.route('**/cars/game.js',r=>r.abort());await a.page.click('#g-cars');await a.page.waitForFunction(()=>/didn't open/.test(document.getElementById('note').textContent));
+  await a.page.unroute('**/cars/game.js');await a.start('cars');await a.close();
+});
+test('a picture that comes up again is a different version',async()=>{
+  const a=await open({players:1});const looks=[];
+  for(let n=0;n<2;n++){await a.start('where-am-i');await a.key('Enter');await a.wait(900);const s=await a.game();looks.push(await a.page.evaluate(()=>JSON.parse(localStorage['mountain-games:looks'])['where-am-i']));if(n==0){
+    // Mark every place as seen in this version, so whichever comes next must differ from it.
+    await a.page.evaluate(v=>{const all={};MG.list;LEVELS.forEach(l=>l.places.forEach(p=>{all[p.id]=v}));localStorage['mountain-games:looks']=JSON.stringify({'where-am-i':all})},s.look);looks[0]=s.look;await a.key('Escape');await a.page.click('#home2');await a.wait(400)}
+    else assert.notEqual(s.look,looks[0])}
+  await a.close();
+});

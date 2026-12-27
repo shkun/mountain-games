@@ -61,12 +61,14 @@ Q('Montana','we','Helena','It began as a gold mining camp called Last Chance Gul
 const paths={},boxes={};
 // The middle and size of a state, read from its outline, so that tiny states can get a ring around them.
 const box=n=>{if(!boxes[n]){const v=US_MAP[n].match(/-?[\d.]+/g).map(Number),x=v.filter((_,i)=>i%2==0),y=v.filter((_,i)=>i%2);const a=Math.min.apply(null,x),b=Math.max.apply(null,x),c=Math.min.apply(null,y),d=Math.max.apply(null,y);boxes[n]={x:(a+b)/2,y:(c+d)/2,size:Math.max(b-a,d-c)}}return boxes[n]};
-function draw(ctx,p){
+// Two versions: the whole country, or a close-up of the state and its neighbours.
+function draw(ctx,p,t,option,i,look){
   ctx.fillStyle='#5fb0e6';ctx.fillRect(0,0,1280,720);
-  ctx.save();ctx.translate(191,8);ctx.scale(.92,.92);ctx.lineJoin='round';
-  const paint=(n,f)=>{const s=paths[n]||(paths[n]=new Path2D(US_MAP[n]));ctx.fillStyle=f;ctx.fill(s);ctx.strokeStyle='#3b1a50';ctx.lineWidth=1.5;ctx.stroke(s)};
-  Object.keys(US_MAP).forEach(n=>{if(n!=p.state)paint(n,'#fff3d6')});paint(p.state,'#ff5b45');
-  const b=box(p.state);if(b.size<75){ctx.strokeStyle='#c93420';ctx.lineWidth=7;ctx.beginPath();ctx.arc(b.x,b.y,b.size/2+20,0,7);ctx.stroke()}
+  const b=box(p.state),zoom=look==1?Math.min(4,300/b.size):.92;
+  ctx.save();if(look==1){ctx.fillStyle='#3f97a8';ctx.fillRect(0,0,1280,720);ctx.translate(640,285);ctx.scale(zoom,zoom);ctx.translate(-b.x,-b.y)}else{ctx.translate(191,8);ctx.scale(zoom,zoom)}ctx.lineJoin='round';
+  const paint=(n,f)=>{const s=paths[n]||(paths[n]=new Path2D(US_MAP[n]));ctx.fillStyle=f;ctx.fill(s);ctx.strokeStyle='#3b1a50';ctx.lineWidth=look==1?2.5/zoom:1.5;ctx.stroke(s)};
+  Object.keys(US_MAP).forEach(n=>{if(n!=p.state)paint(n,look==1?'#f3e3b3':'#fff3d6')});paint(p.state,look==1?'#7a3fa8':'#ff5b45');
+  if(look!=1&&b.size<75){ctx.strokeStyle='#c93420';ctx.lineWidth=7;ctx.beginPath();ctx.arc(b.x,b.y,b.size/2+20,0,7);ctx.stroke()}
   ctx.restore();
 }
 MG.define('states',{
@@ -78,6 +80,7 @@ MG.define('states',{
   ask:p=>'what is the capital of '+p.state+'?',
   answer:p=>p.city+', the capital of '+p.state,
   still:true,
+  looks:2,
   draw
 });
 })();

@@ -78,19 +78,19 @@ function show(focus){
 }
 // Games show either a drawing on the canvas or a picture file. The clock waits until the picture has arrived.
 function picture(){
-  const im=$('pic'),src=game.image&&(S.phase=='play'||S.phase=='yes')?game.image(item()):'';
+  const im=$('pic'),src=game.image&&(S.phase=='play'||S.phase=='yes')?game.image(item(),S.look||0):'';
   $('cv').hidden=!game.draw;$('pics').hidden=!src;if(!src){ready=true;shown='';return}
   if(src==shown)return;
   shown=src;ready=false;im.style.visibility='hidden';
   im.onload=()=>{ready=true;im.style.visibility='visible'};
   im.onerror=()=>{$('talk').textContent='The picture is taking a while. Check the internet connection.';setTimeout(()=>{if(shown==src)im.src=src+'?again='+Date.now()},2500)};
   im.src=src;
-  const n=S.order[S.i+1];if(n)new Image().src=game.image(R.itemAt(game,n)); // fetch the next one early
+  const n=S.order[S.i+1];if(n){const p=R.itemAt(game,n);for(let v=0;v<(game.looks||1);v++)new Image().src=game.image(p,v)} // fetch the next one early
 }
 function banner(html,color,ms){const b=$('banner');b.innerHTML=html;b.style.background=color;b.hidden=false;bannerUntil=Date.now()+ms}
 const hideBanner=()=>{$('banner').hidden=true};
 function levelUp(){S.phase='level';t=0;banner('Level '+(level()+1)+'<small>'+game.levels[level()].name+'</small>',PLUM,1e9);if(S.i)save();show()}
-function ask(){S.phase='play';S.miss=[];S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
+function ask(){S.phase='play';S.miss=[];S.look=R.nextLook(MG.store.look(S.game,item().id),game.looks,Math.random);if(game.looks)MG.store.saveLook(S.game,item().id,S.look);S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
 function reveal(wait){S.phase='yes';t=Math.max(t,17);lockUntil=Date.now()+wait;save();show()}
 function pick(k){
   if(S.phase!='play'||!S.opts[k]||S.miss.indexOf(k)>=0)return;
@@ -159,9 +159,9 @@ function frame(now){
   drawTimer(d);
   if(paused||!game.draw||S.phase=='level'||S.phase=='end')return;
   if($('banner').hidden)t+=Math.min(.1,d/1000)*1.15;
-  if(game.still){const now=S.game+S.order[S.i];if(now==drawn)return;drawn=now}else drawn=''; // a still picture is drawn once
+  if(game.still){const now=S.game+S.order[S.i]+'/'+S.look;if(now==drawn)return;drawn=now}else drawn=''; // a still picture is drawn once
   const s=SIZES[size],begun=performance.now();
-  ctx.setTransform(s[0]/1280,0,0,s[1]/720,0,0);game.draw(ctx,item(),t,S.option,S.i);
+  ctx.setTransform(s[0]/1280,0,0,s[1]/720,0,0);game.draw(ctx,item(),t,S.option,S.i,S.look||0);
   if(game.still)return;
   frames++;if(performance.now()-begun>28||d>70)slow++;
   if(frames==45){if(slow>22&&size<2){size++;$('cv').width=SIZES[size][0];$('cv').height=SIZES[size][1]}frames=slow=0}

@@ -18,10 +18,17 @@ const FLYERS={gull:1,toucan:1,balloon:1,fish:1,turtle:1},FLOATERS={boat:1,sail:1
 
 function pip(x,y,s,t){at(x,y+2*Math.sin(t*3),s,()=>{c.translate(-60,-114);curve([14,72],[[18,46,40,34,62,38],[82,42,88,58,84,76],[80,94,68,102,50,102],[34,102,10,92,4,82]],'#fff');curve([22,72],[[34,58,56,58,68,72],[60,90,36,94,22,72]],'#cfe3f2');curve([58,48],[[54,22,62,8,78,8],[94,8,100,22,94,32],[88,42,80,42,80,58]],'#fff');curve([88,16],[[120,30],[116,56,92,62,84,42]],'#ff8a1f');poly([[88,16],[120,30],[86,34]],'#ffb347');disc(80,20,4.500,'#3b1a50');curve([62,11],[[66,1,84,-1,90,8]],'#2f7fc4');line([[88,8],[100,11]],5,'#1f5a91')})}
 
-function drawScene(ctx,place,mode,t){
-  c=ctx;
+// Four versions of every place, so a landmark that comes up again looks different: as first drawn, at night with fireworks,
+// up close at another time of day, and from farther away in the rain with a rainbow. Places under the sea stay under the sea.
+const LOOKS=4,OTHER_SKY=[null,['night','dawn'],['sunset','day'],['cold','day']];
+const relook=(p,look)=>{const s=OTHER_SKY[look];return s?Object.assign({},p,{sky:p.sky=='sea'?'sea':p.sky==s[0]?s[1]:s[0],props:p.props.slice(look%p.props.length).concat(p.props.slice(0,look%p.props.length))}):p};
+const fireworks=(t,h)=>{for(let i=0;i<5;i++){const a=wrap(t*.45+i*.21,1),x=170+i*235+40*Math.sin(Math.floor(t*.45+i*.21)*2+i),y=h*(.2+.09*(i*2%5)),n=14;for(let j=0;j<n;j++){const q=j/n*6.283,r=24+100*smooth(a*1.300);line([[x+Math.cos(q)*r*.7,y+Math.sin(q)*r*.7],[x+Math.cos(q)*r,y+Math.sin(q)*r+20*a*a]],4,['rgba(255,208,47,','rgba(255,120,110,','rgba(140,220,255,'][i%3]+(1-a)+')')}}};
+const rainbow=h=>{['#ff6b5e','#ffab49','#ffe066','#8fd16f','#69b7ec','#a98be0'].forEach((f,i)=>{c.globalAlpha=.55;c.strokeStyle=f;c.lineWidth=15;c.beginPath();c.arc(640,h+70,470-i*15,Math.PI,0);c.stroke()});c.globalAlpha=1};
+function drawScene(ctx,scene,mode,t,look){
+  c=ctx;look=look||0;const place=relook(scene,look);
   const k=smooth(t/20),night=place.sky=='night',sea=place.sky=='sea';
   const cam={walk:{h:452,x:640+470*(1-k),s:.8+.28*k,v:20,bob:4*Math.sin(t*5)},bike:{h:440,x:640+190*(1-k),s:.36+.7*k,v:44,bob:2.500*Math.sin(t*9)},drone:{h:210+40*k,x:640-330*(1-k)+14*Math.sin(t*.7),s:.34+.66*k,v:24,bob:7*Math.sin(t*1.100)},train:{h:430,x:1450-830*k,s:1,v:120,bob:1.500*Math.sin(t*16)}}[mode];
+  if(look==2)cam.s*=1.220;if(look==3)cam.s*=.7;
   const h=cam.h,go=t*cam.v;
   c.save();c.translate(0,cam.bob);
   // sky
@@ -30,6 +37,7 @@ function drawScene(ctx,place,mode,t){
   else if(sea){for(let i=0;i<5;i++)poly([[i*300-40+30*Math.sin(t*.4+i),-20],[i*300+60+30*Math.sin(t*.4+i),-20],[i*300-60,h],[i*300-260,h]],'rgba(255,255,255,.07)');for(let i=0;i<26;i++)disc(wrap(i*97,1280)+6*Math.sin(t*2+i),h-wrap(t*46+i*67,h),3+i%4*2,'rgba(255,255,255,.35)')}
   else{disc(230,mode=='drone'?84:150,46,place.sky=='sunset'?'#fff0c4':'#fff7dc');for(let i=0;i<6;i++)cloud(wrap(i*290-go*.12,1740)-230,(mode=='drone'?34:66)+(i*53%110),.9+(i%3)*.35,'rgba(255,255,255,.82)')}
   BACK[place.back](h,go*.22,night);
+  if(look==1&&!sea)fireworks(t,h);if(look==3&&!sea)rainbow(h);
   // ground
   const G=GROUND[place.ground];rect(-20,h,1320,740-h,grad(h,720,G[0],G[1]));
   if(place.ground=='water'||place.ground=='salt'){c.fillStyle=place.ground=='water'?'rgba(255,255,255,.3)':'rgba(150,165,200,.35)';for(let i=0;i<56;i++){const y=h+6+(714-h)*((i*37%56)/56),q=(y-h)/(720-h);c.fillRect(wrap(i*211-go*(.4+q),1400)-90,y,26+70*q,1.500+2.500*q)}}
@@ -38,6 +46,7 @@ function drawScene(ctx,place,mode,t){
   // landmark
   const base=mode=='drone'?h+60+150*k:h+4;
   if(mode=='drone')oval(cam.x,base+4,430*cam.s,26*cam.s,'rgba(30,30,50,.12)');
+  if(look==1&&!sea){rect(-20,-20,1320,760,'rgba(16,22,64,.36)');const g=c.createRadialGradient(cam.x,base-120*cam.s,20,cam.x,base-120*cam.s,380*cam.s);g.addColorStop(0,'rgba(255,226,150,.6)');g.addColorStop(1,'rgba(255,226,150,0)');rect(-20,-20,1320,760,g)}
   at(cam.x,base,cam.s,()=>LM[place.id](t));
   // moving things in front
   const ps=mode=='drone'?.62:.98,py=mode=='drone'?base+66:h+92,wet=place.ground=='water';
@@ -45,7 +54,9 @@ function drawScene(ctx,place,mode,t){
     if(FLYERS[n])at(x,py-(mode=='drone'?-20:0)-30,ps*.8,()=>PROPS[n](t,i));
     else{const y=py+row*13+(mode=='drone'?row*22:0);if(wet&&!FLOATERS[n]){oval(x+8,y+3,86*ps,13*ps,n=='penguin'?'#e9dcc0':'#d9c08a')}else oval(x+4,y+2,48*ps,6*ps,'rgba(30,30,50,.14)');at(x,y,ps*(.9+row*.1),()=>PROPS[n](t,i))}}
   c.restore();
+  if(sea&&look)rect(0,0,1280,720,['','rgba(8,16,70,.38)','rgba(20,190,170,.2)','rgba(70,40,130,.22)'][look]);
   VIEW[mode](t,k,go,place,night);
+  if(look==3&&!sea)for(let i=0;i<70;i++){const x=wrap(i*191-t*120,1400)-60,y=wrap(i*137+t*(620+i%5*60),800)-40;line([[x,y],[x-7,y+26]],2,'rgba(235,245,255,.55)')}
 }
 
 const VIEW={

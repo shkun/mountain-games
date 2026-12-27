@@ -4,7 +4,7 @@ const dir=path.join(__dirname,'../site'),read=f=>fs.readFileSync(path.join(dir,f
 const seeded=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
 // All games share one context, so a name used by two games fails here first.
 function loadAll(){
-  const box={Math,games:{}};box.window=box;vm.createContext(box);
+  const box={Math,games:{},Path2D:class{}};box.window=box;vm.createContext(box);
   const run=f=>vm.runInContext(read(f),box,{filename:f});
   run('core/rules.js');run('games/list.js');box.MG.define=(id,g)=>{box.games[id]=g};
   box.MG.list.forEach(g=>g.files.forEach(run));

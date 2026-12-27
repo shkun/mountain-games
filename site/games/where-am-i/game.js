@@ -7,5 +7,6 @@ MG.define('where-am-i',{
   ask:'where are we?',
   answer:p=>p.see,
   option:{name:'Travel by',choices:[['mix','Surprise mix']].concat(Object.keys(MODES).map(m=>[m,MODES[m]]))},
-  draw:(ctx,p,t,option,i)=>drawScene(ctx,p,MODES[option]?option:Object.keys(MODES)[i%4],t)
+  looks:LOOKS,
+  draw:(ctx,p,t,option,i,look)=>drawScene(ctx,p,MODES[option]?option:Object.keys(MODES)[i%4],t,look)
 });

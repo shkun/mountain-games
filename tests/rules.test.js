@@ -21,3 +21,4 @@ test('a saved game is kept only if it still fits',()=>{
   assert.ok(R.fits(g,s));
   [null,{},{...s,players:9},{...s,players:2},{...s,phase:'end'},{...s,phase:'play'},{...s,i:999},{...s,pts:[10]},{...s,order:s.order.map(()=>[9,9])}].forEach(b=>assert.ok(!R.fits(g,b)));
 });
+test('a picture that comes up again is never the version shown last time',()=>{const r=seeded(9),seen=new Set();for(let last=0;last<4;last++)for(let i=0;i<50;i++){const n=R.nextLook(last,4,r);assert.notEqual(n,last);assert.ok(n>=0&&n<4);seen.add(n)}assert.equal(seen.size,4);assert.equal(R.nextLook(0,2,r),1);assert.equal(R.nextLook(undefined,undefined,r),0);for(let i=0;i<20;i++)assert.ok([0,1].includes(R.nextLook(undefined,2,r)))});

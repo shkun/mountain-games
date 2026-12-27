@@ -4,7 +4,7 @@
 const B=(id,name,from,clue,fact)=>({id,name,from,clue,fact});
 const levels=[
 {name:'Learner driver',points:10,items:[
-B('toyota','Toyota','as','This Japanese company makes the Corolla.','The company began by making weaving looms, not cars.'),
+B('toyota','Toyota','as','This Japanese company makes the Corolla.','It grew out of a company that made weaving looms.'),
 B('bmw','BMW','eu','Its name is three letters long, and it comes from Germany.','The blue and white in this logo are the colours of Bavaria.'),
 B('ford','Ford','us','Henry started this company, and it makes the Mustang.','Its Model T was one of the first cars that many families could afford.'),
 B('jeep','Jeep','us','These cars are made for bumpy, muddy roads.','They were first built for soldiers in the Second World War.'),
@@ -56,6 +56,7 @@ MG.define('cars',{
   label:b=>[b.name],
   ask:'whose car logo is this?',
   answer:b=>b.name,
-  image:b=>'games/cars/img/'+b.id+'.svg'
+  looks:2, // the logo in colour on white, or the other way round
+  image:(b,look)=>'games/cars/img/'+b.id+(look==1?'-2':'')+'.svg'
 });
 })();

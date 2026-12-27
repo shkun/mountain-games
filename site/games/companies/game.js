@@ -66,6 +66,7 @@ MG.define('companies',{
   label:b=>[b.name],
   ask:'whose logo is this?',
   answer:b=>b.name,
-  image:b=>'games/companies/img/'+b.id+'.svg'
+  looks:2, // the logo in colour on white, or the other way round
+  image:(b,look)=>'games/companies/img/'+b.id+(look==1?'-2':'')+'.svg'
 });
 })();

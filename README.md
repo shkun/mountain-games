@@ -31,13 +31,15 @@ Plain HTML, CSS and JavaScript in `site/`, with no build step and no server code
 1. Make a folder in `site/games/` with a `tile.svg` and a `game.js`. `games/flags/game.js` is the one to copy. Keep the code inside a function, as it does, so names can't clash.
 2. Add an entry to `site/games/list.js`.
 
-A game gives `MG.define` five `levels` (each with a `name`, `points` and at least six `items`) and these small functions: `key` (what makes an answer unique), `group` (what makes two answers look alike), `label` (button text), `answer` (words after "You found"), and `image` (a picture file) or `draw` (canvas). `ask` is the question (text, or a function if it names the item). Optional: `title` puts a name on the picture, and `still: true` means a drawing doesn't move. Each item needs an `id`, a `clue` and a `fact`. The tests check new games automatically.
+A game gives `MG.define` five `levels` (each with a `name`, `points` and at least six `items`) and these small functions: `key` (what makes an answer unique), `group` (what makes two answers look alike), `label` (button text), `answer` (words after "You found"), and `image` (a picture file) or `draw` (canvas). `ask` is the question (text, or a function if it names the item). Optional: `title` puts a name on the picture, and `still: true` means a drawing doesn't move. Add `looks: 2` or more if the picture has different versions: the version number is passed to `image` and `draw`, and the app never shows the same one twice in a row for an item. Games must not share pictures. Each item needs an `id`, a `clue` and a `fact`. The tests check new games automatically.
 
 ## Tests
-`npm test` (Node 22). They also reject code and styles that older TV browsers can't run.
+`npm test` (Node 22) checks the rules, questions and pictures. It also rejects code and styles that older TV browsers can't run.
+
+`npm run test:browser` plays the app in a real browser with remote-control keys. The first time, run `npm install` and `npx playwright install chromium`.
 
 ## Hosting
 Everything is static, uses relative paths and loads nothing from other websites. Any web host or content delivery network can serve `site/`, from as many places as needed. Scores and settings stay in each player's browser.
 
 ## Credits
-Flag pictures are from [country-flags](https://github.com/hjnilsson/country-flags) (public domain). The US map comes from Census Bureau data through [us-atlas](https://github.com/topojson/us-atlas) (ISC licence). Logo shapes are from [Simple Icons](https://simpleicons.org) (CC0), shown in one colour. The logos are trademarks of their owners, who have no connection with this app. Review their use before any wide public launch. The Fredoka font is under the Open Font License, in `site/fonts/OFL.txt`.
+Flag pictures are from [country-flags](https://github.com/hjnilsson/country-flags) (public domain). The world map is from Natural Earth (public domain) through [world-atlas](https://github.com/topojson/world-atlas) (ISC licence), with simplified borders. The US map comes from Census Bureau data through [us-atlas](https://github.com/topojson/us-atlas) (ISC licence). Logo shapes are from [Simple Icons](https://simpleicons.org) (CC0), shown in one colour. The logos are trademarks of their owners, who have no connection with this app. Review their use before any wide public launch. The Fredoka font is under the Open Font License, in `site/fonts/OFL.txt`.

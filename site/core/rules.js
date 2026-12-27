@@ -14,6 +14,7 @@ MG.rules=(function(){
   const pointsFor=(points,misses)=>misses==0?points:misses==1?points/2:0;
   // Items are shuffled inside each level, so difficulty still rises through the game.
   const makeOrder=(game,players,rand)=>{const per=perLevel(game,players);return game.levels.map((l,n)=>shuffle(l.items.map((_,i)=>[n,i]),rand).slice(0,per)).reduce((a,b)=>a.concat(b),[])};
+  const isWhole=n=>typeof n=='number'&&isFinite(n)&&Math.floor(n)==n;
   const itemAt=(game,q)=>game.levels[q[0]].items[q[1]];
   // Level 1 has three choices that are easy to tell apart. Later levels have four, and levels 4 and 5 favour look-alikes (same group).
   const makeChoices=(game,q,rand)=>{
@@ -30,12 +31,13 @@ MG.rules=(function(){
   const winners=t=>{const top=Math.max.apply(null,t);return t.map((x,p)=>x==top?p:-1).filter(p=>p>=0)};
   // A random game, but not the same one twice in a row.
   const pickGame=(ids,last,rand)=>{const pool=ids.length>1?ids.filter(x=>x!=last):ids;return pool[Math.floor(rand()*pool.length)]};
+  // Which version of a picture to show: never the one shown last time this item came up. The first time, any of them.
+  const nextLook=(last,looks,rand)=>!(looks>1)?0:isWhole(last)&&last>=0?(last+1+Math.floor(rand()*(looks-1)))%looks:Math.floor(rand()*looks);
   // Checks a saved game still fits the current questions, in case the app changed since it was saved.
-  const isWhole=n=>typeof n=='number'&&isFinite(n)&&Math.floor(n)==n;
   const okQ=(game,q)=>Array.isArray(q)&&!!game.levels[q[0]]&&!!game.levels[q[0]].items[q[1]];
   const fits=(game,s)=>!!s&&isWhole(s.players)&&s.players>=1&&s.players<=MAX_PLAYERS&&['level','play','yes'].indexOf(s.phase)>=0
     &&Array.isArray(s.order)&&s.order.length==totalFor(game,s.players)&&s.order.every(q=>okQ(game,q))
     &&isWhole(s.i)&&s.i>=0&&s.i<s.order.length&&Array.isArray(s.miss)&&Array.isArray(s.pts)&&s.pts.length==s.i+(s.phase=='yes'?1:0)
     &&Array.isArray(s.opts)&&s.opts.every(q=>okQ(game,q))&&(s.phase=='level'||s.opts.length>=3);
-  return{SECONDS,MAX_PLAYERS,shuffle,perLevel,totalFor,levelOf,playerFor,pointsFor,makeOrder,itemAt,makeChoices,totals,winners,pickGame,fits};
+  return{SECONDS,MAX_PLAYERS,shuffle,perLevel,totalFor,levelOf,playerFor,pointsFor,makeOrder,itemAt,makeChoices,totals,winners,pickGame,nextLook,fits};
 })();

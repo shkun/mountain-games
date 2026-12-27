@@ -1,5 +1,5 @@
-// Country Capitals. 50 countries, ten per level, easiest first. The flag and the country's name are on screen.
-// Left out on purpose: countries whose capital is moving or shared between cities. Flag pictures come from the flags game.
+// Country Capitals. 50 countries, ten per level, easiest first. The country is lit up on a map, with its name.
+// Left out on purpose: countries whose capital is moving or shared between cities.
 (function(){
 const C=(id,land,region,city,clue,fact)=>({id,land,region,city,clue,fact});
 const levels=[
@@ -21,7 +21,7 @@ C('kr','South Korea','as','Seoul','It sounds like the word "soul".','It hosted t
 C('ar','Argentina','am','Buenos Aires','Its name means "good airs" or "fair winds" in Spanish.','The tango grew up in this city.'),
 C('se','Sweden','eu','Stockholm','Nobel Prizes are handed out here.','The city is built on 14 islands.'),
 C('th','Thailand','as','Bangkok','Three-wheeled taxis called tuk-tuks zoom around this city.','Its full name in Thai is one of the longest place names in the world.'),
-C('pt','Portugal','eu','Lisbon','Yellow trams climb the steep hills here.','It is older than Rome, according to many historians.'),
+C('pt','Portugal','eu','Lisbon','Yellow trams climb the steep hills here.','It began as a trading port about 3,000 years ago.'),
 C('cu','Cuba','am','Havana','This city is known for its colourful old American cars.','Its old town is a World Heritage Site.'),
 C('ca','Canada','am','Ottawa','It is not Toronto! The name starts with O.','In cold winters, people skate for miles along its frozen canal.'),
 C('no','Norway','eu','Oslo','It has only four letters, and it starts and ends with the same one.','The Nobel Peace Prize is handed out here.')]},
@@ -59,6 +59,21 @@ C('bg','Bulgaria','eu','Sofia','It is also a girl\'s name.','A mountain called V
 C('ee','Estonia','eu','Tallinn','Its old town has walls and towers from the Middle Ages.','It is just across the sea from Helsinki.'),
 C('uy','Uruguay','am','Montevideo','Its name starts like the word "mountain".','The first football World Cup was held here in 1930.')]}
 ];
+// Two versions of the map: close up, or farther out with more of the world around.
+const shapes={};
+const read=id=>shapes[id]||(shapes[id]=WORLD_MAP[id].split('|').map(s=>{const v=s.split(' ').map(Number),r={v,x0:1e9,x1:-1e9,y0:1e9,y1:-1e9};for(let i=0;i<v.length;i+=2){r.x0=Math.min(r.x0,v[i]);r.x1=Math.max(r.x1,v[i]);r.y0=Math.min(r.y0,v[i+1]);r.y1=Math.max(r.y1,v[i+1])}r.size=(r.x1-r.x0)*(r.y1-r.y0)*Math.cos((r.y0+r.y1)*Math.PI/360);return r}));
+function draw(ctx,p,t,option,i,look){
+  // Centre on the main part of the country, leaving out far-off islands and territories.
+  const mine=read(p.id),big=Math.max.apply(null,mine.map(s=>s.size)),main=mine.filter(s=>s.size>big*.3);
+  const x0=Math.min.apply(null,main.map(s=>s.x0)),x1=Math.max.apply(null,main.map(s=>s.x1)),y0=Math.min.apply(null,main.map(s=>s.y0)),y1=Math.max.apply(null,main.map(s=>s.y1));
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,flat=Math.cos(cy*Math.PI/180),tall=Math.max(y1-y0,(x1-x0)*flat*.62);
+  const span=look==1?Math.min(100,Math.max(46,tall*3)):Math.max(9,tall*1.9),k=600/span;
+  const X=x=>640+(x-cx)*flat*k,Y=y=>300-(y-cy)*k;
+  ctx.fillStyle=look==1?'#3f97a8':'#5fb0e6';ctx.fillRect(0,0,1280,720);ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#3b1a50';
+  const paint=(id,fill)=>{ctx.fillStyle=fill;read(id).forEach(s=>{if(X(s.x1)<0||X(s.x0)>1280||Y(s.y0)<0||Y(s.y1)>720)return;ctx.beginPath();for(let j=0;j<s.v.length;j+=2)j?ctx.lineTo(X(s.v[j]),Y(s.v[j+1])):ctx.moveTo(X(s.v[j]),Y(s.v[j+1]));ctx.closePath();ctx.fill();ctx.stroke()})};
+  Object.keys(WORLD_MAP).forEach(id=>{if(id!=p.id)paint(id,look==1?'#f3e3b3':'#fff3d6')});paint(p.id,look==1?'#7a3fa8':'#ff5b45');
+  const r=tall*k/2;if(r<45){ctx.strokeStyle=look==1?'#7a3fa8':'#c93420';ctx.lineWidth=7;ctx.beginPath();ctx.arc(X(cx),Y(cy),r+34,0,7);ctx.stroke()}
+}
 MG.define('capitals',{
   levels,
   key:p=>p.city,
@@ -67,6 +82,8 @@ MG.define('capitals',{
   title:p=>p.land.charAt(0).toUpperCase()+p.land.slice(1),
   ask:p=>'what is the capital of '+p.land+'?',
   answer:p=>p.city+', the capital of '+p.land,
-  image:p=>'games/flags/img/'+p.id+'.svg'
+  still:true,
+  looks:2,
+  draw
 });
 })();
