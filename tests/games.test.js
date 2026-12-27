@@ -1,6 +1,6 @@
 // Checks every game in the list, so a new game is covered as soon as it is added.
-const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path'),{dir,read,files,loadAll}=require('./load');
-const {MG,games,peek}=loadAll(),items=g=>[].concat(...g.levels.map(l=>[...l.items]));
+const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path'),{dir,read,files,loadAll,seeded}=require('./load');
+const {MG,games,peek}=loadAll(),R=MG.rules,items=g=>[].concat(...g.levels.map(l=>[...l.items]));
 test('every listed game is complete, and its files exist',()=>{assert.equal(new Set(MG.list.map(g=>g.id)).size,MG.list.length);MG.list.forEach(e=>{assert.ok(e.name&&e.blurb&&games[e.id],e.id);[e.tile,...e.files].forEach(f=>assert.ok(fs.existsSync(path.join(dir,f)),f))})});
 test('every game has five levels that are worth more each time, with room for six players',()=>Object.values(games).forEach(g=>{assert.equal(g.levels.length,5);g.levels.forEach((l,i)=>{assert.ok(l.name&&l.items.length>=6);assert.equal(l.points%2,0);if(i)assert.ok(l.points>g.levels[i-1].points)})}));
 test('every question has its words, and is used once',()=>Object.entries(games).forEach(([id,g])=>{const all=items(g);assert.equal(new Set(all.map(p=>p.id)).size,all.length,id);all.forEach(p=>{['id','clue','fact'].forEach(k=>assert.ok(p[k],id+' '+p.id+' '+k));assert.ok(g.key(p)&&g.group(p)&&g.label(p)[0]&&g.answer(p))})}));
@@ -10,16 +10,26 @@ test('pictures are used, small and self-contained',()=>{const used=new Set([].co
 test('Where Am I: every drawn place draws in every way to travel',()=>{
   const G=peek('({LM,PROPS,SKY,GROUND,BACK,MODES})'),g=games['where-am-i'],drawn=items(g).filter(p=>p.drawn!==false),grad={addColorStop(){}};assert.ok(drawn.length>=50);
   const ctx=new Proxy({},{get:(o,k)=>k in o?o[k]:/^create.*Gradient$/.test(k)?()=>grad:(...a)=>a.forEach(v=>{if(typeof v=='number')assert.ok(isFinite(v),String(k))}),set:(o,k,v)=>{o[k]=v;return true}});
-  drawn.forEach((p,i)=>{assert.ok(G.LM[p.id]&&G.SKY[p.sky]&&G.GROUND[p.ground]&&G.BACK[p.back],p.id);p.props.forEach(x=>assert.ok(G.PROPS[x],x));g.option.choices.forEach(c=>[0,8,20,60].forEach(t=>[0,1,2,3].forEach(look=>g.draw(ctx,p,t,c[0],i,look))))})});
+  drawn.forEach((p,i)=>{assert.ok(G.LM[p.id]&&G.SKY[p.sky]&&G.GROUND[p.ground]&&G.BACK[p.back],p.id);p.props.forEach(x=>assert.ok(G.PROPS[x],x));g.option.choices.forEach(c=>[0,8,20,60].forEach(t=>[0,1,2,3].map(n=>n*2501+i).forEach(look=>g.draw(ctx,p,t,c[0],i,look))))})});
 test('nothing loads from another website, and paths work in any folder',()=>files().filter(f=>/\.(js|css|html)$/.test(f)).forEach(f=>{const s=read(f).replace(/http:\/\/www\.w3\.org\/\S*/g,'');assert.ok(!/https?:\/\//.test(s),f);assert.ok(!/(src|href)="\/|url\(\//.test(s),f)}));
 test('no syntax that older TV browsers reject',()=>files().filter(f=>f.endsWith('.js')).forEach(f=>assert.ok(!/\?\.[a-zA-Z_[(]|\?\?|catch\s*\{|\.\.\.\w+\s*[},]|\.(flatMap|flat|replaceAll|replaceChildren|matchAll)\(|Object\.fromEntries|\w\.at\(/.test(read(f)),f)));
 test('no page styles that older TV browsers ignore',()=>{const s=read('style.css').replace(/\/\*[^]*?\*\//g,'');assert.ok(!/grid|[^-]gap:|aspect-ratio:\s*\d+\s*\/\s*\d+\s*;|inset:|clamp\(|[^-]min\(|:is\(|:focus-visible/.test(s))});
 test('US State Capitals: all 50 states are there, each on the map',()=>{const MAP=peek('US_MAP'),all=items(games.states).map(p=>p.state);assert.equal(all.length,50);assert.deepEqual([...all].sort(),Object.keys(MAP).sort());Object.values(MAP).forEach(d=>assert.match(d,/^M[-\d.]+ [-\d.]+L[-\d. LMZ]+Z$/))});
 test('capitals games: no city is used twice, and the question names the place',()=>['capitals','states'].forEach(id=>{const all=items(games[id]);assert.equal(new Set(all.map(p=>p.city)).size,all.length);all.forEach(p=>assert.ok(games[id].ask(p).includes(id=='states'?p.state:p.land)))}));
 test('each version of a picture is different',()=>Object.entries(games).filter(([,g])=>g.looks).forEach(([id,g])=>items(g).filter(p=>p.drawn!==false).forEach((p,i)=>{
-  const seen=new Set();for(let look=0;look<g.looks;look++){if(g.image){seen.add(read(g.image(p,look)));continue}
+  const seen=new Set();const many=Math.min(g.looks,24);for(let look=0;look<many;look++){if(g.image){seen.add(read(g.image(p,look)));continue}
     const log=[];const ctx=new Proxy({},{get:(o,k)=>k in o?o[k]:/^create.*Gradient$/.test(k)?()=>({addColorStop(){}}):(...a)=>{log.push(k+a.map(v=>typeof v=='number'?v.toFixed(1):''))},set:(o,k,v)=>{o[k]=v;log.push(k+v);return true}});g.draw(ctx,p,15,'mix',i,look);seen.add(log.join())}
-  assert.equal(seen.size,g.looks,id+' '+p.id)})));
+  assert.equal(seen.size,many,id+' '+p.id)})));
+// Other light or weather is not enough, the surroundings have to be different too.
+test('Where Am I: a landmark that comes up again has a different setting, camera, trees and layout',()=>{
+  const G=peek('({planScene,SCENES,PROPS,BACK,GROUND,LOOKS})'),g=games['where-am-i'],rand=seeded(12);let n=0;const same={plants:0,layout:0};
+  items(g).filter(p=>p.drawn!==false).forEach((p,i)=>{assert.ok(G.SCENES[p.id],p.id);let look=i*97;
+    for(let k=0;k<25;k++){const a=G.planScene(p,look),next=R.pickLook({looks:G.LOOKS},p,look,rand),b=G.planScene(p,next);n++;
+      [...a.plants,...a.things,...a.front,...a.afloat,...a.around.map(q=>q[0])].forEach(x=>assert.ok(G.PROPS[x],p.id+' '+x));assert.ok(G.BACK[a.back]&&(G.GROUND[a.ground]||a.ground=='river'||a.ground=='shore')&&G.GROUND[a.bank],p.id+' '+a.back);
+      assert.notEqual(a.ground+a.back,b.ground+b.back,p.id);assert.notEqual(look%4,next%4);
+      if(a.plants.join()==b.plants.join())same.plants++;if(Math.abs(a.x-b.x)<10&&a.around.length==b.around.length)same.layout++;look=next}});
+  assert.ok(same.plants/n<.35&&same.layout/n<.05,JSON.stringify(same)+' of '+n)});
+test('Where Am I: a saved picture comes back the same',()=>{const G=peek('({planScene})'),p=items(games['where-am-i'])[0],a=JSON.stringify(G.planScene(p,77));G.planScene(p,78);assert.equal(JSON.stringify(G.planScene(p,77)),a)});
 test('photos are there, are used, and name their maker',()=>{const used=new Set();Object.values(games).forEach(g=>items(g).forEach(p=>{(p.photos||[]).forEach(x=>{used.add(x.file);assert.ok(x.credit&&/^https:\/\/commons\.wikimedia\.org\//.test(x.source),p.id)});if(p.file)used.add(p.file)}));used.forEach(f=>assert.ok(fs.existsSync(path.join(dir,f)),f));if(fs.existsSync(path.join(dir,'pictures')))files('pictures').forEach(f=>assert.ok(used.has(f.split(path.sep).join('/')),f+' is not used'))});
 test('two games never share a picture',()=>{const by={};Object.entries(games).filter(([,g])=>g.image).forEach(([id,g])=>items(g).forEach(p=>{const s=read(g.image(p,0));assert.ok(!by[s]||by[s]==id,p.id);by[s]=id}))});
 test('Country Capitals: every country is on the map',()=>{const MAP=peek('WORLD_MAP');items(games.capitals).forEach(p=>assert.ok(MAP[p.id]&&MAP[p.id].split(' ').length>8,p.land))});

@@ -4,7 +4,7 @@ var MG=window.MG||(window.MG={});
 // Where the questions come from. Point this at another address to serve them from a cloud service later.
 MG.dataUrl='data/';
 MG.list=[
-  {id:'where-am-i',name:'Where Am I?',blurb:'Name the famous place',tile:'games/where-am-i/tile.svg',files:['games/where-am-i/art.js','games/where-am-i/landmarks.js','games/where-am-i/travel.js','games/where-am-i/game.js']},
+  {id:'where-am-i',name:'Where Am I?',blurb:'Name the famous place',tile:'games/where-am-i/tile.svg',files:['games/where-am-i/art.js','games/where-am-i/landmarks.js','games/where-am-i/scenes.js','games/where-am-i/travel.js','games/where-am-i/game.js']},
   {id:'flags',name:'Flags of Countries',blurb:'Match the flag to its country',tile:'games/flags/tile.svg',files:['games/flags/game.js']},
   {id:'capitals',name:'Country Capitals',blurb:'Name the capital city',tile:'games/capitals/tile.svg',files:['games/capitals/map.js','games/capitals/game.js']},
   {id:'states',name:'US State Capitals',blurb:'Name the capital of the state',tile:'games/states/tile.svg',files:['games/states/map.js','games/states/game.js']},

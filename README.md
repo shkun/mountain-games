@@ -17,7 +17,7 @@ Arrows move, OK/Enter picks, Back opens the menu, and 1 to 4 pick an answer. A m
 Music can be switched on or off on the home page and in the menu. The menu also has switches for sound effects and the timer. One unfinished game is saved in the browser.
 
 ## Rules
-A right answer earns 10 to 50 points depending on the level, or half on the second try after a clue. The timer gives 30 seconds, then 15. Every player gets the same number of questions, so the length depends on the number of players.
+A right answer earns 10 to 50 points depending on the level, or half on the second try after a clue. A right first try also earns a speed bonus: for a 10-point question, 6 extra in the first 5 seconds, then one less every 5 seconds down to 1. The bonus grows with the level (up to 30 on a 50-point question), and there is none with the timer off. The timer gives 30 seconds, then 15. Every player gets the same number of questions, so the length depends on the number of players.
 
 ## Files
 Plain HTML, CSS and JavaScript in `site/`, with no build step and no server code.
@@ -49,7 +49,7 @@ Logos are not refreshed, because open sources only hold some of them and they ar
 2. Put the questions in `site/data/<name>.json` and run `npm run data`.
 3. Add an entry to `site/games/list.js`.
 
-The question file has five `levels`, each with a `name`, `points` and at least six `items`. The game gives `MG.define` these small functions: `key` (what makes an answer unique), `group` (what makes two answers look alike), `label` (button text), `answer` (words after "You found"), and `image` (a picture file) or `draw` (canvas). `ask` is the question (text, or a function if it names the item). Optional: `title` puts a name on the picture, and `still: true` means a drawing doesn't move. Add `looks: 2` or more if the picture has different versions: the version number is passed to `image` and `draw`, and the app never shows the same one twice in a row for an item. Games must not share pictures. Each item needs an `id`, a `clue` and a `fact`. The tests check new games automatically.
+The question file has five `levels`, each with a `name`, `points` and at least six `items`. The game gives `MG.define` these small functions: `key` (what makes an answer unique), `group` (what makes two answers look alike), `label` (button text), `answer` (words after "You found"), and `image` (a picture file) or `draw` (canvas). `ask` is the question (text, or a function if it names the item). Optional: `title` puts a name on the picture, and `still: true` means a drawing doesn't move. Add `looks: 2` or more if the picture has different versions: the version number is passed to `image` and `draw`, and the app never shows the same one twice in a row for an item. Where Am I has 12,000: `scenes.js` lists the settings, plants and people that suit each landmark, and the version number picks a new mix of them, with a new camera, light and layout, every time a place comes up. Photos show about one time in three for places that have them. Games must not share pictures. Each item needs an `id`, a `clue` and a `fact`. The tests check new games automatically.
 
 ## Tests
 `npm test` (Node 22) checks the rules, questions and pictures. It also rejects code and styles that older TV browsers can't run.

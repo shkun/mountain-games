@@ -22,7 +22,19 @@ test('a resting mouse pointer does not steal the highlight',async()=>{
 test('points, clue and second try',async()=>{
   const a=await open({players:2});await a.start('capitals');await a.key('Enter');await a.wait(1700);
   await a.answer(false);assert.match(await a.text('#talk'),/^Good try! Clue: /);await a.answer(true);assert.equal(await a.text('h2'),'+5 points for Player 1');
-  await a.wait(600);await a.key('Enter');await a.wait(1700);await a.answer(true);assert.equal(await a.text('h2'),'+10 points for Player 2');await a.close();
+  await a.wait(600);await a.key('Enter');await a.wait(1700);await a.answer(true);assert.equal(await a.text('h2'),'+16 points for Player 2');await a.close();
+});
+test('the speed bonus drops as time passes, waits in the menu, and stops on the second try or with the timer off',async()=>{
+  const a=await open({players:1});await a.start('states');await a.key('Enter');await a.wait(500);assert.equal(await a.text('#bonus'),'+6');await a.wait(6500);assert.equal(await a.text('#bonus'),'+5');
+  await a.key('Escape');assert.equal(await a.page.evaluate(()=>getComputedStyle(document.getElementById('cv')).opacity),'0');await a.wait(20000);await a.key('Escape');await a.wait(200);assert.equal(await a.text('#bonus'),'+5');
+  await a.answer(true);assert.equal(await a.text('h2'),'+15 points');assert.match(await a.text('#panel'),/10 \+ 5 speed bonus/);
+  await a.wait(600);await a.key('Enter');await a.wait(900);await a.answer(false);await a.wait(100);assert.equal(await a.text('#bonus'),'');await a.answer(true);assert.equal(await a.text('h2'),'+5 points');await a.close();
+  const b=await open({players:1,timer:false});await b.start('states');await b.key('Enter');await b.wait(900);assert.equal(await b.text('#bonus'),'');await b.answer(true);assert.equal(await b.text('h2'),'+10 points');await b.close();
+});
+test('the picture is large, and the duck sits at the bottom, on common TV shapes',async()=>{
+  for(const [w,h] of [[1280,720],[1920,1080],[960,540],[1920,970]]){const a=await open({players:6});await a.page.setViewportSize({width:w,height:h});await a.start('where-am-i');await a.key('Enter');await a.wait(1700);
+    const b=await a.page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return{pic:r('.scr').height,pip:r('.pip').bottom,clock:r('#clock').bottom,pipTop:r('.pip').top,page:document.documentElement.scrollHeight}});
+    assert.ok(b.pic/h>=.7,'picture '+b.pic/h);assert.ok(b.pip/h>.96&&b.pip<=h,'duck '+b.pip/h);assert.ok(b.pipTop>=b.clock,'overlap');assert.ok(b.page<=h+1,'scrolls '+w+'x'+h+' '+b.page);await a.close()}
 });
 test('the timer gives a clue, then the answer, and waits while the menu is open',async()=>{
   const a=await open({players:1});await a.start('states');await a.key('Enter');await a.wait(5000);await a.key('Escape');await a.wait(60000);await a.key('Escape');

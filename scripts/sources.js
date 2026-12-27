@@ -1,11 +1,14 @@
 // Talks to the open sources: Wikidata for facts, Wikimedia Commons for pictures. Nothing here decides what goes into the games.
 const AGENT={'User-Agent':'mountain-games-refresh/1.0 (daily data refresh)'};
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
+// Wikimedia asks for a gentle pace, so its picture servers get one request at a time, a moment apart.
+let lastPicture=0;
 async function get(url,accept){
+  if(/wikimedia\.org\//.test(url)){const wait=lastPicture+1500-Date.now();if(wait>0)await pause(wait);lastPicture=Date.now()}
   for(let n=1;;n++){
     let r=null,why='';try{r=await fetch(url,{headers:Object.assign({Accept:accept||'*/*'},AGENT),signal:AbortSignal.timeout(90000)});if(r.ok)return r;why='answered '+r.status}catch(e){why=e.message+(e.cause?' ('+(e.cause.code||e.cause.message)+')':'')}
     if(n==3||(r&&r.status<500&&r.status!=429))throw new Error(new URL(url).host+' '+why);
-    await pause(5000*n);
+    await pause(Math.min(60,(r&&+r.headers.get('retry-after'))||5*n)*1000);
   }
 }
 async function ask(query){
@@ -14,11 +17,16 @@ async function ask(query){
 }
 const en=(v,l)=>'?'+v+' rdfs:label ?'+l+'. FILTER(LANG(?'+l+')="en") ';
 // Every independent country today: code, name, capital, flag picture, how many people, and how well known (number of Wikipedias).
-const countries=()=>ask('SELECT ?code ?name ?capital ?flag ?people ?cityPeople ?continent ?known WHERE { ?c wdt:P31 wd:Q3624078; wdt:P297 ?code; wdt:P36 ?k; wikibase:sitelinks ?known. FILTER NOT EXISTS { ?c wdt:P576 ?gone } OPTIONAL { ?c wdt:P41 ?flag } OPTIONAL { ?c wdt:P1082 ?people } OPTIONAL { ?k wdt:P1082 ?cityPeople } OPTIONAL { ?c wdt:P30 ?t. ?t rdfs:label ?continent. FILTER(LANG(?continent)="en") } '+en('c','name')+en('k','capital')+'}');
+const countries=()=>ask('SELECT ?code ?name ?capital ?flag ?people ?cityPeople ?continent ?known WHERE { VALUES ?kind { wd:Q3624078 wd:Q6256 } ?c wdt:P31 ?kind; wdt:P297 ?code; wdt:P36 ?k; wikibase:sitelinks ?known. FILTER NOT EXISTS { ?c wdt:P576 ?gone } OPTIONAL { ?c wdt:P41 ?flag } OPTIONAL { ?c wdt:P1082 ?people } OPTIONAL { ?k wdt:P1082 ?cityPeople } OPTIONAL { ?c wdt:P30 ?t. ?t rdfs:label ?continent. FILTER(LANG(?continent)="en") } '+en('c','name')+en('k','capital')+'}');
 const states=()=>ask('SELECT ?name ?capital WHERE { ?s wdt:P31 wd:Q35657; wdt:P36 ?k. '+en('s','name')+en('k','capital')+'}');
 const PLACE='wdt:P18 ?photo; wdt:P17 ?c; wikibase:sitelinks ?known. ?a schema:about ?l; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title. ?c wdt:P297 ?code. '+en('c','land');
 // Well-known World Heritage Sites with a photo.
-const sites=()=>ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { ?l wdt:P1435 wd:Q9259; '+PLACE+en('l','name')+'FILTER(?known > 50) }');
+// The list first and the details after, in parts, because asking for both at once is too slow for the source.
+async function sites(){
+  const ids=(await ask('SELECT DISTINCT ?l ?known WHERE { ?l wdt:P1435 wd:Q9259; wikibase:sitelinks ?known. FILTER(?known > 50) }')).map(r=>'wd:'+r.l.split('/').pop());
+  let rows=[];for(let i=0;i<ids.length;i+=100)rows=rows.concat(await ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { VALUES ?l { '+ids.slice(i,i+100).join(' ')+' } ?l '+PLACE+en('l','name')+'}'));
+  return rows;
+}
 // Photos of the landmarks that already have a drawing, looked up by name.
 const named=names=>ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { VALUES ?name { '+names.map(n=>JSON.stringify(n)+'@en').join(' ')+' } ?l rdfs:label ?name; '+PLACE+'}');
 const fileName=url=>decodeURIComponent(url.split('/').pop()).replace(/_/g,' ');

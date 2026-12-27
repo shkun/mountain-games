@@ -50,7 +50,8 @@ function showHome(focus){
 
 const WIN=list=>list.length==1?name(list[0])+' wins!':list.length==S.players?"It's a tie!":list.slice(0,-1).map(name).join(', ')+' and '+name(list[list.length-1])+' tie!';
 function show(focus){
-  $('home').hidden=true;$('play').hidden=false;document.body.className='';
+  $('home').hidden=true;$('play').hidden=false;$('play').className=paused?'paused':''; // the picture hides in the menu, so pausing gives no extra time to look
+  document.body.className='';
   const f=paused?'menu':S.phase,on=S.phase!='end',tt=totals(),many=S.players>3;
   $('scores').className=many?'many':'';
   $('scores').innerHTML=tt.map((x,p)=>'<div class="who"'+(on&&turn()==p?' data-now style="background:'+COLORS[p]+';color:#fff"':'')+'><span>'+(solo()?'Score':many?'P'+(p+1):name(p))+'</span> <b>'+x+'</b></div>').join('');
@@ -61,13 +62,13 @@ function show(focus){
   if(f=='level'){
     const l=game.levels[level()];
     say=level()?'Level '+(level()+1)+'! These are getting trickier.':solo()?"Hi, I'm Pip! Let's see how many you know.":"Hi, I'm Pip! Take turns with the remote. "+name(turn())+' goes first.';
-    h='<h2>Level '+(level()+1)+' of '+game.levels.length+': '+esc(l.name)+'</h2>'+bars+'<p class="sub">'+l.points+' points for the first try, '+l.points/2+' for the second.</p>'+btn('go',level()?'Next level':"Let's go!",'go')+(level()?'':optionBtn())+btn('menu','Menu','quiet');
+    h='<h2>Level '+(level()+1)+' of '+game.levels.length+': '+esc(l.name)+'</h2>'+bars+'<p class="sub">'+l.points+' points for the first try, '+l.points/2+' for the second.'+(set.timer?' Up to '+R.bonusFor(l.points,0)+' more for a fast answer!':'')+'</p>'+btn('go',level()?'Next level':"Let's go!",'go')+(level()?'':optionBtn())+btn('menu','Menu','quiet');
   }else if(f=='play'){
     const m=S.miss;say=m.length?(m[m.length-1]<0?"Time's up! Clue: ":'Good try! Clue: ')+item().clue:solo()?asking().charAt(0).toUpperCase()+asking().slice(1):name(turn())+', '+asking();
     h='<h2>Question '+(S.i+1)+' of '+count()+'</h2>'+S.opts.map((o,k)=>btn('o'+k,label(R.itemAt(game,o)),'',m.indexOf(k)>=0)).join('')+btn('menu','Menu','quiet');
   }else if(f=='yes'){
     const p=S.pts[S.i];say=(p?'Yes! You found ':'It was ')+game.answer(item())+'. '+item().fact;
-    h='<h2>'+(p?'+'+p+' points'+(solo()?'':' for '+name(turn())):'No points this time')+'</h2>'+bars+btn('next',S.i==count()-1?(solo()?'See your score':'See who won'):'Next','go')+btn('menu','Menu','quiet');
+    h='<h2>'+(p?'+'+p+' points'+(solo()?'':' for '+name(turn())):'No points this time')+'</h2>'+(S.bonus?'<p class="sub">'+(p-S.bonus)+' + '+S.bonus+' speed bonus</p>':'')+bars+btn('next',S.i==count()-1?(solo()?'See your score':'See who won'):'Next','go')+btn('menu','Menu','quiet');
   }else if(f=='end'){
     const w=R.winners(tt);say=solo()?'You scored '+tt[0]+' points. Well played!':w.length==1?WIN(w)+' Well played, everyone.':'What a close game! Well played, everyone.';
     h='<h2>'+(solo()?'Your score':WIN(w))+'</h2><table><tr><th>Level</th>'+tt.map((x,p)=>'<th>'+(solo()?'Points':'P'+(p+1))+'</th>').join('')+'</tr>'+game.levels.map((l,n)=>'<tr><td>'+(many?n+1:esc(l.name))+'</td>'+tt.map((x,p)=>'<td>'+sum(n,p)+'</td>').join('')+'</tr>').join('')+'</table>'+btn('again','Play again','go')+btn('home2','All games');
@@ -94,22 +95,25 @@ function picture(){
 function banner(html,color,ms){const b=$('banner');b.innerHTML=html;b.style.background=color;b.hidden=false;bannerUntil=Date.now()+ms}
 const hideBanner=()=>{$('banner').hidden=true};
 function levelUp(){S.phase='level';t=0;banner('Level '+(level()+1)+'<small>'+esc(game.levels[level()].name)+'</small>',PLUM,1e9);if(S.i)save();show()}
-function ask(){S.phase='play';S.miss=[];const many=R.looksOf(game,item());S.look=R.nextLook(MG.store.look(S.game,item().id),many,Math.random);if(many>1)MG.store.saveLook(S.game,item().id,S.look);S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
+function ask(){S.phase='play';S.miss=[];const many=R.looksOf(game,item());S.look=R.pickLook(game,item(),MG.store.look(S.game,item().id),Math.random);if(many>1)MG.store.saveLook(S.game,item().id,S.look);S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
 function reveal(wait){S.phase='yes';t=Math.max(t,17);lockUntil=Date.now()+wait;save();show()}
+// The speed bonus for answering right now. None on the second try, or with the timer off.
+const bonusNow=()=>S.phase=='play'&&set.timer&&!S.miss.length?R.bonusFor(game.levels[level()].points,R.SECONDS[0]-S.left):0;
 function pick(k){
   if(S.phase!='play'||!S.opts[k]||S.miss.indexOf(k)>=0)return;
-  if(game.key(R.itemAt(game,S.opts[k]))==game.key(item())){S.pts.push(R.pointsFor(game.levels[level()].points,S.miss.length));tones([523,659,784,1047])}
+  if(game.key(R.itemAt(game,S.opts[k]))==game.key(item())){S.bonus=bonusNow();S.pts.push(R.pointsFor(game.levels[level()].points,S.miss.length)+S.bonus);tones([523,659,784,1047])}
   else if(missed(k))return;
   reveal(500);
 }
 // A wrong pick, or running out of time (k = -1). Returns true if the player still has a second try.
-function missed(k){S.miss.push(k);tones([330,262]);if(S.miss.length<2){S.left=R.SECONDS[1];lockUntil=Date.now()+(k<0?700:0);save();show();return true}S.pts.push(0);return false}
+function missed(k){S.miss.push(k);tones([330,262]);if(S.miss.length<2){S.left=R.SECONDS[1];lockUntil=Date.now()+(k<0?700:0);save();show();return true}S.bonus=0;S.pts.push(0);return false}
 // The bar shrinks from full to empty and turns red for the last few seconds. It waits during the menu and the turn banner.
 function drawTimer(d){
   const b=$('timer'),on=S.phase=='play'&&set.timer;
   if(on&&!paused&&ready&&$('banner').hidden){S.left=Math.max(0,S.left-Math.min(1,d/1000));if(!S.left){if(!missed(-1))reveal(700);return drawTimer(0)}}
   const part=on?S.left/R.SECONDS[S.miss.length?1:0]*100:0;
   b.className=on?(S.left<=6?'on low':'on'):'';b.firstChild.style.width=part+'%';b.setAttribute('aria-valuenow',Math.round(part));
+  const extra=bonusNow(),x=$('bonus'),words=extra?'+'+extra:'';if(x.textContent!=words)x.textContent=words;
 }
 function open(id,saved){
   if(loading)return;
