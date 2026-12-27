@@ -27,8 +27,11 @@ async function sites(){
   let rows=[];for(let i=0;i<ids.length;i+=100)rows=rows.concat(await ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { VALUES ?l { '+ids.slice(i,i+100).join(' ')+' } ?l '+PLACE+en('l','name')+'}'));
   return rows;
 }
-// Photos of the landmarks that already have a drawing, looked up by name.
-const named=names=>ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { VALUES ?name { '+names.map(n=>JSON.stringify(n)+'@en').join(' ')+' } ?l rdfs:label ?name; '+PLACE+'}');
+// Photos of the landmarks that already have a drawing, looked up by name, a few at a time for the same reason.
+async function named(names){
+  let rows=[];for(let i=0;i<names.length;i+=8)rows=rows.concat(await ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { VALUES ?name { '+names.slice(i,i+8).map(n=>JSON.stringify(n)+'@en').join(' ')+' } ?l rdfs:label ?name; '+PLACE+'}'));
+  return rows;
+}
 const fileName=url=>decodeURIComponent(url.split('/').pop()).replace(/_/g,' ');
 // A picture's address, licence and maker, at a size that suits a TV.
 async function info(file){

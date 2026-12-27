@@ -57,7 +57,7 @@ function newPlaces(data,rows,continentOf){
 const CONTINENTS={Europe:['eu','Europe'],Asia:['as','Asia'],Africa:['af','Africa'],Oceania:['oc','Oceania'],'North America':['na','North America'],'South America':['sa','South America']};
 function photosForDrawn(data,rows){
   const same=(a,b)=>a==b||(b=='United Kingdom'&&/^(England|Scotland|Wales|Northern Ireland)$/.test(a));
-  return items(data).filter(p=>p.drawn!==false&&!(p.photos||[]).length).map(p=>{
+  return items(data).filter(p=>p.drawn!==false&&p.sky!='sea'&&!(p.photos||[]).length).map(p=>{
     const r=rows.filter(r=>plain(r.name)==plain(p.see.replace(/^the /,''))&&trusted(r)&&same(p.land,landOf(r))).sort((a,b)=>b.known-a.known)[0];return r?{id:p.id,photo:r.photo}:null}).filter(Boolean);
 }
 // Only free licences, and always with the maker's name.
