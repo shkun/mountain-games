@@ -6,8 +6,9 @@ const seeded=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
 function loadAll(){
   const box={Math,games:{},Path2D:class{}};box.window=box;vm.createContext(box);
   const run=f=>vm.runInContext(read(f),box,{filename:f});
-  run('core/rules.js');run('games/list.js');box.MG.define=(id,g)=>{box.games[id]=g};
+  run('core/rules.js');box.location={protocol:'http:'};run('core/data.js');run('games/list.js');box.MG.define=(id,g)=>{box.games[id]=g};
   box.MG.list.forEach(g=>g.files.forEach(run));
+  Object.keys(box.games).forEach(id=>Object.assign(box.games[id],vm.runInContext('('+read('data/'+id+'.json')+')',box)));
   return{MG:box.MG,R:box.MG.rules,games:box.games,box,peek:code=>vm.runInContext(code,box)};
 }
 const files=(d='')=>fs.readdirSync(path.join(dir,d),{withFileTypes:true}).reduce((a,e)=>a.concat(e.isDirectory()?files(path.join(d,e.name)):path.join(d,e.name)),[]);

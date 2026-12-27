@@ -49,11 +49,28 @@ test('a game that cannot load says so, and opens on the next try',async()=>{
   const a=await open();await a.page.route('**/cars/game.js',r=>r.abort());await a.page.click('#g-cars');await a.page.waitForFunction(()=>/didn't open/.test(document.getElementById('note').textContent));
   await a.page.unroute('**/cars/game.js');await a.start('cars');await a.close();
 });
+test('new questions reach the TV without a new release, but not halfway through a saved game',async()=>{
+  const a=await open({players:1});await a.start('states');await a.key('Enter');await a.wait(900);const before=await a.game();
+  const fs=require('fs'),d=JSON.parse(fs.readFileSync(require('path').join(__dirname,'../../site/data/states.json'),'utf8'));
+  d.version='newer';d.levels.forEach(l=>l.items.forEach(p=>{p.city='<b>New</b> '+p.city}));
+  await a.page.route('**/data/states.json*',r=>r.fulfill({json:d}));
+  await a.page.reload();await a.key('Enter');await a.page.waitForSelector('#o0');assert.ok(!/New/.test(await a.text('#o0')));assert.deepEqual((await a.game()).order,before.order);
+  await a.key('Escape');await a.page.click('#home2');await a.wait(400);await a.start('states');await a.key('Enter');assert.match(await a.text('#o0'),/^<b>New<\/b> /);await a.close();
+});
+for(const [what,reply] of [['offline',r=>r.abort()],['sent a broken file',r=>r.fulfill({body:'{"levels":['})],['sent an incomplete file',r=>r.fulfill({json:{version:'x',levels:[]}})]])
+test('questions still load when the data is '+what,async()=>{
+  const a=await open({players:1});await a.page.route('**/data/*.json*',reply);await a.start('flags');assert.equal(await a.page.evaluate(()=>!!MG.shipped),true);
+  await a.page.unroute('**/data/*.json*');await a.key('Escape');await a.page.click('#home2');await a.wait(400);await a.start('flags');await a.page.evaluate(()=>{delete MG.shipped});
+  await a.page.route('**/data/*.json*',reply);await a.key('Escape');await a.wait(500);await a.page.click('#home2');await a.wait(400);await a.start('flags');assert.equal(await a.page.evaluate(()=>!!MG.shipped),false,'used the copy kept on the TV');await a.close();
+});
+test('the page opened straight from a folder works too',async()=>{
+  const a=await open();await a.page.goto('file://'+require('path').join(__dirname,'../../site/index.html'));await a.start('capitals');await a.key('Enter');await a.page.waitForSelector('#o0');await a.close();
+});
 test('a picture that comes up again is a different version',async()=>{
   const a=await open({players:1});const looks=[];
   for(let n=0;n<2;n++){await a.start('where-am-i');await a.key('Enter');await a.wait(900);const s=await a.game();looks.push(await a.page.evaluate(()=>JSON.parse(localStorage['mountain-games:looks'])['where-am-i']));if(n==0){
     // Mark every place as seen in this version, so whichever comes next must differ from it.
-    await a.page.evaluate(v=>{const all={};MG.list;LEVELS.forEach(l=>l.places.forEach(p=>{all[p.id]=v}));localStorage['mountain-games:looks']=JSON.stringify({'where-am-i':all})},s.look);looks[0]=s.look;await a.key('Escape');await a.page.click('#home2');await a.wait(400)}
+    await a.page.evaluate(v=>{const all={};JSON.parse(localStorage['mountain-games:data:where-am-i']).levels.forEach(l=>l.items.forEach(p=>{all[p.id]=v}));localStorage['mountain-games:looks']=JSON.stringify({'where-am-i':all})},s.look);looks[0]=s.look;await a.key('Escape');await a.page.click('#home2');await a.wait(400)}
     else assert.notEqual(s.look,looks[0])}
   await a.close();
 });

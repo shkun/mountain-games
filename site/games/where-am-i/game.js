@@ -1,6 +1,6 @@
-// Where Am I? Cartoon clips of 50 landmarks. The places are in places.js and the drawings in landmarks.js.
+// Where Am I? Cartoon clips of 50 landmarks. The places are in data/where-am-i.json and the drawings in landmarks.js.
 MG.define('where-am-i',{
-  levels:LEVELS.map(l=>({name:l.name,points:l.points,items:l.places})),
+  valid:p=>!!(LM[p.id]&&SKY[p.sky]&&GROUND[p.ground]&&BACK[p.back]&&Array.isArray(p.props)&&p.props.length&&p.props.every(x=>PROPS[x])),
   key:p=>p.land,
   group:p=>p.region,
   label:p=>[p.place,p.land],

@@ -23,15 +23,25 @@ A right answer earns 10 to 50 points depending on the level, or half on the seco
 Plain HTML, CSS and JavaScript in `site/`, with no build step and no server code.
 - `core/rules.js`: turns, points, difficulty and answer choices
 - `core/app.js`: the home page and the screens every game shares
+- `core/data.js`: fetches the questions
+- `data/`: the questions for each game
 - `core/remote.js`, `core/sound.js`, `core/store.js`: remote control, sound and music, saving
 - `games/list.js`: the list of games on the home page
 - `games/<name>/`: one folder per game
 
+## Questions
+The questions live in `site/data/`, one JSON file per game, separate from the code. The app fetches the file each time a new game starts, so a change reaches every TV without changing the app. If the file can't be fetched or is damaged, the TV uses its last good copy, then the copy shipped with the app. A saved game keeps the questions it started with.
+
+After editing a file by hand, run `npm run data`, then `npm test`. To serve the questions from somewhere else later, change `MG.dataUrl` in `games/list.js`.
+
+`npm run refresh` compares the country and state capitals with Wikidata and updates the files. `.github/workflows/refresh-data.yml` does the same on GitHub and proposes changes as a pull request. It is set to run only by hand.
+
 ## Add a game
 1. Make a folder in `site/games/` with a `tile.svg` and a `game.js`. `games/flags/game.js` is the one to copy. Keep the code inside a function, as it does, so names can't clash.
-2. Add an entry to `site/games/list.js`.
+2. Put the questions in `site/data/<name>.json` and run `npm run data`.
+3. Add an entry to `site/games/list.js`.
 
-A game gives `MG.define` five `levels` (each with a `name`, `points` and at least six `items`) and these small functions: `key` (what makes an answer unique), `group` (what makes two answers look alike), `label` (button text), `answer` (words after "You found"), and `image` (a picture file) or `draw` (canvas). `ask` is the question (text, or a function if it names the item). Optional: `title` puts a name on the picture, and `still: true` means a drawing doesn't move. Add `looks: 2` or more if the picture has different versions: the version number is passed to `image` and `draw`, and the app never shows the same one twice in a row for an item. Games must not share pictures. Each item needs an `id`, a `clue` and a `fact`. The tests check new games automatically.
+The question file has five `levels`, each with a `name`, `points` and at least six `items`. The game gives `MG.define` these small functions: `key` (what makes an answer unique), `group` (what makes two answers look alike), `label` (button text), `answer` (words after "You found"), and `image` (a picture file) or `draw` (canvas). `ask` is the question (text, or a function if it names the item). Optional: `title` puts a name on the picture, and `still: true` means a drawing doesn't move. Add `looks: 2` or more if the picture has different versions: the version number is passed to `image` and `draw`, and the app never shows the same one twice in a row for an item. Games must not share pictures. Each item needs an `id`, a `clue` and a `fact`. The tests check new games automatically.
 
 ## Tests
 `npm test` (Node 22) checks the rules, questions and pictures. It also rejects code and styles that older TV browsers can't run.

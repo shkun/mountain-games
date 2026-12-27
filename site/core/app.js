@@ -23,13 +23,15 @@ const per=()=>R.perLevel(game,S.players),count=()=>S.order.length,level=()=>R.le
 const item=()=>R.itemAt(game,S.order[S.i]),totals=()=>R.totals(S.pts,S.players,per()),solo=()=>S.players==1;
 const name=p=>'Player '+(p+1),tones=MG.sound.tones;
 const save=()=>MG.store.saveGame(S.phase=='end'?null:S),saveSet=()=>MG.store.saveSettings(set);
-function fresh(id){const g=games[id];return{game:id,players:set.players,phase:'level',i:0,order:R.makeOrder(g,set.players,Math.random),opts:[],miss:[],pts:[],left:R.SECONDS[0],option:g.option?g.option.choices[0][0]:''}}
+function fresh(id){const g=game;return{game:id,data:g.version,players:set.players,phase:'level',i:0,order:R.makeOrder(g,set.players,Math.random),opts:[],miss:[],pts:[],left:R.SECONDS[0],option:g.option?g.option.choices[0][0]:''}}
 
 const btn=(id,html,cls,off)=>'<button id="'+id+'" class="'+(cls||'')+'"'+(off?' disabled':'')+'>'+html+'</button>';
-const label=p=>{const l=game.label(p);return l[0]+(l[1]?'<small>'+l[1]+'</small>':'')};
+// Questions come from data files, so their words are never treated as page code.
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const label=p=>{const l=game.label(p);return esc(l[0])+(l[1]?'<small>'+esc(l[1])+'</small>':'')};
 const asking=()=>typeof game.ask=='function'?game.ask(item()):game.ask;
 // The name on the picture: what is being asked about, if the game has one, and then the answer.
-const sign=()=>{const about=game.title?game.title(item()):'';return S.phase=='play'?about:S.phase=='yes'?label(item()).replace(/small>/g,'span>')+(about?'<span>'+about+'</span>':''):''};
+const sign=()=>{const about=game.title?game.title(item()):'';return S.phase=='play'?esc(about):S.phase=='yes'?label(item()).replace(/small>/g,'span>')+(about?'<span>'+esc(about)+'</span>':''):''};
 const optionName=()=>game.option.choices.filter(c=>c[0]==S.option)[0][1];
 const optionBtn=()=>game.option?btn('option',game.option.name+': '+optionName()):'';
 const sum=(l,p)=>S.pts.reduce((a,x,i)=>a+(R.levelOf(i,per())==l&&R.playerFor(i,S.players,per())==p?x:0),0);
@@ -59,7 +61,7 @@ function show(focus){
   if(f=='level'){
     const l=game.levels[level()];
     say=level()?'Level '+(level()+1)+'! These are getting trickier.':solo()?"Hi, I'm Pip! Let's see how many you know.":"Hi, I'm Pip! Take turns with the remote. "+name(turn())+' goes first.';
-    h='<h2>Level '+(level()+1)+' of '+game.levels.length+': '+l.name+'</h2>'+bars+'<p class="sub">'+l.points+' points for the first try, '+l.points/2+' for the second.</p>'+btn('go',level()?'Next level':"Let's go!",'go')+(level()?'':optionBtn())+btn('menu','Menu','quiet');
+    h='<h2>Level '+(level()+1)+' of '+game.levels.length+': '+esc(l.name)+'</h2>'+bars+'<p class="sub">'+l.points+' points for the first try, '+l.points/2+' for the second.</p>'+btn('go',level()?'Next level':"Let's go!",'go')+(level()?'':optionBtn())+btn('menu','Menu','quiet');
   }else if(f=='play'){
     const m=S.miss;say=m.length?(m[m.length-1]<0?"Time's up! Clue: ":'Good try! Clue: ')+item().clue:solo()?asking().charAt(0).toUpperCase()+asking().slice(1):name(turn())+', '+asking();
     h='<h2>Question '+(S.i+1)+' of '+count()+'</h2>'+S.opts.map((o,k)=>btn('o'+k,label(R.itemAt(game,o)),'',m.indexOf(k)>=0)).join('')+btn('menu','Menu','quiet');
@@ -68,7 +70,7 @@ function show(focus){
     h='<h2>'+(p?'+'+p+' points'+(solo()?'':' for '+name(turn())):'No points this time')+'</h2>'+bars+btn('next',S.i==count()-1?(solo()?'See your score':'See who won'):'Next','go')+btn('menu','Menu','quiet');
   }else if(f=='end'){
     const w=R.winners(tt);say=solo()?'You scored '+tt[0]+' points. Well played!':w.length==1?WIN(w)+' Well played, everyone.':'What a close game! Well played, everyone.';
-    h='<h2>'+(solo()?'Your score':WIN(w))+'</h2><table><tr><th>Level</th>'+tt.map((x,p)=>'<th>'+(solo()?'Points':'P'+(p+1))+'</th>').join('')+'</tr>'+game.levels.map((l,n)=>'<tr><td>'+(many?n+1:l.name)+'</td>'+tt.map((x,p)=>'<td>'+sum(n,p)+'</td>').join('')+'</tr>').join('')+'</table>'+btn('again','Play again','go')+btn('home2','All games');
+    h='<h2>'+(solo()?'Your score':WIN(w))+'</h2><table><tr><th>Level</th>'+tt.map((x,p)=>'<th>'+(solo()?'Points':'P'+(p+1))+'</th>').join('')+'</tr>'+game.levels.map((l,n)=>'<tr><td>'+(many?n+1:esc(l.name))+'</td>'+tt.map((x,p)=>'<td>'+sum(n,p)+'</td>').join('')+'</tr>').join('')+'</table>'+btn('again','Play again','go')+btn('home2','All games');
   }else{
     say='Taking a break. Your game is saved on this screen.';
     h='<h2>Menu</h2>'+btn('back','Keep playing','go')+optionBtn()+btn('m-music','Music: '+(set.music?'on':'off'))+btn('m-sound','Sound effects: '+(set.sound?'on':'off'))+btn('m-timer','Timer: '+(set.timer?'on':'off'))+btn('home2','All games','quiet');
@@ -89,7 +91,7 @@ function picture(){
 }
 function banner(html,color,ms){const b=$('banner');b.innerHTML=html;b.style.background=color;b.hidden=false;bannerUntil=Date.now()+ms}
 const hideBanner=()=>{$('banner').hidden=true};
-function levelUp(){S.phase='level';t=0;banner('Level '+(level()+1)+'<small>'+game.levels[level()].name+'</small>',PLUM,1e9);if(S.i)save();show()}
+function levelUp(){S.phase='level';t=0;banner('Level '+(level()+1)+'<small>'+esc(game.levels[level()].name)+'</small>',PLUM,1e9);if(S.i)save();show()}
 function ask(){S.phase='play';S.miss=[];S.look=R.nextLook(MG.store.look(S.game,item().id),game.looks,Math.random);if(game.looks)MG.store.saveLook(S.game,item().id,S.look);S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
 function reveal(wait){S.phase='yes';t=Math.max(t,17);lockUntil=Date.now()+wait;save();show()}
 function pick(k){
@@ -109,17 +111,18 @@ function drawTimer(d){
 }
 function open(id,saved){
   if(loading)return;
-  full();loading=id;homeNote='';if(!games[id])showHome(document.activeElement&&document.activeElement.id);
-  load(id,ok=>{
+  full();loading=id;homeNote='';showHome(document.activeElement&&document.activeElement.id);
+  load(id,found=>found?MG.data.get(id,games[id].valid,saved&&saved.data,begin):begin(null));
+  function begin(data){
     loading='';
-    if(!ok){homeNote="That game didn't open. Check the internet connection and try again.";return showHome('g-'+id)}
-    game=games[id];
-    if(saved&&!R.fits(game,saved)){MG.store.saveGame(null);homeNote='That saved game no longer fits, so please start a new one.';return showHome('g-'+id)}
+    if(!data){homeNote="That game didn't open. Check the internet connection and try again.";return showHome('g-'+id)}
+    game=Object.assign({},games[id],data);
+    if(saved&&(saved.data!=data.version||!R.fits(game,saved))){MG.store.saveGame(null);homeNote='That saved game no longer fits, so please start a new one.';return showHome('g-'+id)}
     set.last=id;saveSet();remote.guard();paused=false;shown='';last=0;lockUntil=Date.now()+300;
     S=saved||fresh(id);
     if(game.option&&!game.option.choices.some(c=>c[0]==S.option))S.option=game.option.choices[0][0];
     if(S.phase=='level')levelUp();else{t=S.phase=='yes'?17:0;hideBanner();show()}
-  });
+  }
 }
 function leave(){const id=S&&S.game;S=null;paused=false;hideBanner();showHome(MG.store.game()?'resume':'g-'+id)}
 function press(id){

@@ -1,0 +1,62 @@
+{"version":"31f6da4a8035","levels":[
+{"name":"Window shopper","points":10,"items":[
+{"id":"apple","name":"Apple","kind":"tech","clue":"It makes the iPhone, and it is also a fruit.","fact":"The bite was added so nobody would mistake the picture for a cherry."},
+{"id":"youtube","name":"YouTube","kind":"media","clue":"People watch videos here. The logo is a play button.","fact":"The first video on the site was filmed at a zoo."},
+{"id":"mcdonalds","name":"McDonald's","kind":"food","clue":"Happy Meals come from here.","fact":"The logo is known as the Golden Arches."},
+{"id":"nike","name":"Nike","kind":"sport","clue":"It makes sports shoes. The logo is called the Swoosh.","fact":"It is named after the Greek goddess of victory."},
+{"id":"google","name":"Google","kind":"tech","clue":"People use it to search the internet.","fact":"Its name comes from \"googol\", a 1 followed by 100 zeros."},
+{"id":"starbucks","name":"Starbucks","kind":"food","clue":"This is a coffee shop.","fact":"The woman in the logo is a siren, a kind of mermaid with two tails."},
+{"id":"netflix","name":"Netflix","kind":"media","clue":"People stream films and shows here.","fact":"It began by sending DVDs through the post."},
+{"id":"amazon","name":"Amazon","kind":"shop","clue":"It sells almost everything online, and it is also a huge river.","fact":"The arrow goes from A to Z, and it is a smile too."},
+{"id":"spotify","name":"Spotify","kind":"media","clue":"People listen to music with this green app.","fact":"It was started in Sweden."},
+{"id":"playstation","name":"PlayStation","kind":"play","clue":"This is a game console made by Sony.","fact":"Its buttons have a triangle, a circle, a cross and a square."}
+]},
+{"name":"Smart shopper","points":20,"items":[
+{"id":"puma","name":"Puma","kind":"sport","clue":"It makes sports shoes, and it is also a big cat.","fact":"Its founder was the brother of the man who started Adidas."},
+{"id":"target","name":"Target","kind":"shop","clue":"It is a big American shop, and you aim at one in archery.","fact":"Its mascot is a white dog called Bullseye."},
+{"id":"xbox","name":"Xbox","kind":"play","clue":"This is Microsoft's game console.","fact":"Its first name was going to be the DirectX Box."},
+{"id":"microsoft","name":"Microsoft","kind":"tech","clue":"Bill Gates helped start this company, which makes Windows.","fact":"It was started in 1975."},
+{"id":"instagram","name":"Instagram","kind":"media","clue":"People share photos here. The logo is a camera.","fact":"One of the first photos posted there showed a dog."},
+{"id":"roblox","name":"Roblox","kind":"play","clue":"People build and share their own games here.","fact":"The players make most of the games themselves."},
+{"id":"android","name":"Android","kind":"tech","clue":"This green robot runs on many phones.","fact":"Its older versions were named after sweets, such as Cupcake and Donut."},
+{"id":"whatsapp","name":"WhatsApp","kind":"media","clue":"It is a chat app. The logo is a telephone in a speech bubble.","fact":"Its name sounds like the question \"What's up?\""},
+{"id":"facebook","name":"Facebook","kind":"media","clue":"The logo is a small letter f.","fact":"It was started by college students in 2004."},
+{"id":"duolingo","name":"Duolingo","kind":"tech","clue":"A green owl helps you learn languages here.","fact":"The owl is called Duo."}
+]},
+{"name":"Brand spotter","points":30,"items":[
+{"id":"shell","name":"Shell","kind":"travel","clue":"This company sells petrol. You might find one on a beach.","fact":"The company's first owners once sold real seashells."},
+{"id":"mastercard","name":"Mastercard","kind":"money","clue":"People pay with this card. The logo is two circles that overlap.","fact":"The circles are red and yellow, with orange where they meet."},
+{"id":"nintendoswitch","name":"Nintendo Switch","kind":"play","clue":"You can play Mario on this console, at home or on the go.","fact":"The logo shows its two controllers."},
+{"id":"tacobell","name":"Taco Bell","kind":"food","clue":"It sells Mexican-style food, and something in its logo goes ding-dong.","fact":"It is named after its founder, Glen Bell."},
+{"id":"snapchat","name":"Snapchat","kind":"media","clue":"Pictures disappear in this app. The logo is a ghost.","fact":"The ghost has a name: Ghostface Chillah."},
+{"id":"tiktok","name":"TikTok","kind":"media","clue":"People share short videos here. It sounds like a clock.","fact":"The logo is a musical note."},
+{"id":"airbnb","name":"Airbnb","kind":"travel","clue":"People rent out their homes to travellers here.","fact":"It began with air beds on a living room floor."},
+{"id":"wikipedia","name":"Wikipedia","kind":"tech","clue":"This is a free encyclopedia that anyone can edit.","fact":"The first part of its name comes from a Hawaiian word for \"quick\"."},
+{"id":"twitch","name":"Twitch","kind":"play","clue":"People watch others play video games here.","fact":"The logo is a speech bubble with two eyes."},
+{"id":"pinterest","name":"Pinterest","kind":"media","clue":"People save ideas on boards here. The logo is a letter P.","fact":"The P is shaped like a pin."}
+]},
+{"name":"Logo detective","points":40,"items":[
+{"id":"huawei","name":"Huawei","kind":"tech","clue":"This phone company comes from China. The logo looks like a flower.","fact":"Its logo has eight petals."},
+{"id":"nbc","name":"NBC","kind":"media","clue":"This American TV channel has a peacock for a logo.","fact":"The peacock showed off that its programmes were in colour."},
+{"id":"underarmour","name":"Under Armour","kind":"sport","clue":"It makes sports clothes. The logo is a U and an A joined together.","fact":"It was started by an American football player."},
+{"id":"dropbox","name":"Dropbox","kind":"tech","clue":"People keep their files here. The logo is an open box.","fact":"Its founder had the idea after leaving his memory stick at home."},
+{"id":"steam","name":"Steam","kind":"play","clue":"People buy computer games here. It is also what a kettle makes.","fact":"The logo shows part of a steam engine."},
+{"id":"discord","name":"Discord","kind":"play","clue":"Gamers chat here. The logo looks like a game controller with a face.","fact":"The little character is called Clyde."},
+{"id":"ubisoft","name":"Ubisoft","kind":"play","clue":"This French company makes the Just Dance games.","fact":"It was started by five brothers."},
+{"id":"tripadvisor","name":"Tripadvisor","kind":"travel","clue":"Travellers write reviews here. The logo is an owl.","fact":"The owl is called Ollie."},
+{"id":"waze","name":"Waze","kind":"travel","clue":"This app helps drivers find the way and avoid traffic.","fact":"It was started in Israel."},
+{"id":"reebok","name":"Reebok","kind":"sport","clue":"This company makes sports shoes and began in England.","fact":"It is named after a kind of African antelope."}
+]},
+{"name":"Logo legend","points":50,"items":[
+{"id":"qantas","name":"Qantas","kind":"travel","clue":"This is an airline. The logo is a kangaroo.","fact":"It is one of the oldest airlines in the world."},
+{"id":"lufthansa","name":"Lufthansa","kind":"travel","clue":"This is a German airline. The logo is a flying bird.","fact":"The bird in the logo is a crane."},
+{"id":"atari","name":"Atari","kind":"play","clue":"This company made one of the first famous video games, Pong.","fact":"Its name comes from the board game Go."},
+{"id":"vodafone","name":"Vodafone","kind":"tech","clue":"This British phone company has a logo like a quotation mark.","fact":"Its name is made from the words voice, data and phone."},
+{"id":"bosch","name":"Bosch","kind":"tech","clue":"This German company makes drills, dishwashers and car parts.","fact":"It was started in 1886."},
+{"id":"johndeere","name":"John Deere","kind":"travel","clue":"This company makes green and yellow tractors.","fact":"It is named after a blacksmith who made better ploughs."},
+{"id":"barclays","name":"Barclays","kind":"money","clue":"This is a British bank. The logo is an eagle.","fact":"It opened one of the first cash machines in the world, in 1967."},
+{"id":"unilever","name":"Unilever","kind":"shop","clue":"It makes soap, food and ice cream. The logo is a U made of tiny pictures.","fact":"Each tiny picture stands for something the company cares about or makes."},
+{"id":"strava","name":"Strava","kind":"sport","clue":"Runners and cyclists record their trips with this app.","fact":"Its name is Swedish for \"strive\"."},
+{"id":"hsbc","name":"HSBC","kind":"money","clue":"This is a big bank that began in Hong Kong and Shanghai.","fact":"Its name is four letters long, and two of them stand for Hong Kong and Shanghai."}
+]}
+]}

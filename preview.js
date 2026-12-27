@@ -2,7 +2,7 @@
 // Needs only Node. The app itself is plain files, so any web host can serve site/ as it is.
 const http=require('http'),fs=require('fs'),path=require('path'),os=require('os');
 const ROOT=path.join(__dirname,'site'),PORT=Number(process.env.PORT)||8080;
-const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
+const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8'};
 const server=http.createServer((req,res)=>{
   let name;try{name=decodeURIComponent(req.url.split('?')[0])}catch(e){res.writeHead(400);return res.end()}
   const file=path.join(ROOT,name.endsWith('/')?name+'index.html':name);

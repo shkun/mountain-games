@@ -1,0 +1,52 @@
+{"version":"f1821d9a3239","levels":[
+{"name":"Learner driver","points":10,"items":[
+{"id":"toyota","name":"Toyota","from":"as","clue":"This Japanese company makes the Corolla.","fact":"It grew out of a company that made weaving looms."},
+{"id":"bmw","name":"BMW","from":"eu","clue":"Its name is three letters long, and it comes from Germany.","fact":"The blue and white in this logo are the colours of Bavaria."},
+{"id":"ford","name":"Ford","from":"us","clue":"Henry started this company, and it makes the Mustang.","fact":"Its Model T was one of the first cars that many families could afford."},
+{"id":"jeep","name":"Jeep","from":"us","clue":"These cars are made for bumpy, muddy roads.","fact":"They were first built for soldiers in the Second World War."},
+{"id":"tesla","name":"Tesla","from":"us","clue":"This company is famous for electric cars.","fact":"It is named after the inventor Nikola, who worked on electricity."},
+{"id":"honda","name":"Honda","from":"as","clue":"The logo is the first letter of its name.","fact":"This company also makes motorbikes, and it once built a walking robot called ASIMO."},
+{"id":"mini","name":"MINI","from":"eu","clue":"Its name means very small.","fact":"The first ones, in 1959, were only about 3 metres long."},
+{"id":"volkswagen","name":"Volkswagen","from":"eu","clue":"The logo is a V on top of a W.","fact":"Its name is German for \"people's car\"."}
+]},
+{"name":"City driver","points":20,"items":[
+{"id":"audi","name":"Audi","from":"eu","clue":"Count the rings. There are four.","fact":"The four rings stand for four car makers that joined together."},
+{"id":"mercedes","name":"Mercedes-Benz","from":"eu","clue":"Its star has three points.","fact":"The points stand for land, sea and air."},
+{"id":"ferrari","name":"Ferrari","from":"eu","clue":"This Italian company is famous for fast red cars.","fact":"The prancing horse first belonged to an Italian fighter pilot."},
+{"id":"hyundai","name":"Hyundai","from":"as","clue":"This company comes from South Korea.","fact":"The slanted H can also be seen as two people shaking hands."},
+{"id":"chevrolet","name":"Chevrolet","from":"us","clue":"People call this logo the bow tie, and the nickname is Chevy.","fact":"It was started in 1911 by a racing driver called Louis."},
+{"id":"mazda","name":"Mazda","from":"as","clue":"This Japanese company makes the MX-5, a small open-top car.","fact":"Its logo looks like a pair of wings inside a ring."},
+{"id":"subaru","name":"Subaru","from":"as","clue":"The logo is a group of stars.","fact":"Its name is the Japanese word for a star cluster, the Pleiades."},
+{"id":"lamborghini","name":"Lamborghini","from":"eu","clue":"The logo is a charging bull.","fact":"This company also made tractors before it made sports cars."}
+]},
+{"name":"Road ranger","points":30,"items":[
+{"id":"mitsubishi","name":"Mitsubishi","from":"as","clue":"The logo is made of three diamonds.","fact":"Its name means \"three diamonds\" in Japanese."},
+{"id":"suzuki","name":"Suzuki","from":"as","clue":"This Japanese company also makes motorbikes. Its logo is an S.","fact":"It started out making weaving looms in 1909."},
+{"id":"renault","name":"Renault","from":"eu","clue":"This French company has a diamond for a logo.","fact":"Three brothers helped start it in 1899."},
+{"id":"citroen","name":"Citroën","from":"eu","clue":"The logo is two arrows pointing up. It comes from France.","fact":"The arrows show the teeth of a special kind of gear."},
+{"id":"opel","name":"Opel","from":"eu","clue":"The logo is a flash of lightning.","fact":"This German company made sewing machines and bicycles first."},
+{"id":"cadillac","name":"Cadillac","from":"us","clue":"American presidents ride in one of these.","fact":"It is named after the French explorer who founded Detroit."},
+{"id":"rollsroyce","name":"Rolls-Royce","from":"eu","clue":"The logo is two letters, one on top of the other. Its cars are very grand.","fact":"A small statue called the Spirit of Ecstasy stands on the front of its cars."},
+{"id":"bentley","name":"Bentley","from":"eu","clue":"Look for a B between two wings.","fact":"This British company won the 24-hour race at Le Mans five times between 1924 and 1930."}
+]},
+{"name":"Rally racer","points":40,"items":[
+{"id":"skoda","name":"Škoda","from":"eu","clue":"The logo is an arrow with wings. It comes from Czechia.","fact":"The company began in 1895 by making bicycles."},
+{"id":"seat","name":"SEAT","from":"eu","clue":"This company comes from Spain. You also sit on one!","fact":"Many of its cars are named after places in Spain, such as Ibiza and León."},
+{"id":"maserati","name":"Maserati","from":"eu","clue":"The logo is a trident, a spear with three points.","fact":"The trident comes from a statue of Neptune in Bologna, Italy."},
+{"id":"infiniti","name":"Infiniti","from":"as","clue":"The logo looks like a road going on for ever.","fact":"This is the luxury brand of Nissan."},
+{"id":"acura","name":"Acura","from":"as","clue":"The logo looks a little like the letter A.","fact":"This is the luxury brand of Honda."},
+{"id":"vauxhall","name":"Vauxhall","from":"eu","clue":"The logo is a griffin, part lion and part eagle.","fact":"Its cars are sold in the United Kingdom."},
+{"id":"smart","name":"Smart","from":"eu","clue":"Its name means clever, and its cars are tiny.","fact":"Its first car was only 2.5 metres long."},
+{"id":"mg","name":"MG","from":"eu","clue":"The logo is two letters inside a shape with eight sides.","fact":"The letters stand for Morris Garages, a car shop in Oxford."}
+]},
+{"name":"Grand champion","points":50,"items":[
+{"id":"bugatti","name":"Bugatti","from":"eu","clue":"This company makes some of the fastest cars in the world. Look for a backwards E and a B.","fact":"The letters are those of its founder, Ettore."},
+{"id":"polestar","name":"Polestar","from":"eu","clue":"This Swedish electric car company is named after a star.","fact":"It began as a racing team."},
+{"id":"lada","name":"Lada","from":"eu","clue":"The logo is an old sailing boat.","fact":"This company comes from Russia."},
+{"id":"tata","name":"Tata","from":"as","clue":"This company comes from India.","fact":"It also owns Jaguar and Land Rover."},
+{"id":"dsautomobiles","name":"DS","from":"eu","clue":"This French company's name is two letters long.","fact":"Said in French, its name sounds like the word for \"goddess\"."},
+{"id":"lucid","name":"Lucid","from":"us","clue":"This American electric car company has a very simple logo. It is an L.","fact":"Its name means clear and bright."},
+{"id":"scania","name":"Scania","from":"eu","clue":"This Swedish company makes big trucks and buses.","fact":"The griffin comes from the coat of arms of a region in Sweden."},
+{"id":"dacia","name":"Dacia","from":"eu","clue":"This company comes from Romania.","fact":"It shares its name with an ancient land where Romania is today."}
+]}
+]}

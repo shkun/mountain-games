@@ -5,6 +5,8 @@
   "description": "Learning games for families to play together on a TV",
   "devDependencies": { "playwright": "1.63.0" },
   "scripts": {
+    "data": "node scripts/data.js",
+    "refresh": "node scripts/refresh.js",
     "start": "node preview.js",
     "test": "node --test tests/*.test.js",
     "test:browser": "node --test tests/browser/*.test.js"

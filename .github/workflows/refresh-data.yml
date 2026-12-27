@@ -1,0 +1,28 @@
+# Checks the answers against Wikidata, and proposes any change as a pull request to read before it goes live.
+# Runs only when started by hand from the Actions tab. To run it every Monday, remove the # from the two schedule lines.
+name: Refresh game data
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: '17 9 * * 1'
+permissions: { contents: write, pull-requests: write }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/refresh.js | tee /tmp/report.txt
+        shell: bash
+      - run: npm test
+      - name: Propose the changes
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if git diff --quiet -- site/data; then echo "Nothing to change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C refresh-data
+          git add site/data && git commit -m "Refresh game data from Wikidata"
+          git push --force origin refresh-data
+          gh pr view refresh-data --json state --jq .state 2>/dev/null | grep -q OPEN || gh pr create --title "Refresh game data" --body-file /tmp/report.txt --head refresh-data
