@@ -7,7 +7,7 @@ const SITE=path.join(__dirname,'../site'),NEW_PER_RUN=3,PLACES_PER_RUN=20,PHOTOS
 // Flags that look the same as one already here, or are in dispute. Capitals that are in dispute, shared or moving. Landmarks where the country itself may be in dispute.
 const NO_FLAG=['td','mc','lu','af'],NO_CAPITAL=['il','ps','za','bo','lk','id','nl','gq','gw','st'],NO_PLACE=['il','ps'];
 // Places whose photo shows little to go by.
-const DULL=['wq180773','wq200200'];
+const DULL=['wq180773','wq200200','wq133575','wq193325'];
 // Places of mourning are not for a children's quiz.
 const NOT_FOR_KIDS=/camp|genocide|memorial|prison|slave|slavery|atomic|nuclear|\bwar\b|battle|massacre|cemetery|tomb of|Robben|Gor[ée]e|penal|convict/i;
 const NAME=/^\p{L}[\p{L} .,'’()-]{1,39}$/u;
@@ -53,17 +53,19 @@ const landOf=r=>LANDS[r.land]||r.land.replace(/^the /i,'');
 // Clues don't name a continent: Lake Baikal is in Asia, though its country counts as European.
 function newPlaces(data,rows,continentOf){
   const by={};rows.filter(r=>trusted(r)&&NAME.test(landOf(r))).forEach(r=>{const id='w'+r.l.split('/').pop().toLowerCase();(by[id]=by[id]||{id,rows:[],lands:new Set(),known:+r.known}).rows.push(r);by[id].lands.add(r.land)});
-  const names=new Set([].concat(...items(data).map(p=>[plain(p.place),plain(p.see.replace(/^the /,''))]))),have=new Set(items(data).map(p=>p.id)),all=Object.values(by).map(x=>x.known);
+  const names=new Set([].concat(...items(data).map(p=>[plain(p.place),plain(p.see.replace(/^the /,''))]))),have=new Set(items(data).map(p=>p.id));
   const already=n=>[...names].some(x=>n==x||(x.length>=5&&n.includes(x))); // so no Tower of London beside London
   if(items(data).filter(p=>p.drawn===false).length>=MAX_PLACES)return[];
-  return newest(Object.values(by).filter(x=>x.lands.size==1&&NO_PLACE.indexOf(x.rows[0].code.toLowerCase())<0&&!already(plain(x.rows[0].name))&&!plain(x.rows[0].name).includes(plain(landOf(x.rows[0])))&&continentOf(x.rows[0].code)),have)
+  return newest(Object.values(by).filter(x=>x.lands.size==1&&DULL.indexOf(x.id)<0&&NO_PLACE.indexOf(x.rows[0].code.toLowerCase())<0&&!already(plain(x.rows[0].name))&&!plain(x.rows[0].name).includes(plain(landOf(x.rows[0])))&&continentOf(x.rows[0].code)),have)
     .map(x=>{const r=x.rows[0],where=continentOf(r.code);return{photo:r.photo,item:{id:x.id,place:r.name,land:landOf(r),region:where.id,see:r.name,clue:spell(r.name),fact:/^(19[78]|199|20)\d/.test(r.since||'')?'It joined the World Heritage list in '+r.since.slice(0,4)+', so the whole world helps look after it.':'This is a World Heritage Site, a place the whole world wants to look after.',drawn:false,photos:[]}}});
 }
 const CONTINENTS={Europe:['eu','Europe'],Asia:['as','Asia'],Africa:['af','Africa'],Oceania:['oc','Oceania'],'North America':['na','North America'],'South America':['sa','South America']};
+// A little-known place can share its name with the famous one, as a hill in Alsace does with Mont Saint-Michel, so only well-known ones count.
+const FAMOUS=30; // Wikipedia languages
 function photosForDrawn(data,rows){
   const same=(a,b)=>a==b||(b=='United Kingdom'&&/^(England|Scotland|Wales|Northern Ireland)$/.test(a));
   return items(data).filter(p=>p.drawn!==false&&p.sky!='sea'&&!(p.photos||[]).length).map(p=>{
-    const r=rows.filter(r=>plain(r.name)==plain(p.see.replace(/^the /,''))&&trusted(r)&&same(p.land,landOf(r))).sort((a,b)=>b.known-a.known)[0];return r?{id:p.id,photo:r.photo}:null}).filter(Boolean);
+    const r=rows.filter(r=>plain(r.name)==plain(p.see.replace(/^the /,''))&&trusted(r)&&+r.known>=FAMOUS&&same(p.land,landOf(r))).sort((a,b)=>b.known-a.known)[0];return r?{id:p.id,photo:r.photo}:null}).filter(Boolean);
 }
 // Only free licences, and always with the maker's name.
 const LICENCE=/^(CC0|Public domain|CC BY(-SA)? [1-4]\.0)/i;
