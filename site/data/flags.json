@@ -1,4 +1,4 @@
-{"version":"b80cf067012e","levels":[
+{"version":"9d28644e5013","levels":[
 {"name":"Flag spotter","points":10,"items":[
 {"id":"us","name":"United States","look":"star","clue":"It has one star for each of its 50 states.","fact":"The 13 stripes stand for the first 13 colonies."},
 {"id":"gb","name":"United Kingdom","look":"cross","clue":"London is the capital, and the flag is nicknamed the Union Jack.","fact":"The flag combines three crosses, for Saint George, Saint Andrew and Saint Patrick."},
@@ -73,7 +73,8 @@
 {"id":"co","name":"Colombia","look":"stripes","clue":"Its capital is Bogotá.","fact":"The yellow stripe takes up half of the flag."},
 {"id":"cz","name":"Czechia","look":"stripes","clue":"Its capital is Prague.","fact":"The blue triangle was added in 1920."},
 {"id":"pe","name":"Peru","look":"upright","clue":"Machu Picchu is here.","fact":"Its people first grew potatoes thousands of years ago."},
-{"id":"th","name":"Thailand","look":"stripes","clue":"Its capital is Bangkok.","fact":"The flag looks the same when it is upside down."}
+{"id":"th","name":"Thailand","look":"stripes","clue":"Its capital is Bangkok.","fact":"The flag looks the same when it is upside down."},
+{"id":"sy","name":"Syria","look":"other","clue":"Its capital is Damascus.","fact":"About 24 million people live in this country.","file":"pictures/flags/sy.svg"}
 ]},
 {"name":"Flag expert","points":40,"items":[
 {"id":"hu","name":"Hungary","look":"stripes","clue":"Its capital is Budapest.","fact":"The Rubik's Cube was invented here."},
@@ -121,7 +122,9 @@
 {"id":"by","name":"Belarus","look":"other","clue":"Its capital is Minsk.","fact":"It has no sea coast, and it has 5 neighbours, more than most countries."},
 {"id":"md","name":"Moldova","look":"upright","clue":"Its capital is Chișinău.","fact":"It has no sea coast. Its neighbours are Romania and Ukraine."},
 {"id":"fj","name":"Fiji","look":"cross","clue":"Its capital is Suva.","fact":"It has no land borders, because the sea is all around it."},
-{"id":"rw","name":"Rwanda","look":"stripes","clue":"Its capital is Kigali.","fact":"It has no sea coast, and it has 4 neighbours, more than most countries."}
+{"id":"rw","name":"Rwanda","look":"stripes","clue":"Its capital is Kigali.","fact":"It has no sea coast, and it has 4 neighbours, more than most countries."},
+{"id":"tw","name":"Taiwan","look":"other","clue":"Its capital is Taipei.","fact":"About 23 million people live in this country.","file":"pictures/flags/tw.svg"},
+{"id":"kp","name":"North Korea","look":"other","clue":"Its capital is Pyongyang.","fact":"About 26 million people live in this country.","file":"pictures/flags/kp.svg"}
 ]},
 {"name":"Flag master","points":50,"items":[
 {"id":"ec","name":"Ecuador","look":"stripes","clue":"The Galápagos Islands belong to this country.","fact":"The big bird at the top of the shield is a condor."},
