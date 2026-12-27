@@ -1,4 +1,4 @@
-{"version":"9d28644e5013","levels":[
+{"version":"27571e3f7704","levels":[
 {"name":"Flag spotter","points":10,"items":[
 {"id":"us","name":"United States","look":"star","clue":"It has one star for each of its 50 states.","fact":"The 13 stripes stand for the first 13 colonies."},
 {"id":"gb","name":"United Kingdom","look":"cross","clue":"London is the capital, and the flag is nicknamed the Union Jack.","fact":"The flag combines three crosses, for Saint George, Saint Andrew and Saint Patrick."},
@@ -198,6 +198,9 @@
 {"id":"ad","name":"Andorra","look":"upright","clue":"The name has 7 letters and starts with A.","fact":"It has no sea coast. Its neighbours are France and Spain."},
 {"id":"li","name":"Liechtenstein","look":"stripes","clue":"Its capital is Vaduz.","fact":"It has no sea coast. Its neighbours are Austria and Switzerland."},
 {"id":"sm","name":"San Marino","look":"stripes","clue":"The name has 9 letters and starts with S.","fact":"Its only land neighbour is Italy."},
-{"id":"va","name":"Vatican City","look":"badge","clue":"The name has 11 letters and starts with V.","fact":"Its only land neighbour is Italy."}
+{"id":"va","name":"Vatican City","look":"badge","clue":"The name has 11 letters and starts with V.","fact":"Its only land neighbour is Italy."},
+{"id":"xk","name":"Kosovo","look":"other","clue":"Its capital is Pristina.","fact":"About one million people live in this country.","file":"pictures/flags/xk.svg"},
+{"id":"aw","name":"Aruba","look":"other","clue":"Its capital is Oranjestad.","fact":"About 110,000 people live in this country.","file":"pictures/flags/aw.svg"},
+{"id":"ck","name":"Cook Islands","look":"other","clue":"Its capital is Avarua.","fact":"About 14,000 people live in this country.","file":"pictures/flags/ck.svg"}
 ]}
 ]}
