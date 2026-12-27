@@ -1,0 +1,55 @@
+/* Laid out with flexbox and percentages only. LG TVs from 2018 and 2019 don't know CSS grid,
+   and flex gap, aspect-ratio, inset, clamp() and min() came later still. */
+@font-face{font-family:Fredoka;font-weight:500;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:600;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:700;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--sun:#ffd02f;--deep:#f2b400;--ink:#3b1a50;--hot:#ff5b45;--paper:#fffaf0}
+*{box-sizing:border-box;margin:0}
+html{font-size:18px}
+body{background:var(--sun);color:var(--ink);font:500 1rem/1.35 Fredoka,"Trebuchet MS",Verdana,sans-serif;overflow-x:hidden;min-height:100vh}
+[hidden]{display:none!important}
+main{padding:14px 14px 30px;max-width:640px;margin:0 auto}
+button{display:block;width:100%;font:600 1.15rem/1.15 Fredoka,"Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:1rem;min-height:3.2rem;padding:.5rem .8rem;margin-bottom:.8rem;box-shadow:0 .28rem 0 var(--ink);cursor:pointer}
+button small{display:block;font-weight:500;font-size:.8em}
+button:focus{outline:.28rem solid #fff;outline-offset:0;background:var(--ink);color:#fff}
+button.go{background:var(--hot);color:#2b0620}button.go:focus{background:var(--ink);color:#fff}
+button.on{box-shadow:inset 0 0 0 .28rem var(--hot),0 .28rem 0 var(--ink)}
+button:disabled{background:var(--deep);color:var(--ink);opacity:.55;box-shadow:none;text-decoration:line-through;cursor:default}
+button.quiet{background:transparent;box-shadow:none;min-height:2.6rem;font-size:.95rem;margin:0}button.quiet:focus{background:var(--ink)}
+.tv{background:var(--ink);border-radius:1.2rem;padding:.55rem}
+.scr{position:relative;padding-top:56.25%;border-radius:.8rem;overflow:hidden;background:#79c0e8}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+#timer{height:1.1rem;margin-top:.6rem;border-radius:.6rem;background:var(--deep);border:.2rem solid var(--ink);overflow:hidden;visibility:hidden}#timer.on{visibility:visible}
+#timer i{display:block;width:100%;height:100%;background:#2e8b3d}#timer.low i{background:var(--hot)}
+#sign{position:absolute;left:0;right:0;bottom:5%;text-align:center}#sign div{display:inline-block;background:var(--paper);border-radius:.9rem;padding:.2rem 1.3rem;font-weight:700;font-size:1.7rem;line-height:1.1;animation:pop .45s cubic-bezier(.3,1.7,.5,1)}#sign span{display:block;font-size:.55em;font-weight:500}
+#banner{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;font-weight:700;font-size:2.1rem;line-height:1.15}#banner small{font-size:.52em;font-weight:500}
+@keyframes pop{from{transform:scale(.3)}}@keyframes hop{50%{transform:translateY(-.8rem)}}
+.pip{display:flex;align-items:center;margin:.5rem 0 1rem}.pip svg{width:5rem;height:5rem;flex:none;margin-right:.4rem;overflow:visible}.pip svg.yay{animation:hop .45s ease-in-out 5}
+#talk{background:var(--paper);border-radius:1.1rem;padding:.7rem 1rem;min-height:4.2rem;flex:1;min-width:0;display:flex;align-items:center;font-size:1.1rem}
+#scores{display:flex;margin-bottom:1rem}.who{flex:1}.who+.who{margin-left:.7rem}
+.who{border-radius:1rem;padding:.35rem .4rem;text-align:center;color:var(--ink);background:var(--deep);font-size:.95rem}.who b{display:block;font-size:1.7rem;line-height:1.05;font-weight:700}
+#scores.many{flex-wrap:wrap;margin-bottom:.5rem}.many .who{flex:none;width:32%;margin:0 2% .4rem 0;padding:.15rem .2rem}.many .who:nth-child(3n){margin-right:0}.many .who+.who{margin-left:0}.many .who b{display:inline;font-size:1.25rem}
+h1{font-size:2rem;line-height:1.05;margin-bottom:.3rem}h2{font-size:1.25rem;line-height:1.15;margin-bottom:.7rem}.sub{margin-bottom:.8rem}
+.lv{display:flex;margin-bottom:.8rem}.lv i+i{margin-left:.35rem}.lv i{flex:1;height:.6rem;border-radius:.3rem;background:var(--deep);overflow:hidden}.lv i u{display:block;height:100%;background:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-bottom:.9rem;font-size:1rem}td,th{padding:.2rem .3rem;text-align:right;font-weight:500;border-bottom:2px solid var(--deep)}td:first-child,th:first-child{text-align:left}
+/* Picture games */
+#pics{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(#5fb0e6,#cfe9f3)}
+#pic{position:absolute;left:14%;top:9%;width:72%;height:70%;object-fit:contain;filter:drop-shadow(0 .3rem .5rem rgba(59,26,80,.45))}
+#pics~#sign{bottom:3%}
+/* Home page */
+#home{position:relative;min-height:100vh;padding:14px 14px 30px;overflow:hidden}
+#home>*{position:relative}#home .hills{position:absolute;left:0;bottom:0;width:100%;height:44%}
+header{display:flex;align-items:center;margin-bottom:1rem}header svg{width:5rem;height:5rem;flex:none;margin-right:.7rem;overflow:visible}header h1{margin:0}#note{font-size:1.05rem}
+#tiles{display:flex;flex-wrap:wrap;margin:0 -.5rem}.cell{width:50%;padding:0 .5rem 1rem}
+.tile{height:100%;margin:0;padding:.5rem .5rem .8rem;border-radius:1.2rem;text-align:center}.tile img{display:block;width:100%;border-radius:.8rem;margin-bottom:.5rem}.tile b{display:block;font-weight:700}
+.setup{display:flex;flex-wrap:wrap;align-items:center;background:var(--deep);border-radius:1.2rem;padding:.7rem .9rem}.setup button{margin:0}#pl{font-weight:700;margin-right:.8rem}
+#nums{display:flex;flex:1}.num{flex:1;padding:0;margin-right:.45rem!important}.num.on{background:var(--hot);box-shadow:0 .28rem 0 var(--ink)}.num.on:focus{background:var(--ink)}#music{margin-top:.8rem}
+@media (min-aspect-ratio:5/4){
+  /* TV and laptop: picture on the left, everything to press on the right. Sizes follow the screen width. */
+  html{font-size:1.55vw}main{max-width:none;padding:2.6vh 3vw 2vh;display:flex;align-items:flex-start}.left{width:65vw;flex:none}.right{flex:1;min-width:0;margin-left:2.2vw}
+  .pip{margin:1.2vh 0 0}#talk{font-size:1.25rem;min-height:5.4rem}button{min-height:4.05rem;margin-bottom:.8rem;font-size:1.3rem}h1{font-size:2.3rem}#sign div{font-size:2.3rem}#banner{font-size:3.4rem}
+  #home{padding:4vh 5vw 3vh}header{margin-bottom:1.1rem}header h1{font-size:3rem}#note{font-size:1.25rem}#resume{width:auto;min-width:40%;min-height:3.4rem}
+  .cell{width:33.333%;max-width:21rem}.setup{display:inline-flex;margin-top:.2rem}#nums{flex:none}.num{width:3.6rem;flex:none}#pl{font-size:1.4rem}#music{margin:0 0 0 .8rem;width:11rem}.setup button{min-height:3.4rem}
+}
+@media (min-aspect-ratio:19/10){.left{width:122vh}html{font-size:2.7vh}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}

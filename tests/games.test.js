@@ -1,0 +1,16 @@
+// Checks every game in the list, so a new game is covered as soon as it is added.
+const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),path=require('path'),{dir,read,files,loadAll}=require('./load');
+const {MG,games,peek}=loadAll(),items=g=>[].concat(...g.levels.map(l=>[...l.items]));
+test('every listed game is complete, and its files exist',()=>{assert.equal(new Set(MG.list.map(g=>g.id)).size,MG.list.length);MG.list.forEach(e=>{assert.ok(e.name&&e.blurb&&games[e.id],e.id);[e.tile,...e.files].forEach(f=>assert.ok(fs.existsSync(path.join(dir,f)),f))})});
+test('every game has five levels that are worth more each time, with room for six players',()=>Object.values(games).forEach(g=>{assert.equal(g.levels.length,5);g.levels.forEach((l,i)=>{assert.ok(l.name&&l.items.length>=6);assert.equal(l.points%2,0);if(i)assert.ok(l.points>g.levels[i-1].points)})}));
+test('every question has its words, and is used once',()=>Object.entries(games).forEach(([id,g])=>{const all=items(g);assert.equal(new Set(all.map(p=>p.id)).size,all.length,id);all.forEach(p=>{['id','clue','fact'].forEach(k=>assert.ok(p[k],id+' '+p.id+' '+k));assert.ok(g.key(p)&&g.group(p)&&g.label(p)[0]&&g.answer(p))})}));
+test('a clue never gives away the answer',()=>Object.values(games).forEach(g=>items(g).forEach(p=>[...g.label(p)].forEach(n=>assert.ok(!p.clue.toLowerCase().includes(n.toLowerCase()),p.id)))));
+test('every game shows either a drawing or a picture file that exists',()=>Object.values(games).forEach(g=>{assert.ok(g.draw||g.image);if(g.image)items(g).forEach(p=>assert.ok(fs.existsSync(path.join(dir,g.image(p))),g.image(p)))}));
+test('flag pictures are used, small and self-contained',()=>{const used=new Set(items(games.flags).map(p=>p.id+'.svg'));files('games/flags/img').forEach(f=>{assert.ok(used.has(path.basename(f)),f);const s=read(f);assert.ok(s.length<200000&&/viewBox/.test(s)&&!/<script|https?:\/\/(?!www\.w3\.org)/.test(s),f)})});
+test('Where Am I: all 50 places draw in every way to travel',()=>{
+  const G=peek('({LM,PROPS,SKY,GROUND,BACK,MODES})'),g=games['where-am-i'],grad={addColorStop(){}};assert.equal(items(g).length,50);
+  const ctx=new Proxy({},{get:(o,k)=>k in o?o[k]:k=='createLinearGradient'?()=>grad:(...a)=>a.forEach(v=>{if(typeof v=='number')assert.ok(isFinite(v),String(k))}),set:(o,k,v)=>{o[k]=v;return true}});
+  items(g).forEach((p,i)=>{assert.ok(G.LM[p.id]&&G.SKY[p.sky]&&G.GROUND[p.ground]&&G.BACK[p.back],p.id);p.props.forEach(x=>assert.ok(G.PROPS[x],x));g.option.choices.forEach(c=>[0,8,20,60].forEach(t=>g.draw(ctx,p,t,c[0],i)))})});
+test('nothing loads from another website, and paths work in any folder',()=>files().filter(f=>/\.(js|css|html)$/.test(f)).forEach(f=>{const s=read(f).replace(/http:\/\/www\.w3\.org\/\S*/g,'');assert.ok(!/https?:\/\//.test(s),f);assert.ok(!/(src|href)="\/|url\(\//.test(s),f)}));
+test('no syntax that older TV browsers reject',()=>files().filter(f=>f.endsWith('.js')).forEach(f=>assert.ok(!/\?\.[a-zA-Z_[(]|\?\?|catch\s*\{|\.\.\.\w+\s*[},]|\.(flatMap|flat|replaceAll|replaceChildren|matchAll)\(|Object\.fromEntries|\w\.at\(/.test(read(f)),f)));
+test('no page styles that older TV browsers ignore',()=>{const s=read('style.css').replace(/\/\*[^]*?\*\//g,'');assert.ok(!/grid|[^-]gap:|aspect-ratio:\s*\d+\s*\/\s*\d+\s*;|inset:|clamp\(|[^-]min\(|:is\(|:focus-visible/.test(s))});

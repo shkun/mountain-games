@@ -1,2 +1,37 @@
-# mountain-games
-Browser based games intended for kids and families
+# Mountain Games
+Learning games for kids and families, made for a TV browser and a remote. One to six players take turns.
+
+Games so far: **Where Am I?** (50 landmarks) and **Flags of Countries** (60 flags). Each has five levels that get harder.
+
+## Preview on your computer or TV
+Run `node preview.js`, then open the address it prints. The TV address works when both are on the same Wi-Fi. Without Node, open `site/index.html` in a browser on your computer.
+
+## Controls
+Arrows move, OK/Enter picks, Back opens the menu, and 1 to 4 pick an answer. A mouse, a pointer remote or touch works too.
+Music can be switched on or off on the home page and in the menu. The menu also has switches for sound effects and the timer. One unfinished game is saved in the browser.
+
+## Rules
+A right answer earns 10 to 50 points depending on the level, or half on the second try after a clue. The timer gives 30 seconds, then 15. Every player gets the same number of questions, so the length depends on the number of players.
+
+## Files
+Plain HTML, CSS and JavaScript in `site/`, with no build step and no server code.
+- `core/rules.js`: turns, points, difficulty and answer choices
+- `core/app.js`: the home page and the screens every game shares
+- `core/remote.js`, `core/sound.js`, `core/store.js`: remote control, sound and music, saving
+- `games/list.js`: the list of games on the home page
+- `games/<name>/`: one folder per game
+
+## Add a game
+1. Make a folder in `site/games/` with a `tile.svg` and a `game.js`. `games/flags/game.js` is the one to copy. Keep the code inside a function, as it does, so names can't clash.
+2. Add an entry to `site/games/list.js`.
+
+A game gives `MG.define` five `levels` (each with a `name`, `points` and at least six `items`) and these small functions: `key` (what makes an answer unique), `group` (what makes two answers look alike), `label` (button text), `answer` (words after "You found"), and `image` (a picture file) or `draw` (canvas). `ask` is the question. Each item needs an `id`, a `clue` and a `fact`. The tests check new games automatically.
+
+## Tests
+`npm test` (Node 22). They also reject code and styles that older TV browsers can't run.
+
+## Hosting
+Everything is static, uses relative paths and loads nothing from other websites. Any web host or content delivery network can serve `site/`, from as many places as needed. Scores and settings stay in each player's browser.
+
+## Credits
+Flag pictures are from [country-flags](https://github.com/hjnilsson/country-flags) (public domain). The Fredoka font is under the Open Font License, in `site/fonts/OFL.txt`.

@@ -1,0 +1,23 @@
+// Turns, points, difficulty and answer choices, checked for every game and every number of players.
+const test=require('node:test'),assert=require('node:assert'),{loadAll,seeded,plain}=require('./load');
+const {R,games}=loadAll(),each=fn=>Object.keys(games).forEach(id=>{for(let n=1;n<=6;n++)fn(games[id],n,id)});
+test('every player gets the same number of questions in every level',()=>each((g,n,id)=>{
+  const per=R.perLevel(g,n);assert.equal(per%n,0);assert.ok(per>=n);
+  g.levels.forEach((l,v)=>{const c=Array(n).fill(0);for(let i=v*per;i<(v+1)*per;i++)c[R.playerFor(i,n,per)]++;assert.ok(c.every(x=>x==per/n),id+' '+n+' players')})}));
+test('nobody answers twice in a row inside a level, unless playing alone',()=>each((g,n)=>{if(n==1)return;const per=R.perLevel(g,n);for(let i=1;i<per;i++)assert.notEqual(R.playerFor(i,n,per),R.playerFor(i-1,n,per))}));
+test('a different player starts each level',()=>each((g,n)=>{const per=R.perLevel(g,n);if(n>1)assert.notEqual(R.playerFor(0,n,per),R.playerFor(per,n,per))}));
+test('the order climbs the levels and never repeats a question',()=>each((g,n)=>{for(let s=1;s<15;s++){const o=R.makeOrder(g,n,seeded(s)),per=R.perLevel(g,n);assert.equal(o.length,R.totalFor(g,n));assert.equal(new Set(o.map(String)).size,o.length);o.forEach((q,i)=>assert.equal(q[0],R.levelOf(i,per)))}}));
+test('choices hold the answer once, with no two the same',()=>Object.values(games).forEach(g=>g.levels.forEach((l,v)=>l.items.forEach((p,i)=>{for(let s=1;s<20;s++){
+  const c=R.makeChoices(g,[v,i],seeded(s*97+i)),keys=c.map(x=>g.key(R.itemAt(g,x)));
+  assert.equal(c.length,v?4:3);assert.equal(keys.filter(k=>k==g.key(p)).length,1);assert.equal(new Set(keys).size,c.length)}}))));
+test('harder levels offer more look-alikes than easy ones',()=>Object.values(games).forEach(g=>{
+  const share=v=>{let same=0,all=0;g.levels[v].items.forEach((p,i)=>{for(let s=1;s<20;s++)R.makeChoices(g,[v,i],seeded(s*31+i)).map(x=>R.itemAt(g,x)).filter(x=>x!=p).forEach(x=>{all++;if(g.group(x)==g.group(p))same++})});return same/all};
+  assert.ok(share(4)>share(0)+.3)}));
+test('points: full, half, then none',()=>assert.deepEqual([0,1,2].map(m=>R.pointsFor(50,m)),[50,25,0]));
+test('totals go to the right player, and ties are shared',()=>{assert.deepEqual(plain(R.totals([10,20,30,40],2,4)),[40,60]);assert.deepEqual(plain(R.winners([5,9,9])),[1,2]);assert.deepEqual(plain(R.winners([7])),[0])});
+test('random never picks the same game twice in a row, and can pick every game',()=>{const seen=new Set(),r=seeded(5);let last='';for(let i=0;i<60;i++){const g=R.pickGame(['a','b','c'],last,r);assert.notEqual(g,last);seen.add(last=g)}assert.equal(seen.size,3);assert.equal(R.pickGame(['a'],'a',r),'a')});
+test('a saved game is kept only if it still fits',()=>{
+  const g=games.flags,s={game:'flags',players:3,phase:'level',i:0,order:plain(R.makeOrder(g,3,seeded(3))),opts:[],miss:[],pts:[]};
+  assert.ok(R.fits(g,s));
+  [null,{},{...s,players:9},{...s,players:2},{...s,phase:'end'},{...s,phase:'play'},{...s,i:999},{...s,pts:[10]},{...s,order:s.order.map(()=>[9,9])}].forEach(b=>assert.ok(!R.fits(g,b)));
+});
