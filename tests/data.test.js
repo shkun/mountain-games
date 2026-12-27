@@ -14,7 +14,7 @@ const start=id=>JSON.parse(fs.readFileSync(path.join(__dirname,'start',id+'.json
 const second=[...start('capitals').levels.flatMap(l=>l.items).map(p=>({cca2:p.id.toUpperCase(),name:{common:p.land.replace(/^the /,''),official:'-'},capital:[p.city],region:'Europe'}))];
 for(let i=0;i<110;i++)second.push({cca2:'Q'+String.fromCharCode(65+i%26)+Math.floor(i/26),name:{common:'Land '+String.fromCharCode(65+i%26,97+Math.floor(i/26)),official:'-'},capital:['Town '+String.fromCharCode(65+i%26,97+Math.floor(i/26))],region:'Asia'});
 second.push({cca2:'MA',name:{common:'Morocco',official:'-'},capital:['Rabat'],region:'Africa'},{cca2:'KZ',name:{common:'Kazakhstan',official:'-'},capital:['Astana'],region:'Asia'},{cca2:'TD',name:{common:'Chad',official:'-'},capital:["N'Djamena"],region:'Africa'});
-second.push({cca2:'PS',name:{common:'Palestine',official:'-'},capital:['Ramallah'],region:'Asia'});
+second.push({cca2:'IL',name:{common:'Israel',official:'-'},capital:['Jerusalem'],region:'Asia'},{cca2:'PS',name:{common:'Palestine',official:'-'},capital:['Ramallah'],region:'Asia'});
 const jpg=Buffer.concat([Buffer.from([0xff,0xd8]),Buffer.alloc(20000)]),svg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"/>');
 const site=(q,name,land,code,o)=>Object.assign({l:'http://www.wikidata.org/entity/'+q,name,title:name,land,code,known:'90',photo:'http://commons.wikimedia.org/wiki/Special:FilePath/'+name.replace(/ /g,'%20')+'.jpg'},o);
 function fake(change){const f={
@@ -42,3 +42,7 @@ test('refresh: a changed capital needs both sources, or is kept and reported',as
 test('refresh: a broken source stops the run before anything is saved',async()=>{await assert.rejects(go(f=>{f.rows=f.rows.slice(0,20)}),/looks broken/)});
 test('refresh: running it again the next day does not repeat anything',async()=>{const o=await go(),ids=o.all.flags.levels.flatMap(l=>l.items).map(p=>p.id);assert.equal(new Set(ids).size,ids.length)});
 test('refresh: only safe flag files and real photos',()=>{assert.ok(F.isFlag(svg));['<svg viewBox="0 0 1 1"><script/></svg>','<svg viewBox="0 0 1 1" onload="x"/>','<html></html>','<svg/>'].forEach(s=>assert.ok(!F.isFlag(Buffer.from(s)),s));assert.ok(F.isPhoto(jpg));assert.ok(!F.isPhoto(Buffer.alloc(20000)));assert.deepEqual([577827,37000000,1200000,8400,950].map(F.about),['580,000','37 million','one million','8,000','950'])});
+test('refresh: a credit names the maker cleanly, and never cuts a word in half',()=>{const c=m=>F.credit({maker:m,licence:'CC BY-SA 3.0',mime:'image/jpeg'});
+  assert.equal(c('No machine-readable author provided. Roybb95~commonswiki assumed (based on copyright claims).'),'Photo: Roybb95, CC BY-SA 3.0');assert.equal(c('Ana'),'Photo: Ana, CC BY-SA 3.0');assert.match(c('Somebody with a very long name and many collaborators assisting'),/^Photo: Somebody with a very long name and many…, CC/);assert.equal(c(''),null)});
+test('refresh: a disputed capital is not used as a clue, and new landmarks claim no continent',async()=>{const o=await go(f=>{f.rows.find(r=>r.code=='IL').known='999'});
+  assert.equal(find(o.all.flags,p=>p.id=='il').clue,'The name has 6 letters and starts with I.');o.all['where-am-i'].levels.flatMap(l=>l.items).filter(p=>p.drawn===false).forEach(p=>assert.match(p.clue,/^The name has/))});

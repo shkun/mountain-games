@@ -21,9 +21,10 @@ const countries=()=>ask('SELECT ?code ?name ?capital ?flag ?people ?cityPeople ?
 const states=()=>ask('SELECT ?name ?capital WHERE { ?s wdt:P31 wd:Q35657; wdt:P36 ?k. '+en('s','name')+en('k','capital')+'}');
 const PLACE='wdt:P18 ?photo; wdt:P17 ?c; wikibase:sitelinks ?known. ?a schema:about ?l; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title. ?c wdt:P297 ?code. '+en('c','land');
 // Well-known World Heritage Sites with a photo. Not whole towns (anything with a population): a street view gives too little to go on.
+// Each must have its number on UNESCO's list, because places are sometimes marked as World Heritage by mistake.
 // The list first and the details after, in parts, because asking for both at once is too slow for the source.
 async function sites(){
-  const ids=(await ask('SELECT DISTINCT ?l ?known WHERE { ?l wdt:P1435 wd:Q9259; wikibase:sitelinks ?known. FILTER(?known > 50) FILTER NOT EXISTS { ?l wdt:P1082 ?people } }')).map(r=>'wd:'+r.l.split('/').pop());
+  const ids=(await ask('SELECT DISTINCT ?l ?known WHERE { ?l wdt:P1435 wd:Q9259; wdt:P757 ?unesco; wikibase:sitelinks ?known. FILTER(?known > 50) FILTER NOT EXISTS { ?l wdt:P1082 ?people } }')).map(r=>'wd:'+r.l.split('/').pop());
   let rows=[];for(let i=0;i<ids.length;i+=100)rows=rows.concat(await ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { VALUES ?l { '+ids.slice(i,i+100).join(' ')+' } ?l '+PLACE+en('l','name')+'}'));
   return rows;
 }

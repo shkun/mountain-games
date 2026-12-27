@@ -36,7 +36,7 @@ const newest=(list,have)=>list.filter(c=>!have.has(c.id)).sort((a,b)=>b.known-a.
 function newFlags(data,found){
   const have=new Set(items(data).map(p=>p.id)),all=found.map(c=>c.known);
   return newest(found.filter(c=>c.nameOk&&c.cityOk&&c.flag&&c.people&&NO_FLAG.indexOf(c.id)<0&&!plain(c.city).includes(plain(c.name))),have)
-    .map(c=>({level:levelFor(c.known,all),flag:c.flag,item:{id:c.id,name:c.name.replace(/^the /i,''),look:'other',clue:'Its capital is '+c.city+'.',fact:'About '+about(c.people)+' people live in this country.',file:'pictures/flags/'+c.id+'.svg'}}));
+    .map(c=>({level:levelFor(c.known,all),flag:c.flag,item:{id:c.id,name:c.name.replace(/^the /i,''),look:'other',clue:NO_CAPITAL.indexOf(c.id)<0?'Its capital is '+c.city+'.':spell(c.name.replace(/^the /i,'')),fact:'About '+about(c.people)+' people live in this country.',file:'pictures/flags/'+c.id+'.svg'}}));
 }
 function newCapitals(data,found,mapped){
   const have=new Set(items(data).map(p=>p.id)),used=new Set(items(data).map(p=>plain(p.city))),all=found.map(c=>c.known);
@@ -47,13 +47,14 @@ function newCapitals(data,found,mapped){
 const trusted=r=>NAME.test(r.name)&&plain(r.title.replace(/\s*\(.*\)$/,''))==plain(r.name)&&!NOT_FOR_KIDS.test(r.name);
 const LANDS={'United States':'USA',"People's Republic of China":'China'};
 const landOf=r=>LANDS[r.land]||r.land.replace(/^the /i,'');
+// Clues don't name a continent: Lake Baikal is in Asia, though its country counts as European.
 function newPlaces(data,rows,continentOf){
   const by={};rows.filter(r=>trusted(r)&&NAME.test(landOf(r))).forEach(r=>{const id='w'+r.l.split('/').pop().toLowerCase();(by[id]=by[id]||{id,rows:[],lands:new Set(),known:+r.known}).rows.push(r);by[id].lands.add(r.land)});
   const names=new Set([].concat(...items(data).map(p=>[plain(p.place),plain(p.see.replace(/^the /,''))]))),have=new Set(items(data).map(p=>p.id)),all=Object.values(by).map(x=>x.known);
   const already=n=>[...names].some(x=>n==x||(x.length>=5&&n.includes(x))); // so no Tower of London beside London
   if(items(data).filter(p=>p.drawn===false).length>=MAX_PLACES)return[];
   return newest(Object.values(by).filter(x=>x.lands.size==1&&NO_PLACE.indexOf(x.rows[0].code.toLowerCase())<0&&!already(plain(x.rows[0].name))&&!plain(x.rows[0].name).includes(plain(landOf(x.rows[0])))&&continentOf(x.rows[0].code)),have)
-    .map(x=>{const r=x.rows[0],where=continentOf(r.code);return{level:levelFor(x.known,all),photo:r.photo,item:{id:x.id,place:r.name,land:landOf(r),region:where.id,see:r.name,clue:'This place is in '+where.name+'. '+spell(r.name),fact:'This is a World Heritage Site, a place the whole world wants to look after.',drawn:false,photos:[]}}});
+    .map(x=>{const r=x.rows[0],where=continentOf(r.code);return{level:levelFor(x.known,all),photo:r.photo,item:{id:x.id,place:r.name,land:landOf(r),region:where.id,see:r.name,clue:spell(r.name),fact:'This is a World Heritage Site, a place the whole world wants to look after.',drawn:false,photos:[]}}});
 }
 const CONTINENTS={Europe:['eu','Europe'],Asia:['as','Asia'],Africa:['af','Africa'],Oceania:['oc','Oceania'],'North America':['na','North America'],'South America':['sa','South America']};
 function photosForDrawn(data,rows){
@@ -63,7 +64,8 @@ function photosForDrawn(data,rows){
 }
 // Only free licences, and always with the maker's name.
 const LICENCE=/^(CC0|Public domain|CC BY(-SA)? [1-4]\.0)/i;
-function credit(i){if(!i||!LICENCE.test(i.licence)||i.mime!='image/jpeg')return null;const free=/^(CC0|Public)/i.test(i.licence);if(!i.maker&&!free)return null;return('Photo: '+(i.maker||'unknown').slice(0,60)+', '+i.licence).slice(0,110)}
+const maker=m=>{const s=m.replace(/^No machine-readable author provided\.\s*/i,'').replace(/~commonswiki/g,'').replace(/\s+assumed\b.*$/i,'').trim();return s.length<=50?s:s.slice(0,50).replace(/[\s,;:.(]*\S*$/,'')+'…'};
+function credit(i){if(!i||!LICENCE.test(i.licence)||i.mime!='image/jpeg')return null;const free=/^(CC0|Public)/i.test(i.licence);if(!i.maker&&!free)return null;return'Photo: '+(maker(i.maker||'')||'unknown')+', '+i.licence}
 const isPhoto=b=>b.length>10000&&b.length<900000&&b[0]==0xff&&b[1]==0xd8;
 const isFlag=b=>{const s=b.toString('utf8');return b.length<200000&&/<svg[\s>]/.test(s)&&/viewBox=|<svg[^>]*\swidth=/.test(s)&&!/<script|<foreignObject|\son\w+=|<image[^>]+href="http/i.test(s)};
 function write(file,b){const f=path.join(SITE,file);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)}
