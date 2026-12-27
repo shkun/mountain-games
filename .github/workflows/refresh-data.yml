@@ -1,28 +1,37 @@
-# Checks the answers against Wikidata, and proposes any change as a pull request to read before it goes live.
-# Runs only when started by hand from the Actions tab. To run it every Monday, remove the # from the two schedule lines.
-name: Refresh game data
+# Every day: pulls new questions and pictures from Wikidata and Wikimedia Commons, checks them, and publishes them if the checks pass.
+# If a source is down or a check fails, nothing changes and GitHub emails you. 10:17 UTC is 2:17 AM in California (3:17 in summer).
+name: Daily data refresh
 on:
+  schedule:
+    - cron: '17 10 * * *'
   workflow_dispatch:
-  # schedule:
-  #   - cron: '17 9 * * 1'
-permissions: { contents: write, pull-requests: write }
+concurrency: { group: refresh-data, cancel-in-progress: false }
+permissions: { contents: write, pages: write, id-token: write }
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    outputs: { changed: '${{ steps.save.outputs.changed }}' }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/refresh.js | tee /tmp/report.txt
+      - run: npm install --no-audit --no-fund
+      - name: Pull new data
         shell: bash
+        run: npm run --silent refresh | tee -a "$GITHUB_STEP_SUMMARY"
       - run: npm test
-      - name: Propose the changes
-        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Save the changes
+        id: save
         run: |
-          if git diff --quiet -- site/data; then echo "Nothing to change."; exit 0; fi
+          git add site/data site/pictures 2>/dev/null || git add site/data
+          if git diff --cached --quiet; then echo "Nothing new today."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C refresh-data
-          git add site/data && git commit -m "Refresh game data from Wikidata"
-          git push --force origin refresh-data
-          gh pr view refresh-data --json state --jq .state 2>/dev/null | grep -q OPEN || gh pr create --title "Refresh game data" --body-file /tmp/report.txt --head refresh-data
+          git commit -m "Daily data refresh"
+          git push origin HEAD:main
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'yes'
+    uses: ./.github/workflows/publish.yml

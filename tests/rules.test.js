@@ -21,4 +21,5 @@ test('a saved game is kept only if it still fits',()=>{
   assert.ok(R.fits(g,s));
   [null,{},{...s,players:9},{...s,players:2},{...s,phase:'end'},{...s,phase:'play'},{...s,i:999},{...s,pts:[10]},{...s,order:s.order.map(()=>[9,9])}].forEach(b=>assert.ok(!R.fits(g,b)));
 });
+test('photos count as more versions of a picture',()=>{const g={looks:4},f={file:'x'};assert.equal(R.looksOf(g,{}),4);assert.equal(R.looksOf(g,{photos:[f]}),5);assert.equal(R.photoOf(g,{photos:[f]},4),f);assert.equal(R.photoOf(g,{photos:[f]},3),null);assert.equal(R.looksOf(g,{drawn:false,photos:[f]}),1);assert.equal(R.photoOf(g,{drawn:false,photos:[f]},0),f);assert.equal(R.looksOf({},{}),1)});
 test('a picture that comes up again is never the version shown last time',()=>{const r=seeded(9),seen=new Set();for(let last=0;last<4;last++)for(let i=0;i<50;i++){const n=R.nextLook(last,4,r);assert.notEqual(n,last);assert.ok(n>=0&&n<4);seen.add(n)}assert.equal(seen.size,4);assert.equal(R.nextLook(0,2,r),1);assert.equal(R.nextLook(undefined,undefined,r),0);for(let i=0;i<20;i++)assert.ok([0,1].includes(R.nextLook(undefined,2,r)))});

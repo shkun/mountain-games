@@ -66,6 +66,13 @@ test('questions still load when the data is '+what,async()=>{
 test('the page opened straight from a folder works too',async()=>{
   const a=await open();await a.page.goto('file://'+require('path').join(__dirname,'../../site/index.html'));await a.start('capitals');await a.key('Enter');await a.page.waitForSelector('#o0');await a.close();
 });
+test('a landmark with only a photo shows the photo and its maker, and the timer waits for it',async()=>{
+  const a=await open({players:1}),fs=require('fs'),d=JSON.parse(fs.readFileSync(require('path').join(__dirname,'../../site/data/where-am-i.json'),'utf8'));
+  d.version='photos';d.levels[0].items=d.levels[0].items.map(p=>Object.assign({},p,{drawn:false,photos:[{file:'pictures/places/test.jpg',credit:'Photo: Ana, CC BY 4.0'}]}));let release;const held=new Promise(r=>{release=r});
+  await a.page.route('**/data/where-am-i.json*',r=>r.fulfill({json:d}));await a.page.route('**/pictures/places/test.jpg',async r=>{await held;r.fulfill({path:require('path').join(__dirname,'../../site/random.svg'),contentType:'image/svg+xml'})});
+  await a.start('where-am-i');await a.key('Enter');await a.wait(40000);assert.equal(await a.text('h2'),'Question 1 of 25');assert.equal(await a.page.isVisible('#cv'),false);assert.equal(await a.text('#credit'),'Photo: Ana, CC BY 4.0');
+  assert.ok(!/Time/.test(await a.text('#talk')));release();await a.page.waitForFunction(()=>document.getElementById('pic').style.visibility=='visible');await a.wait(31000);assert.match(await a.text('#talk'),/^Time's up/);await a.close();
+});
 test('a picture that comes up again is a different version',async()=>{
   const a=await open({players:1});const looks=[];
   for(let n=0;n<2;n++){await a.start('where-am-i');await a.key('Enter');await a.wait(900);const s=await a.game();looks.push(await a.page.evaluate(()=>JSON.parse(localStorage['mountain-games:looks'])['where-am-i']));if(n==0){

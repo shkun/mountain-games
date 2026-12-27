@@ -1,6 +1,7 @@
 // Where Am I? Cartoon clips of 50 landmarks. The places are in data/where-am-i.json and the drawings in landmarks.js.
 MG.define('where-am-i',{
-  valid:p=>!!(LM[p.id]&&SKY[p.sky]&&GROUND[p.ground]&&BACK[p.back]&&Array.isArray(p.props)&&p.props.length&&p.props.every(x=>PROPS[x])),
+  // Places without a drawing (drawn: false) have photos instead. A drawn place can have photos too, as more versions.
+  valid:p=>p.drawn===false?!!(p.photos&&p.photos.length&&p.place&&p.land&&p.region&&p.see):!!(LM[p.id]&&SKY[p.sky]&&GROUND[p.ground]&&BACK[p.back]&&Array.isArray(p.props)&&p.props.length&&p.props.every(x=>PROPS[x])),
   key:p=>p.land,
   group:p=>p.region,
   label:p=>[p.place,p.land],

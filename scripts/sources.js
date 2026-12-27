@@ -1,0 +1,33 @@
+// Talks to the open sources: Wikidata for facts, Wikimedia Commons for pictures. Nothing here decides what goes into the games.
+const AGENT={'User-Agent':'mountain-games-refresh/1.0 (daily data refresh)'};
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+async function get(url,accept){
+  for(let n=1;;n++){
+    let r=null,why='';try{r=await fetch(url,{headers:Object.assign({Accept:accept||'*/*'},AGENT),signal:AbortSignal.timeout(90000)});if(r.ok)return r;why='answered '+r.status}catch(e){why=e.message+(e.cause?' ('+(e.cause.code||e.cause.message)+')':'')}
+    if(n==3||(r&&r.status<500&&r.status!=429))throw new Error(new URL(url).host+' '+why);
+    await pause(5000*n);
+  }
+}
+async function ask(query){
+  const r=await get('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(query),'application/sparql-results+json');
+  return (await r.json()).results.bindings.map(b=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,v.value])));
+}
+const en=(v,l)=>'?'+v+' rdfs:label ?'+l+'. FILTER(LANG(?'+l+')="en") ';
+// Every independent country today: code, name, capital, flag picture, how many people, and how well known (number of Wikipedias).
+const countries=()=>ask('SELECT ?code ?name ?capital ?flag ?people ?cityPeople ?continent ?known WHERE { ?c wdt:P31 wd:Q3624078; wdt:P297 ?code; wdt:P36 ?k; wikibase:sitelinks ?known. FILTER NOT EXISTS { ?c wdt:P576 ?gone } OPTIONAL { ?c wdt:P41 ?flag } OPTIONAL { ?c wdt:P1082 ?people } OPTIONAL { ?k wdt:P1082 ?cityPeople } OPTIONAL { ?c wdt:P30 ?t. ?t rdfs:label ?continent. FILTER(LANG(?continent)="en") } '+en('c','name')+en('k','capital')+'}');
+const states=()=>ask('SELECT ?name ?capital WHERE { ?s wdt:P31 wd:Q35657; wdt:P36 ?k. '+en('s','name')+en('k','capital')+'}');
+const PLACE='wdt:P18 ?photo; wdt:P17 ?c; wikibase:sitelinks ?known. ?a schema:about ?l; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?title. ?c wdt:P297 ?code. '+en('c','land');
+// Well-known World Heritage Sites with a photo.
+const sites=()=>ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { ?l wdt:P1435 wd:Q9259; '+PLACE+en('l','name')+'FILTER(?known > 50) }');
+// Photos of the landmarks that already have a drawing, looked up by name.
+const named=names=>ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { VALUES ?name { '+names.map(n=>JSON.stringify(n)+'@en').join(' ')+' } ?l rdfs:label ?name; '+PLACE+'}');
+const fileName=url=>decodeURIComponent(url.split('/').pop()).replace(/_/g,' ');
+// A picture's address, licence and maker, at a size that suits a TV.
+async function info(file){
+  const r=await get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1280&titles='+encodeURIComponent('File:'+file));
+  const p=Object.values((await r.json()).query.pages)[0],i=p.imageinfo&&p.imageinfo[0];if(!i)return null;
+  const m=i.extmetadata||{},text=k=>m[k]?String(m[k].value).replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&[a-z#0-9]+;/g,' ').replace(/\s+/g,' ').trim():'';
+  return{url:i.url,small:i.thumburl||i.url,mime:i.mime,page:i.descriptionurl,licence:text('LicenseShortName'),maker:text('Artist')};
+}
+const download=async url=>Buffer.from(await (await get(url)).arrayBuffer());
+module.exports={countries,states,sites,named,info,download,fileName};

@@ -9,6 +9,7 @@ MG.define('flags',{
   label:f=>[f.name],
   ask:'whose flag is this?',
   answer:f=>'the flag of '+(/^(United|Netherlands)/.test(f.name)?'the ':'')+f.name,
-  image:f=>'games/flags/img/'+f.id+'.svg'
+  valid:f=>!!f.name&&!!f.look,
+  image:f=>f.file||'games/flags/img/'+f.id+'.svg' // flags added by the daily refresh bring their own file
 });
 })();

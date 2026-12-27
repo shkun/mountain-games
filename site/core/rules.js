@@ -33,11 +33,15 @@ MG.rules=(function(){
   const pickGame=(ids,last,rand)=>{const pool=ids.length>1?ids.filter(x=>x!=last):ids;return pool[Math.floor(rand()*pool.length)]};
   // Which version of a picture to show: never the one shown last time this item came up. The first time, any of them.
   const nextLook=(last,looks,rand)=>!(looks>1)?0:isWhole(last)&&last>=0?(last+1+Math.floor(rand()*(looks-1)))%looks:Math.floor(rand()*looks);
+  // How many versions of its picture an item has: the game's own (none if it was never drawn), then any photos.
+  const ownLooks=(game,p)=>p.drawn===false?0:game.looks||1;
+  const looksOf=(game,p)=>ownLooks(game,p)+(p.photos?p.photos.length:0);
+  const photoOf=(game,p,look)=>(p.photos||[])[look-ownLooks(game,p)]||null;
   // Checks a saved game still fits the current questions, in case the app changed since it was saved.
   const okQ=(game,q)=>Array.isArray(q)&&!!game.levels[q[0]]&&!!game.levels[q[0]].items[q[1]];
   const fits=(game,s)=>!!s&&isWhole(s.players)&&s.players>=1&&s.players<=MAX_PLAYERS&&['level','play','yes'].indexOf(s.phase)>=0
     &&Array.isArray(s.order)&&s.order.length==totalFor(game,s.players)&&s.order.every(q=>okQ(game,q))
     &&isWhole(s.i)&&s.i>=0&&s.i<s.order.length&&Array.isArray(s.miss)&&Array.isArray(s.pts)&&s.pts.length==s.i+(s.phase=='yes'?1:0)
     &&Array.isArray(s.opts)&&s.opts.every(q=>okQ(game,q))&&(s.phase=='level'||s.opts.length>=3);
-  return{SECONDS,MAX_PLAYERS,shuffle,perLevel,totalFor,levelOf,playerFor,pointsFor,makeOrder,itemAt,makeChoices,totals,winners,pickGame,nextLook,fits};
+  return{SECONDS,MAX_PLAYERS,shuffle,perLevel,totalFor,levelOf,playerFor,pointsFor,makeOrder,itemAt,makeChoices,totals,winners,pickGame,nextLook,looksOf,photoOf,fits};
 })();

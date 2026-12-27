@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Learning games for families to play together on a TV",
-  "devDependencies": { "playwright": "1.63.0" },
+  "devDependencies": { "world-countries": "5.1.0", "playwright": "1.63.0" },
   "scripts": {
     "data": "node scripts/data.js",
     "refresh": "node scripts/refresh.js",

@@ -79,20 +79,22 @@ function show(focus){
   const el=(focus&&$(focus))||$('panel').querySelector('.go')||$('panel').querySelector('button:not([disabled])');if(el)el.focus();
 }
 // Games show either a drawing on the canvas or a picture file. The clock waits until the picture has arrived.
+const onQuestion=()=>S.phase=='play'||S.phase=='yes';
+const photoNow=()=>onQuestion()?R.photoOf(game,item(),S.look||0):null;
 function picture(){
-  const im=$('pic'),src=game.image&&(S.phase=='play'||S.phase=='yes')?game.image(item(),S.look||0):'';
-  $('cv').hidden=!game.draw;$('pics').hidden=!src;if(!src){ready=true;shown='';return}
+  const im=$('pic'),photo=photoNow(),src=photo?photo.file:game.image&&onQuestion()?game.image(item(),S.look||0):'';
+  $('cv').hidden=!game.draw||!!photo;$('pics').className=photo?'photo':'';$('credit').textContent=photo?photo.credit:'';$('pics').hidden=!src;if(!src){ready=true;shown='';return}
   if(src==shown)return;
   shown=src;ready=false;im.style.visibility='hidden';
   im.onload=()=>{ready=true;im.style.visibility='visible'};
   im.onerror=()=>{$('talk').textContent='The picture is taking a while. Check the internet connection.';setTimeout(()=>{if(shown==src)im.src=src+'?again='+Date.now()},2500)};
   im.src=src;
-  const n=S.order[S.i+1];if(n){const p=R.itemAt(game,n);for(let v=0;v<(game.looks||1);v++)new Image().src=game.image(p,v)} // fetch the next one early
+  const n=S.order[S.i+1];if(n){const p=R.itemAt(game,n);if(game.image)for(let v=0;v<(game.looks||1);v++)new Image().src=game.image(p,v);(p.photos||[]).forEach(x=>{new Image().src=x.file})} // fetch the next one early
 }
 function banner(html,color,ms){const b=$('banner');b.innerHTML=html;b.style.background=color;b.hidden=false;bannerUntil=Date.now()+ms}
 const hideBanner=()=>{$('banner').hidden=true};
 function levelUp(){S.phase='level';t=0;banner('Level '+(level()+1)+'<small>'+esc(game.levels[level()].name)+'</small>',PLUM,1e9);if(S.i)save();show()}
-function ask(){S.phase='play';S.miss=[];S.look=R.nextLook(MG.store.look(S.game,item().id),game.looks,Math.random);if(game.looks)MG.store.saveLook(S.game,item().id,S.look);S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
+function ask(){S.phase='play';S.miss=[];const many=R.looksOf(game,item());S.look=R.nextLook(MG.store.look(S.game,item().id),many,Math.random);if(many>1)MG.store.saveLook(S.game,item().id,S.look);S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
 function reveal(wait){S.phase='yes';t=Math.max(t,17);lockUntil=Date.now()+wait;save();show()}
 function pick(k){
   if(S.phase!='play'||!S.opts[k]||S.miss.indexOf(k)>=0)return;
@@ -160,7 +162,7 @@ function frame(now){
   const d=last?now-last:33;if(last&&d<30)return;last=now;
   if(!$('banner').hidden&&Date.now()>bannerUntil)hideBanner();
   drawTimer(d);
-  if(paused||!game.draw||S.phase=='level'||S.phase=='end')return;
+  if(paused||!game.draw||photoNow()||S.phase=='level'||S.phase=='end')return;
   if($('banner').hidden)t+=Math.min(.1,d/1000)*1.15;
   if(game.still){const now=S.game+S.order[S.i]+'/'+S.look;if(now==drawn)return;drawn=now}else drawn=''; // a still picture is drawn once
   const s=SIZES[size],begun=performance.now();

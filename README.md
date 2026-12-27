@@ -34,7 +34,15 @@ The questions live in `site/data/`, one JSON file per game, separate from the co
 
 After editing a file by hand, run `npm run data`, then `npm test`. To serve the questions from somewhere else later, change `MG.dataUrl` in `games/list.js`.
 
-`npm run refresh` compares the country and state capitals with Wikidata and updates the files. `.github/workflows/refresh-data.yml` does the same on GitHub and proposes changes as a pull request. It is set to run only by hand.
+### Daily refresh
+`.github/workflows/refresh-data.yml` runs `npm run refresh` every day. Each run:
+- checks every country and state capital against Wikidata
+- adds up to three new flags, three new capitals and three new landmarks with photos
+- adds photos of landmarks that so far only had a drawing, as one more version of the picture
+
+Anyone can edit Wikidata, so nothing is taken from it alone. Countries and capitals must match a second source ([world-countries](https://github.com/mledoze/countries)), and a landmark must match the title of its English Wikipedia article. Clues and facts are built from checked values, never copied as free text. Photos need a free licence, and the maker's name is shown. If anything looks wrong, nothing is saved. Lines marked LOOK AT in the run's summary need a person.
+
+Logos are not refreshed, because open sources only hold some of them and they are trademarks. Hand-written clues and facts are kept.
 
 ## Add a game
 1. Make a folder in `site/games/` with a `tile.svg` and a `game.js`. `games/flags/game.js` is the one to copy. Keep the code inside a function, as it does, so names can't clash.
