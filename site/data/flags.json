@@ -1,4 +1,4 @@
-{"version":"27571e3f7704","levels":[
+{"version":"2b11e1ad5bb4","levels":[
 {"name":"Flag spotter","points":10,"items":[
 {"id":"us","name":"United States","look":"star","clue":"It has one star for each of its 50 states.","fact":"The 13 stripes stand for the first 13 colonies."},
 {"id":"gb","name":"United Kingdom","look":"cross","clue":"London is the capital, and the flag is nicknamed the Union Jack.","fact":"The flag combines three crosses, for Saint George, Saint Andrew and Saint Patrick."},
@@ -201,6 +201,9 @@
 {"id":"va","name":"Vatican City","look":"badge","clue":"The name has 11 letters and starts with V.","fact":"Its only land neighbour is Italy."},
 {"id":"xk","name":"Kosovo","look":"other","clue":"Its capital is Pristina.","fact":"About one million people live in this country.","file":"pictures/flags/xk.svg"},
 {"id":"aw","name":"Aruba","look":"other","clue":"Its capital is Oranjestad.","fact":"About 110,000 people live in this country.","file":"pictures/flags/aw.svg"},
-{"id":"ck","name":"Cook Islands","look":"other","clue":"Its capital is Avarua.","fact":"About 14,000 people live in this country.","file":"pictures/flags/ck.svg"}
+{"id":"ck","name":"Cook Islands","look":"other","clue":"Its capital is Avarua.","fact":"About 14,000 people live in this country.","file":"pictures/flags/ck.svg"},
+{"id":"nu","name":"Niue","look":"other","clue":"Its capital is Alofi.","fact":"About 2,000 people live in this country.","file":"pictures/flags/nu.svg"},
+{"id":"cw","name":"Curaçao","look":"other","clue":"Its capital is Willemstad.","fact":"About 150,000 people live in this country.","file":"pictures/flags/cw.svg"},
+{"id":"sx","name":"Sint Maarten","look":"other","clue":"Its capital is Philipsburg.","fact":"About 44,000 people live in this country.","file":"pictures/flags/sx.svg"}
 ]}
 ]}
