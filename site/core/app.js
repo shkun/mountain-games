@@ -27,6 +27,9 @@ function fresh(id){const g=games[id];return{game:id,players:set.players,phase:'l
 
 const btn=(id,html,cls,off)=>'<button id="'+id+'" class="'+(cls||'')+'"'+(off?' disabled':'')+'>'+html+'</button>';
 const label=p=>{const l=game.label(p);return l[0]+(l[1]?'<small>'+l[1]+'</small>':'')};
+const asking=()=>typeof game.ask=='function'?game.ask(item()):game.ask;
+// The name on the picture: what is being asked about, if the game has one, and then the answer.
+const sign=()=>{const about=game.title?game.title(item()):'';return S.phase=='play'?about:S.phase=='yes'?label(item()).replace(/small>/g,'span>')+(about?'<span>'+about+'</span>':''):''};
 const optionName=()=>game.option.choices.filter(c=>c[0]==S.option)[0][1];
 const optionBtn=()=>game.option?btn('option',game.option.name+': '+optionName()):'';
 const sum=(l,p)=>S.pts.reduce((a,x,i)=>a+(R.levelOf(i,per())==l&&R.playerFor(i,S.players,per())==p?x:0),0);
@@ -49,7 +52,7 @@ function show(focus){
   const f=paused?'menu':S.phase,on=S.phase!='end',tt=totals(),many=S.players>3;
   $('scores').className=many?'many':'';
   $('scores').innerHTML=tt.map((x,p)=>'<div class="who"'+(on&&turn()==p?' data-now style="background:'+COLORS[p]+';color:#fff"':'')+'><span>'+(solo()?'Score':many?'P'+(p+1):name(p))+'</span> <b>'+x+'</b></div>').join('');
-  $('sign').hidden=S.phase!='yes'||paused;$('sign').innerHTML=S.phase=='yes'?'<div>'+label(item()).replace(/small>/g,'span>')+'</div>':'';
+  const words=sign();$('sign').hidden=!words||paused;$('sign').innerHTML=words?'<div>'+words+'</div>':'';
   $('bird').setAttribute('class',(S.phase=='yes'&&S.pts[S.i]>0)||S.phase=='end'?'yay':'');
   const bars='<div class="lv">'+game.levels.map((l,n)=>'<i><u style="width:'+Math.min(100,Math.max(0,(S.pts.length-n*per())/per()*100))+'%"></u></i>').join('')+'</div>';
   let h='',say='';
@@ -58,7 +61,7 @@ function show(focus){
     say=level()?'Level '+(level()+1)+'! These are getting trickier.':solo()?"Hi, I'm Pip! Let's see how many you know.":"Hi, I'm Pip! Take turns with the remote. "+name(turn())+' goes first.';
     h='<h2>Level '+(level()+1)+' of '+game.levels.length+': '+l.name+'</h2>'+bars+'<p class="sub">'+l.points+' points for the first try, '+l.points/2+' for the second.</p>'+btn('go',level()?'Next level':"Let's go!",'go')+(level()?'':optionBtn())+btn('menu','Menu','quiet');
   }else if(f=='play'){
-    const m=S.miss;say=m.length?(m[m.length-1]<0?"Time's up! Clue: ":'Good try! Clue: ')+item().clue:solo()?game.ask.charAt(0).toUpperCase()+game.ask.slice(1):name(turn())+', '+game.ask;
+    const m=S.miss;say=m.length?(m[m.length-1]<0?"Time's up! Clue: ":'Good try! Clue: ')+item().clue:solo()?asking().charAt(0).toUpperCase()+asking().slice(1):name(turn())+', '+asking();
     h='<h2>Question '+(S.i+1)+' of '+count()+'</h2>'+S.opts.map((o,k)=>btn('o'+k,label(R.itemAt(game,o)),'',m.indexOf(k)>=0)).join('')+btn('menu','Menu','quiet');
   }else if(f=='yes'){
     const p=S.pts[S.i];say=(p?'Yes! You found ':'It was ')+game.answer(item())+'. '+item().fact;
@@ -148,7 +151,7 @@ const remote=MG.remote({
 });
 
 // Draws canvas games. If the TV can't keep up, the picture is drawn at a lower size instead of stuttering.
-const SIZES=[[1280,720],[960,540],[640,360]];let size=0,slow=0,frames=0;
+const SIZES=[[1280,720],[960,540],[640,360]];let size=0,slow=0,frames=0,drawn='';
 function frame(now){
   requestAnimationFrame(frame);if(!S){last=0;return}
   const d=last?now-last:33;if(last&&d<30)return;last=now;
@@ -156,8 +159,10 @@ function frame(now){
   drawTimer(d);
   if(paused||!game.draw||S.phase=='level'||S.phase=='end')return;
   if($('banner').hidden)t+=Math.min(.1,d/1000)*1.15;
+  if(game.still){const now=S.game+S.order[S.i];if(now==drawn)return;drawn=now}else drawn=''; // a still picture is drawn once
   const s=SIZES[size],begun=performance.now();
   ctx.setTransform(s[0]/1280,0,0,s[1]/720,0,0);game.draw(ctx,item(),t,S.option,S.i);
+  if(game.still)return;
   frames++;if(performance.now()-begun>28||d>70)slow++;
   if(frames==45){if(slow>22&&size<2){size++;$('cv').width=SIZES[size][0];$('cv').height=SIZES[size][1]}frames=slow=0}
 }

@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse;margin-bottom:.9rem;font-size:1rem}td,
 /* Home page */
 #home{position:relative;min-height:100vh;padding:14px 14px 30px;overflow:hidden}
 #home>*{position:relative}#home .hills{position:absolute;left:0;bottom:0;width:100%;height:44%}
-header{display:flex;align-items:center;margin-bottom:1rem}header svg{width:5rem;height:5rem;flex:none;margin-right:.7rem;overflow:visible}header h1{margin:0}#note{font-size:1.05rem}
+header{display:flex;flex-wrap:wrap;align-items:center;margin-bottom:1rem}header div{flex:1;min-width:0}#resume{margin:.8rem 0 0}header svg{width:5rem;height:5rem;flex:none;margin-right:.7rem;overflow:visible}header h1{margin:0}#note{font-size:1.05rem}
 #tiles{display:flex;flex-wrap:wrap;margin:0 -.5rem}.cell{width:50%;padding:0 .5rem 1rem}
 .tile{height:100%;margin:0;padding:.5rem .5rem .8rem;border-radius:1.2rem;text-align:center}.tile img{display:block;width:100%;border-radius:.8rem;margin-bottom:.5rem}.tile b{display:block;font-weight:700}
 .setup{display:flex;flex-wrap:wrap;align-items:center;background:var(--deep);border-radius:1.2rem;padding:.7rem .9rem}.setup button{margin:0}#pl{font-weight:700;margin-right:.8rem}
@@ -48,8 +48,8 @@ header{display:flex;align-items:center;margin-bottom:1rem}header svg{width:5rem;
   /* TV and laptop: picture on the left, everything to press on the right. Sizes follow the screen width. */
   html{font-size:1.55vw}main{max-width:none;padding:2.6vh 3vw 2vh;display:flex;align-items:flex-start}.left{width:65vw;flex:none}.right{flex:1;min-width:0;margin-left:2.2vw}
   .pip{margin:1.2vh 0 0}#talk{font-size:1.25rem;min-height:5.4rem}button{min-height:4.05rem;margin-bottom:.8rem;font-size:1.3rem}h1{font-size:2.3rem}#sign div{font-size:2.3rem}#banner{font-size:3.4rem}
-  #home{padding:4vh 5vw 3vh}header{margin-bottom:1.1rem}header h1{font-size:3rem}#note{font-size:1.25rem}#resume{width:auto;min-width:40%;min-height:3.4rem}
-  .cell{width:33.333%;max-width:21rem}.setup{display:inline-flex;margin-top:.2rem}#nums{flex:none}.num{width:3.6rem;flex:none}#pl{font-size:1.4rem}#music{margin:0 0 0 .8rem;width:11rem}.setup button{min-height:3.4rem}
+  #home{padding:2.2vh 6vw 1.5vh}header{margin-bottom:.7rem}header svg{width:4.2rem;height:4.2rem}header h1{font-size:2.6rem}#note{font-size:1.15rem}#resume{width:auto;min-width:19rem;min-height:3.4rem;margin:0 0 0 1rem}
+  .cell{width:25%;max-width:18rem;padding-bottom:.9rem}.tile{padding:.4rem .4rem .55rem;font-size:1.15rem}.tile img{margin-bottom:.35rem}.setup{display:inline-flex;margin-top:.2rem}#nums{flex:none}.num{width:3.6rem;flex:none}#pl{font-size:1.4rem}#music{margin:0 0 0 .8rem;width:11rem}.setup button{min-height:3.4rem}
 }
 @media (min-aspect-ratio:19/10){.left{width:122vh}html{font-size:2.7vh}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
