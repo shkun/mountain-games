@@ -25,7 +25,7 @@ const PLACE='wdt:P18 ?photo; wdt:P17 ?c; wikibase:sitelinks ?known. ?a schema:ab
 // The list first and the details after, in parts, because asking for both at once is too slow for the source.
 async function sites(){
   const ids=(await ask('SELECT DISTINCT ?l ?known WHERE { ?l wdt:P1435 wd:Q9259; wdt:P757 ?unesco; wikibase:sitelinks ?known. FILTER(?known > 50) FILTER NOT EXISTS { ?l wdt:P1082 ?people } }')).map(r=>'wd:'+r.l.split('/').pop());
-  let rows=[];for(let i=0;i<ids.length;i+=100)rows=rows.concat(await ask('SELECT ?l ?name ?title ?photo ?land ?code ?known WHERE { VALUES ?l { '+ids.slice(i,i+100).join(' ')+' } ?l '+PLACE+en('l','name')+'}'));
+  let rows=[];for(let i=0;i<ids.length;i+=100)rows=rows.concat(await ask('SELECT ?l ?name ?title ?photo ?land ?code ?known ?since WHERE { VALUES ?l { '+ids.slice(i,i+100).join(' ')+' } ?l '+PLACE+en('l','name')+'OPTIONAL { ?l p:P1435 ?s. ?s ps:P1435 wd:Q9259; pq:P580 ?since } }'));
   return rows;
 }
 // Photos of the landmarks that already have a drawing, looked up by name, a few at a time for the same reason.
@@ -36,7 +36,7 @@ async function named(names){
 const fileName=url=>decodeURIComponent(url.split('/').pop()).replace(/_/g,' ');
 // A picture's address, licence and maker, at a size that suits a TV.
 async function info(file){
-  const r=await get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1280&titles='+encodeURIComponent('File:'+file));
+  const r=await get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=960&titles='+encodeURIComponent('File:'+file));
   const p=Object.values((await r.json()).query.pages)[0],i=p.imageinfo&&p.imageinfo[0];if(!i)return null;
   const m=i.extmetadata||{},text=k=>m[k]?String(m[k].value).replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&[a-z#0-9]+;/g,' ').replace(/\s+/g,' ').trim():'';
   return{url:i.url,small:i.thumburl||i.url,mime:i.mime,page:i.descriptionurl,licence:text('LicenseShortName'),maker:text('Artist')};

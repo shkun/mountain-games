@@ -1,4 +1,5 @@
-// Company Logos. 50 brands, ten per level, best known first. Pictures are in img/.
+// Company Logos. More than 300 brands, best known first. Pictures are in img/.
+// Logos that spell out the name are only in the first level, so that new readers have a chance.
 // kind = what the company does, used to pick similar wrong answers in the harder levels.
 // The questions are in data/companies.json.
 (function(){

@@ -1,4 +1,4 @@
-// Car Logos. 40 makers, eight per level, best known first. Pictures are in img/.
+// Car Logos. Best known first. Makers of trucks and motorbikes are in here too. Pictures are in img/.
 // The first level has a few logos with letters in them, to help new readers.
 // The questions are in data/cars.json.
 (function(){

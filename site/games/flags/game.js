@@ -1,4 +1,4 @@
-// Flags of Countries. 60 flags, twelve per level, easiest first. Pictures are in img/, named by country code.
+// Flags of Countries. Nearly every country, easiest first. Pictures are in img/, named by country code.
 // look = what the flag looks like, used to pick similar wrong answers in the harder levels.
 // Left out on purpose: near-twins (such as Chad and Romania) and flags that changed recently.
 // The questions are in data/flags.json.

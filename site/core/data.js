@@ -6,7 +6,7 @@ MG.data=(function(){
   const isText=(x,max)=>typeof x=='string'&&x.length>0&&x.length<=max;
   // Pictures that came with the data must be files of this app, and photos must name their maker.
   const okFile=f=>isText(f,80)&&/^pictures\/[a-z]+\/[a-z0-9]+\.(jpg|svg)$/.test(f);
-  const okExtras=p=>(p.file===undefined||okFile(p.file))&&(p.photos===undefined||(Array.isArray(p.photos)&&p.photos.every(x=>x&&okFile(x.file)&&isText(x.credit,110))));
+  const okExtras=p=>(p.file===undefined||okFile(p.file))&&(p.near===undefined||(Array.isArray(p.near)&&p.near.length>0&&p.near.every(x=>isText(x,40)&&x!=p.city)))&&(p.photos===undefined||(Array.isArray(p.photos)&&p.photos.every(x=>x&&okFile(x.file)&&isText(x.credit,110))));
   // Refuses anything incomplete or oddly shaped. The refresh job uses the same check. Returns '' when all is well.
   function problem(d,valid){
     if(!d||!isText(d.version,40)||!Array.isArray(d.levels)||d.levels.length!=5)return 'not five levels with a version';

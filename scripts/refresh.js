@@ -3,7 +3,7 @@
 // Anyone can edit Wikidata, so nothing is taken from it alone: countries must match a second source, and landmarks must match
 // the title of their English Wikipedia article. Clues and facts are built here from checked values, never copied as free text.
 const fs=require('fs'),path=require('path'),{load,save}=require('./data'),{loadAll}=require('../tests/load');
-const SITE=path.join(__dirname,'../site'),NEW_PER_RUN=3,PHOTOS_PER_RUN=5,MAX_PLACES=200,MAX_CHANGES=3;
+const SITE=path.join(__dirname,'../site'),NEW_PER_RUN=3,PLACES_PER_RUN=15,PHOTOS_PER_RUN=10,MAX_PLACES=300,MAX_CHANGES=3;
 // Flags that look the same as one already here, or are in dispute. Capitals that are in dispute, shared or moving. Landmarks where the country itself may be in dispute.
 const NO_FLAG=['td','mc','lu','af'],NO_CAPITAL=['il','ps','za','bo','lk','id','nl'],NO_PLACE=['il','ps'];
 // Places of mourning are not for a children's quiz.
@@ -24,25 +24,26 @@ function gather(rows,second){
 // Checks answers already in a game. They change only when both sources agree on the new one. Otherwise a person should look.
 function checkCapitals(data,found,place){
   const next=copy(data),changes=[],unclear=[];
-  items(next).forEach(p=>{const f=found[p.id];
+  items(next).forEach(p=>{const f=found[p.id.replace(/ [23]$/,'')];
     if(f&&f.all.some(c=>plain(c)==plain(p.city)))return;
     if(!f||!f.ok){unclear.push(place(p)+': '+(f?'the sources disagree ('+f.all.join(', ')+')':'nothing found')+', kept '+p.city);return}
-    changes.push(place(p)+': '+p.city+' is now '+f.city);p.fact='The capital used to be '+p.city+'.';p.city=f.city;p.clue=spell(p.city)});
-  return{next,changes,unclear};
+    changes.push(place(p)+': '+p.city+' is now '+f.city);p.fact='The capital used to be '+p.city+'.';p.city=f.city;if(!p.flip)p.clue=spell(p.city)});
+  // A place can be asked about in more than one way, but is reported once.
+  return{next,changes:[...new Set(changes)],unclear:[...new Set(unclear)]};
 }
-// Better-known things go into easier levels. New ones never join the first two levels, which are for the youngest players.
-const levelFor=(known,all)=>{const s=all.slice().sort((a,b)=>b-a);return 2+Math.min(2,Math.floor(s.filter(x=>x>known).length/s.length*3))};
+// Better-known things go into easier levels. New ones never join the first level, which is for the youngest players.
+const levelFor=(known,all,first)=>{const s=all.slice().sort((a,b)=>b-a);return first+Math.min(4-first,Math.floor(s.filter(x=>x>known).length/s.length*(5-first)))};
 const newest=(list,have)=>list.filter(c=>!have.has(c.id)).sort((a,b)=>b.known-a.known||(a.id<b.id?-1:1));
 function newFlags(data,found){
   const have=new Set(items(data).map(p=>p.id)),all=found.map(c=>c.known);
   return newest(found.filter(c=>c.nameOk&&c.cityOk&&c.flag&&c.people&&NO_FLAG.indexOf(c.id)<0&&!plain(c.city).includes(plain(c.name))),have)
-    .map(c=>({level:levelFor(c.known,all),flag:c.flag,item:{id:c.id,name:c.name.replace(/^the /i,''),look:'other',clue:NO_CAPITAL.indexOf(c.id)<0?'Its capital is '+c.city+'.':spell(c.name.replace(/^the /i,'')),fact:'About '+about(c.people)+' people live in this country.',file:'pictures/flags/'+c.id+'.svg'}}));
+    .map(c=>({level:levelFor(c.known,all,2),flag:c.flag,item:{id:c.id,name:c.name.replace(/^the /i,''),look:'other',clue:NO_CAPITAL.indexOf(c.id)<0?'Its capital is '+c.city+'.':spell(c.name.replace(/^the /i,'')),fact:'About '+about(c.people)+' people live in this country.',file:'pictures/flags/'+c.id+'.svg'}}));
 }
 function newCapitals(data,found,mapped){
   const have=new Set(items(data).map(p=>p.id)),used=new Set(items(data).map(p=>plain(p.city))),all=found.map(c=>c.known);
   const region=c=>{const s=c.second;return s=='Europe'?'eu':s=='Asia'?'as':s=='Africa'?'af':s=='Oceania'?'oc':'am'};
   return newest(found.filter(c=>c.nameOk&&c.cityOk&&mapped(c.id)&&NO_CAPITAL.indexOf(c.id)<0&&(c.cityPeople||c.people)&&!used.has(plain(c.city))&&!plain(c.city).includes(plain(c.name.replace(/^the /i,'')))),have)
-    .map(c=>({level:levelFor(c.known,all),item:{id:c.id,land:withThe(c.name),region:region(c),city:c.city,clue:spell(c.city),fact:c.cityPeople?'About '+about(c.cityPeople)+' people live in this city.':'About '+about(c.people)+' people live in this country.'}}));
+    .map(c=>({level:levelFor(c.known,all,2),item:{id:c.id,land:withThe(c.name),region:region(c),city:c.city,clue:spell(c.city),fact:c.cityPeople?'About '+about(c.cityPeople)+' people live in this city.':'About '+about(c.people)+' people live in this country.'}}));
 }
 const trusted=r=>NAME.test(r.name)&&plain(r.title.replace(/\s*\(.*\)$/,''))==plain(r.name)&&!NOT_FOR_KIDS.test(r.name);
 const LANDS={'United States':'USA',"People's Republic of China":'China'};
@@ -54,7 +55,7 @@ function newPlaces(data,rows,continentOf){
   const already=n=>[...names].some(x=>n==x||(x.length>=5&&n.includes(x))); // so no Tower of London beside London
   if(items(data).filter(p=>p.drawn===false).length>=MAX_PLACES)return[];
   return newest(Object.values(by).filter(x=>x.lands.size==1&&NO_PLACE.indexOf(x.rows[0].code.toLowerCase())<0&&!already(plain(x.rows[0].name))&&!plain(x.rows[0].name).includes(plain(landOf(x.rows[0])))&&continentOf(x.rows[0].code)),have)
-    .map(x=>{const r=x.rows[0],where=continentOf(r.code);return{level:levelFor(x.known,all),photo:r.photo,item:{id:x.id,place:r.name,land:landOf(r),region:where.id,see:r.name,clue:spell(r.name),fact:'This is a World Heritage Site, a place the whole world wants to look after.',drawn:false,photos:[]}}});
+    .map(x=>{const r=x.rows[0],where=continentOf(r.code);return{level:levelFor(x.known,all,1),photo:r.photo,item:{id:x.id,place:r.name,land:landOf(r),region:where.id,see:r.name,clue:spell(r.name),fact:/^(19[78]|199|20)\d/.test(r.since||'')?'It joined the World Heritage list in '+r.since.slice(0,4)+', so the whole world helps look after it.':'This is a World Heritage Site, a place the whole world wants to look after.',drawn:false,photos:[]}}});
 }
 const CONTINENTS={Europe:['eu','Europe'],Asia:['as','Asia'],Africa:['af','Africa'],Oceania:['oc','Oceania'],'North America':['na','North America'],'South America':['sa','South America']};
 function photosForDrawn(data,rows){
@@ -89,7 +90,7 @@ async function run(src,second,opts){
   newCapitals(all.capitals,found,id=>!!map[id]).slice(0,NEW_PER_RUN).forEach(x=>add('capitals',x));
   // 3. Photos: first for new landmarks, then as another picture of the ones that are drawn.
   const photo=async(id,url)=>{const i=await src.info(src.fileName(url)),c=credit(i);if(!c)throw new Error('the licence or file type does not fit');const jpg=await src.download(i.small);if(!isPhoto(jpg))throw new Error('the photo is not usable');const file='pictures/places/'+id+'.jpg';files.push([file,jpg]);return{file,credit:c,source:i.page}};
-  n=0;for(const x of newPlaces(all['where-am-i'],await src.sites(),where)){if(n==NEW_PER_RUN)break;const p=await attempt(x.item.place,()=>photo(x.item.id,x.photo));if(p){x.item.photos=[p];add('where-am-i',x);n++}}
+  n=0;for(const x of newPlaces(all['where-am-i'],await src.sites(),where)){if(n==PLACES_PER_RUN)break;const p=await attempt(x.item.place,()=>photo(x.item.id,x.photo));if(p){x.item.photos=[p];add('where-am-i',x);n++}}
   const drawn=items(all['where-am-i']).filter(p=>p.drawn!==false&&!(p.photos||[]).length).map(p=>p.see.replace(/^the /,''));
   n=0;for(const x of drawn.length?photosForDrawn(all['where-am-i'],await src.named(drawn)):[]){if(n==PHOTOS_PER_RUN)break;const p=await attempt(x.id,()=>photo(x.id,x.photo));if(p){items(all['where-am-i']).find(i=>i.id==x.id).photos=[p];say('PHOTO    '+x.id);n++}}
   // 4. The same check the app runs. Files are written only when everything passes.

@@ -1,4 +1,6 @@
-// US State Capitals. All 50 states, ten per level, easiest first. The map lights up the state being asked about.
+// US State Capitals. All 50 states, easiest first, each asked both ways: the capital of a state, or the state of a capital (flip).
+// The map lights up the state being asked about. The last two levels ask for
+// every capital once more, and there the wrong answers are other cities of the same state (near).
 // The questions are in data/states.json.
 (function(){
 const paths={},boxes={};
@@ -15,11 +17,13 @@ function draw(ctx,p,t,option,i,look){
   ctx.restore();
 }
 MG.define('states',{
-  key:p=>p.city,
+  key:p=>p.flip?p.state:p.city,
+  kind:p=>p.flip?1:0, // states are only mixed with states, and cities with cities
+  about:p=>p.state,
   group:p=>p.region,
-  label:p=>[p.city],
-  title:p=>p.state,
-  ask:p=>'what is the capital of '+p.state+'?',
+  label:p=>[p.flip?p.state:p.city],
+  title:p=>p.flip?p.city:p.state,
+  ask:p=>p.flip?p.city+' is the capital of which state?':'what is the capital of '+p.state+'?',
   answer:p=>p.city+', the capital of '+p.state,
   valid:p=>!!p.city&&!!US_MAP[p.state],
   still:true,

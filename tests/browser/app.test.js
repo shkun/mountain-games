@@ -64,7 +64,7 @@ test('a game that cannot load says so, and opens on the next try',async()=>{
 test('new questions reach the TV without a new release, but not halfway through a saved game',async()=>{
   const a=await open({players:1});await a.start('states');await a.key('Enter');await a.wait(900);const before=await a.game();
   const fs=require('fs'),d=JSON.parse(fs.readFileSync(require('path').join(__dirname,'../../site/data/states.json'),'utf8'));
-  d.version='newer';d.levels.forEach(l=>l.items.forEach(p=>{p.city='<b>New</b> '+p.city}));
+  d.version='newer';d.levels.forEach(l=>{l.items=l.items.filter(p=>!p.flip)});d.levels.forEach(l=>l.items.forEach(p=>{p.city='<b>New</b> '+p.city}));
   await a.page.route('**/data/states.json*',r=>r.fulfill({json:d}));
   await a.page.reload();await a.key('Enter');await a.page.waitForSelector('#o0');assert.ok(!/New/.test(await a.text('#o0')));assert.deepEqual((await a.game()).order,before.order);
   await a.key('Escape');await a.page.click('#home2');await a.wait(400);await a.start('states');await a.key('Enter');assert.match(await a.text('#o0'),/^<b>New<\/b> /);await a.close();

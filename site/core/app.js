@@ -23,15 +23,15 @@ const per=()=>R.perLevel(game,S.players),count=()=>S.order.length,level=()=>R.le
 const item=()=>R.itemAt(game,S.order[S.i]),totals=()=>R.totals(S.pts,S.players,per()),solo=()=>S.players==1;
 const name=p=>'Player '+(p+1),tones=MG.sound.tones;
 const save=()=>MG.store.saveGame(S.phase=='end'?null:S),saveSet=()=>MG.store.saveSettings(set);
-function fresh(id){const g=game;return{game:id,data:g.version,players:set.players,phase:'level',i:0,order:R.makeOrder(g,set.players,Math.random),opts:[],miss:[],pts:[],left:R.SECONDS[0],option:g.option?g.option.choices[0][0]:''}}
+function fresh(id){const g=game;return{game:id,data:g.version,players:set.players,phase:'level',i:0,order:R.makeOrder(g,set.players,Math.random,MG.store.seen(id)),opts:[],miss:[],pts:[],left:R.SECONDS[0],option:g.option?g.option.choices[0][0]:''}}
 
 const btn=(id,html,cls,off)=>'<button id="'+id+'" class="'+(cls||'')+'"'+(off?' disabled':'')+'>'+html+'</button>';
 // Questions come from data files, so their words are never treated as page code.
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const label=p=>{const l=game.label(p);return esc(l[0])+(l[1]?'<small>'+esc(l[1])+'</small>':'')};
+const label=q=>{const l=R.labelOf(game,q);return esc(l[0])+(l[1]?'<small>'+esc(l[1])+'</small>':'')};
 const asking=()=>typeof game.ask=='function'?game.ask(item()):game.ask;
 // The name on the picture: what is being asked about, if the game has one, and then the answer.
-const sign=()=>{const about=game.title?game.title(item()):'';return S.phase=='play'?esc(about):S.phase=='yes'?label(item()).replace(/small>/g,'span>')+(about?'<span>'+esc(about)+'</span>':''):''};
+const sign=()=>{const about=game.title?game.title(item()):'';return S.phase=='play'?esc(about):S.phase=='yes'?label(S.order[S.i]).replace(/small>/g,'span>')+(about?'<span>'+esc(about)+'</span>':''):''};
 const optionName=()=>game.option.choices.filter(c=>c[0]==S.option)[0][1];
 const optionBtn=()=>game.option?btn('option',game.option.name+': '+optionName()):'';
 const sum=(l,p)=>S.pts.reduce((a,x,i)=>a+(R.levelOf(i,per())==l&&R.playerFor(i,S.players,per())==p?x:0),0);
@@ -65,7 +65,7 @@ function show(focus){
     h='<h2>Level '+(level()+1)+' of '+game.levels.length+': '+esc(l.name)+'</h2>'+bars+'<p class="sub">'+l.points+' points for the first try, '+l.points/2+' for the second.'+(set.timer?' Up to '+R.bonusFor(l.points,0)+' more for a fast answer!':'')+'</p>'+btn('go',level()?'Next level':"Let's go!",'go')+(level()?'':optionBtn())+btn('menu','Menu','quiet');
   }else if(f=='play'){
     const m=S.miss;say=m.length?(m[m.length-1]<0?"Time's up! Clue: ":'Good try! Clue: ')+item().clue:solo()?asking().charAt(0).toUpperCase()+asking().slice(1):name(turn())+', '+asking();
-    h='<h2>Question '+(S.i+1)+' of '+count()+'</h2>'+S.opts.map((o,k)=>btn('o'+k,label(R.itemAt(game,o)),'',m.indexOf(k)>=0)).join('')+btn('menu','Menu','quiet');
+    h='<h2>Question '+(S.i+1)+' of '+count()+'</h2>'+S.opts.map((o,k)=>btn('o'+k,label(o),'',m.indexOf(k)>=0)).join('')+btn('menu','Menu','quiet');
   }else if(f=='yes'){
     const p=S.pts[S.i];say=(p?'Yes! You found ':'It was ')+game.answer(item())+'. '+item().fact;
     h='<h2>'+(p?'+'+p+' points'+(solo()?'':' for '+name(turn())):'No points this time')+'</h2>'+(S.bonus?'<p class="sub">'+(p-S.bonus)+' + '+S.bonus+' speed bonus</p>':'')+bars+btn('next',S.i==count()-1?(solo()?'See your score':'See who won'):'Next','go')+btn('menu','Menu','quiet');
@@ -95,13 +95,13 @@ function picture(){
 function banner(html,color,ms){const b=$('banner');b.innerHTML=html;b.style.background=color;b.hidden=false;bannerUntil=Date.now()+ms}
 const hideBanner=()=>{$('banner').hidden=true};
 function levelUp(){S.phase='level';t=0;banner('Level '+(level()+1)+'<small>'+esc(game.levels[level()].name)+'</small>',PLUM,1e9);if(S.i)save();show()}
-function ask(){S.phase='play';S.miss=[];const many=R.looksOf(game,item());S.look=R.pickLook(game,item(),MG.store.look(S.game,item().id),Math.random);if(many>1)MG.store.saveLook(S.game,item().id,S.look);S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
+function ask(){S.phase='play';S.miss=[];MG.store.saveSeen(S.game,item().id);const many=R.looksOf(game,item());S.look=R.pickLook(game,item(),MG.store.look(S.game,item().id),Math.random);if(many>1)MG.store.saveLook(S.game,item().id,S.look);S.left=R.SECONDS[0];S.opts=R.makeChoices(game,S.order[S.i],Math.random);t=0;lockUntil=Date.now()+700;if(solo())hideBanner();else banner(name(turn())+"<small>It's your turn!</small>",COLORS[turn()],1500);save();show()}
 function reveal(wait){S.phase='yes';t=Math.max(t,17);lockUntil=Date.now()+wait;save();show()}
 // The speed bonus for answering right now. None on the second try, or with the timer off.
 const bonusNow=()=>S.phase=='play'&&set.timer&&!S.miss.length?R.bonusFor(game.levels[level()].points,R.SECONDS[0]-S.left):0;
 function pick(k){
   if(S.phase!='play'||!S.opts[k]||S.miss.indexOf(k)>=0)return;
-  if(game.key(R.itemAt(game,S.opts[k]))==game.key(item())){S.bonus=bonusNow();S.pts.push(R.pointsFor(game.levels[level()].points,S.miss.length)+S.bonus);tones([523,659,784,1047])}
+  if(R.isRight(game,S.opts[k],S.order[S.i])){S.bonus=bonusNow();S.pts.push(R.pointsFor(game.levels[level()].points,S.miss.length)+S.bonus);tones([523,659,784,1047])}
   else if(missed(k))return;
   reveal(500);
 }

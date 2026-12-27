@@ -2,12 +2,12 @@
 Learning games for kids and families, made for a TV browser and a remote. One to six players take turns.
 
 Games so far, each with five levels that get harder:
-- **Where Am I?** 50 landmarks
-- **Flags of Countries** 60 flags
-- **Country Capitals** 50 capitals
-- **US State Capitals** all 50 states, on a map
-- **Car Logos** 40 makers
-- **Company Logos** 50 brands
+- **Where Am I?** more than 50 landmarks, and more every day
+- **Flags of Countries** 170 flags
+- **Country Capitals** nearly 160 countries, asked two or three ways
+- **US State Capitals** all 50 states, on a map, asked three ways
+- **Car Logos** 64 makers
+- **Company Logos** more than 350 brands
 
 ## Preview on your computer or TV
 Run `node preview.js`, then open the address it prints. The TV address works when both are on the same Wi-Fi. Without Node, open `site/index.html` in a browser on your computer.
@@ -18,6 +18,10 @@ Music can be switched on or off on the home page and in the menu. The menu also 
 
 ## Rules
 A right answer earns 10 to 50 points depending on the level, or half on the second try after a clue. A right first try also earns a speed bonus: for a 10-point question, 6 extra in the first 5 seconds, then one less every 5 seconds down to 1. The bonus grows with the level (up to 30 on a 50-point question), and there is none with the timer off. The timer gives 30 seconds, then 15. Every player gets the same number of questions, so the length depends on the number of players.
+
+The TV remembers when each question was last shown. New ones come first, and nothing repeats until its level has run out. After that, the ones shown longest ago come back first.
+
+From level 3 on, wrong answers for capitals are more and more often other cities of the same state or country: one in level 3, two in level 4 and three in level 5.
 
 ## Files
 Plain HTML, CSS and JavaScript in `site/`, with no build step and no server code.
@@ -37,7 +41,7 @@ After editing a file by hand, run `npm run data`, then `npm test`. To serve the 
 ### Daily refresh
 `.github/workflows/refresh-data.yml` runs `npm run refresh` every day. Each run:
 - checks every country and state capital against Wikidata
-- adds up to three new flags, three new capitals and three new landmarks with photos
+- adds up to three new flags, three new capitals and fifteen new landmarks with photos
 - adds photos of landmarks that so far only had a drawing, as one more version of the picture
 
 Anyone can edit Wikidata, so nothing is taken from it alone. Countries and capitals must match a second source ([world-countries](https://github.com/mledoze/countries)), and a landmark must match the title of its English Wikipedia article. Clues and facts are built from checked values, never copied as free text. Photos need a free licence, and the maker's name is shown. If anything looks wrong, nothing is saved. Lines marked LOOK AT in the run's summary need a person.
