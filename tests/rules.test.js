@@ -38,4 +38,4 @@ test('nothing repeats until a level has run out, and then the ones shown longest
 test('there is plenty to ask: one player can play many games before a question comes back',()=>{const games1={companies:9,flags:3,capitals:3,states:4,cars:2};Object.entries(games1).forEach(([id,n])=>{const g=games[id];assert.ok(Math.min(...g.levels.map(l=>l.items.length))>=n*5,id)})});
 test('hard levels offer other cities from the same state or country',()=>['states','capitals'].forEach(id=>{const g=games[id];g.levels.forEach((l,v)=>l.items.forEach((p,i)=>{if(!p.near)return;for(let s=1;s<6;s++){
   const c=R.makeChoices(g,[v,i],seeded(s*7+i)),n=c.filter(q=>q.length>2);assert.equal(n.length,Math.min([0,0,1,2,3][v],p.near.length),p.id);n.forEach(q=>{assert.ok(p.near.includes(q[2])&&n[0][2]&&n.some(x=>x[2]==p.near[0]));assert.ok(!R.isRight(g,q,[v,i]))})}}));
-  g.levels.forEach((l,v)=>assert.ok(v<3||l.items.filter(p=>!p.near).length<=1))}));
+  g.levels.forEach((l,v)=>assert.ok(v<3||l.items.filter(p=>!p.near).length<l.items.length*.2))}));

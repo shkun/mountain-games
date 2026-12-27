@@ -5,7 +5,7 @@
 const fs=require('fs'),path=require('path'),{load,save}=require('./data'),{loadAll}=require('../tests/load');
 const SITE=path.join(__dirname,'../site'),NEW_PER_RUN=3,PLACES_PER_RUN=15,PHOTOS_PER_RUN=10,MAX_PLACES=300,MAX_CHANGES=3;
 // Flags that look the same as one already here, or are in dispute. Capitals that are in dispute, shared or moving. Landmarks where the country itself may be in dispute.
-const NO_FLAG=['td','mc','lu','af'],NO_CAPITAL=['il','ps','za','bo','lk','id','nl'],NO_PLACE=['il','ps'];
+const NO_FLAG=['td','mc','lu','af'],NO_CAPITAL=['il','ps','za','bo','lk','id','nl','gq','gw','st'],NO_PLACE=['il','ps'];
 // Places of mourning are not for a children's quiz.
 const NOT_FOR_KIDS=/camp|genocide|memorial|prison|slave|slavery|atomic|nuclear|\bwar\b|battle|massacre|cemetery|tomb of|Robben|Gor[ée]e|penal|convict/i;
 const NAME=/^\p{L}[\p{L} .,'’()-]{1,39}$/u;

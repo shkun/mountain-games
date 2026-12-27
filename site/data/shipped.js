@@ -1,7 +1,7 @@
 // Made by npm run data. Do not edit: change the .json files instead.
 var MG=window.MG||(window.MG={});
 MG.shipped={
-"capitals":{"version":"63bae2ad7b46","levels":[
+"capitals":{"version":"9ad00ea2eb91","levels":[
 {"name":"Day tripper","points":10,"items":[
 {"id":"fr","land":"France","region":"eu","city":"Paris","clue":"You can climb the Eiffel Tower here.","fact":"The river Seine runs right through the city."},
 {"id":"gb","land":"the United Kingdom","region":"eu","city":"London","clue":"Big Ben rings in this city.","fact":"Its Underground, opened in 1863, was the first underground railway in the world."},
@@ -205,7 +205,6 @@ MG.shipped={
 {"id":"cd","land":"the DR Congo","region":"af","city":"Kinshasa","clue":"The name has 8 letters and starts with K.","fact":"It has 9 neighbours, more than most countries.","near":["Lubumbashi","Mbuji-Mayi","Kisangani"]},
 {"id":"cg","land":"the Republic of the Congo","region":"af","city":"Brazzaville","clue":"The name has 11 letters and starts with B.","fact":"It has 5 neighbours, more than most countries.","near":["Pointe-Noire","Dolisie","Kayes"]},
 {"id":"ga","land":"Gabon","region":"af","city":"Libreville","clue":"The name has 10 letters and starts with L.","fact":"Its neighbours are Cameroon, the Republic of the Congo and Equatorial Guinea.","near":["Port-Gentil","Franceville","Oyem"]},
-{"id":"gq","land":"Equatorial Guinea","region":"af","city":"Malabo","clue":"The name has 6 letters and starts with M.","fact":"Its neighbours are Cameroon and Gabon.","near":["Bata","Ebebiyin","Aconibe"]},
 {"id":"gn","land":"Guinea","region":"af","city":"Conakry","clue":"The name has 7 letters and starts with C.","fact":"It has 6 neighbours, more than most countries.","near":["Nzérékoré","Kindia","Kankan"]},
 {"id":"gm","land":"the Gambia","region":"af","city":"Banjul","clue":"The name has 6 letters and starts with B.","fact":"Its only land neighbour is Senegal.","near":["Farafenni","Basse Santa Su","Gunjur"]},
 {"id":"sl","land":"Sierra Leone","region":"af","city":"Freetown","clue":"The name has 8 letters and starts with F.","fact":"Its neighbours are Guinea and Liberia.","near":["Bo","Kenema","Koidu"]},
@@ -249,7 +248,8 @@ MG.shipped={
 {"id":"at 2","land":"Austria","region":"eu","city":"Vienna","clue":"Mozart and Beethoven both lived in this city.","fact":"It is home to one of the oldest zoos in the world.","near":["Graz","Linz","Salzburg"]},
 {"id":"ua 2","land":"Ukraine","region":"eu","city":"Kyiv","clue":"It stands on the river Dnipro.","fact":"One of its metro stations is among the deepest in the world.","near":["Kharkiv","Odesa","Lviv"]},
 {"id":"ph 2","land":"the Philippines","region":"as","city":"Manila","clue":"The name has 6 letters and starts with M.","fact":"It has no land borders, because the sea is all around it.","near":["Cebu City","Davao","Quezon City"]},
-{"id":"sa 2","land":"Saudi Arabia","region":"as","city":"Riyadh","clue":"The name has 6 letters and starts with R.","fact":"It has 7 neighbours, more than most countries.","near":["Jeddah","Mecca","Medina"]}
+{"id":"sa 2","land":"Saudi Arabia","region":"as","city":"Riyadh","clue":"The name has 6 letters and starts with R.","fact":"It has 7 neighbours, more than most countries.","near":["Jeddah","Mecca","Medina"]},
+{"id":"tw","land":"Taiwan","region":"as","city":"Taipei","near":["Kaohsiung","Taichung","Tainan"],"clue":"The name has 6 letters and starts with T.","fact":"It has no land borders, because the sea is all around it."}
 ]}
 ]},
 "cars":{"version":"66c41bd2bab5","levels":[
