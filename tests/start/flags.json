@@ -1,0 +1,72 @@
+{"version":"b91602c10740","levels":[
+{"name":"Flag spotter","points":10,"items":[
+{"id":"us","name":"United States","look":"star","clue":"It has one star for each of its 50 states.","fact":"The 13 stripes stand for the first 13 colonies."},
+{"id":"gb","name":"United Kingdom","look":"cross","clue":"London is the capital, and the flag is nicknamed the Union Jack.","fact":"The flag combines three crosses, for Saint George, Saint Andrew and Saint Patrick."},
+{"id":"ca","name":"Canada","look":"badge","clue":"The leaf comes from a maple tree.","fact":"The maple leaf flag was first raised in 1965."},
+{"id":"jp","name":"Japan","look":"badge","clue":"The red circle is the sun.","fact":"One name for this flag, Hinomaru, means \"circle of the sun\"."},
+{"id":"fr","name":"France","look":"upright","clue":"The Eiffel Tower is in this country.","fact":"This flag is called the Tricolore, which means three colours."},
+{"id":"it","name":"Italy","look":"upright","clue":"Pizza comes from this country.","fact":"Green, white and red were first used together on a flag here in 1797."},
+{"id":"br","name":"Brazil","look":"badge","clue":"This is the biggest country in South America.","fact":"The stars show the night sky over Rio de Janeiro."},
+{"id":"in","name":"India","look":"stripes","clue":"The Taj Mahal is in this country.","fact":"The blue wheel in the middle has 24 spokes."},
+{"id":"au","name":"Australia","look":"star","clue":"Kangaroos live here.","fact":"The stars on the right show the Southern Cross, a group of stars seen in the southern sky."},
+{"id":"mx","name":"Mexico","look":"upright","clue":"Tacos come from this country.","fact":"The eagle on a cactus comes from an Aztec legend about where to build a city."},
+{"id":"cn","name":"China","look":"star","clue":"Wild pandas live only in this country.","fact":"The flag has one big star and four small ones."},
+{"id":"de","name":"Germany","look":"stripes","clue":"Its capital is Berlin.","fact":"People here waved black, red and gold flags as long ago as 1848."}
+]},
+{"name":"Flag waver","points":20,"items":[
+{"id":"es","name":"Spain","look":"stripes","clue":"Flamenco dancing comes from here.","fact":"The shield has a castle, a lion and two tall pillars."},
+{"id":"ch","name":"Switzerland","look":"cross","clue":"This country in the Alps is known for chocolate and watches.","fact":"It is one of only two square national flags. The other is Vatican City's."},
+{"id":"se","name":"Sweden","look":"cross","clue":"Its capital is Stockholm.","fact":"The country celebrates its flag every year on 6 June."},
+{"id":"gr","name":"Greece","look":"stripes","clue":"The first Olympic Games were held here.","fact":"The flag has nine stripes."},
+{"id":"kr","name":"South Korea","look":"badge","clue":"K-pop comes from here.","fact":"The red and blue circle shows two opposites in balance."},
+{"id":"tr","name":"Turkey","look":"star","clue":"Its biggest city, Istanbul, sits on two continents.","fact":"The flag shows a white crescent moon and a star."},
+{"id":"ar","name":"Argentina","look":"stripes","clue":"Its capital is Buenos Aires.","fact":"The sun on the flag has a face. It is called the Sun of May."},
+{"id":"za","name":"South Africa","look":"badge","clue":"Nelson Mandela was president of this country.","fact":"This flag was first flown in 1994."},
+{"id":"eg","name":"Egypt","look":"stripes","clue":"The Pyramids of Giza are here.","fact":"The golden bird in the middle is the Eagle of Saladin."},
+{"id":"jm","name":"Jamaica","look":"cross","clue":"Reggae music comes from this island.","fact":"This flag has no red, white or blue, which is very rare for a country."},
+{"id":"ie","name":"Ireland","look":"upright","clue":"Its capital is Dublin.","fact":"The white stripe stands for peace between the green side and the orange side."},
+{"id":"nz","name":"New Zealand","look":"star","clue":"Kiwi birds live here.","fact":"The four red stars show the Southern Cross."}
+]},
+{"name":"Flag fan","points":30,"items":[
+{"id":"no","name":"Norway","look":"cross","clue":"This country is famous for deep sea valleys called fjords.","fact":"Look closely: the flags of several other countries are hiding inside this one."},
+{"id":"fi","name":"Finland","look":"cross","clue":"Its capital is Helsinki, and it has more than 180,000 lakes.","fact":"The blue stands for the lakes and the white for the snow."},
+{"id":"dk","name":"Denmark","look":"cross","clue":"LEGO bricks come from here.","fact":"This is one of the oldest national flags still in use."},
+{"id":"nl","name":"Netherlands","look":"stripes","clue":"Look for windmills and tulips here.","fact":"The top stripe used to be orange."},
+{"id":"be","name":"Belgium","look":"upright","clue":"This country is famous for waffles.","fact":"Its capital, Brussels, is home to many offices of the European Union."},
+{"id":"pt","name":"Portugal","look":"upright","clue":"Its capital is Lisbon.","fact":"The yellow ball is an armillary sphere, an old tool for studying the stars."},
+{"id":"pl","name":"Poland","look":"stripes","clue":"Its capital is Warsaw.","fact":"Turn this flag upside down and it looks like Indonesia's."},
+{"id":"ua","name":"Ukraine","look":"stripes","clue":"Its capital is Kyiv.","fact":"The blue stands for the sky and the yellow for fields of wheat."},
+{"id":"vn","name":"Vietnam","look":"star","clue":"Its capital is Hanoi.","fact":"The points of the star stand for groups of people, such as farmers and workers."},
+{"id":"ke","name":"Kenya","look":"stripes","clue":"Many champion long-distance runners come from here.","fact":"The middle shows a Maasai shield and two spears."},
+{"id":"cl","name":"Chile","look":"star","clue":"This long, thin country runs down the edge of South America.","fact":"The flag is nicknamed the Lone Star."},
+{"id":"np","name":"Nepal","look":"badge","clue":"Mount Everest stands on its border.","fact":"This is the only national flag that is not a rectangle or a square."}
+]},
+{"name":"Flag expert","points":40,"items":[
+{"id":"at","name":"Austria","look":"stripes","clue":"Mozart was born here.","fact":"This is one of the oldest flag designs in the world."},
+{"id":"hu","name":"Hungary","look":"stripes","clue":"Its capital is Budapest.","fact":"The Rubik's Cube was invented here."},
+{"id":"cz","name":"Czechia","look":"stripes","clue":"Its capital is Prague.","fact":"The blue triangle was added in 1920."},
+{"id":"is","name":"Iceland","look":"cross","clue":"This island has volcanoes, glaciers and geysers.","fact":"The red stands for the fire of volcanoes and the white for snow and ice."},
+{"id":"co","name":"Colombia","look":"stripes","clue":"Its capital is Bogotá.","fact":"The yellow stripe takes up half of the flag."},
+{"id":"pe","name":"Peru","look":"upright","clue":"Machu Picchu is here.","fact":"Its people first grew potatoes thousands of years ago."},
+{"id":"cu","name":"Cuba","look":"star","clue":"Havana is the capital of this island.","fact":"The flag was designed in 1849."},
+{"id":"th","name":"Thailand","look":"stripes","clue":"Its capital is Bangkok.","fact":"The flag looks the same when it is upside down."},
+{"id":"id","name":"Indonesia","look":"stripes","clue":"This country is made of thousands of islands, including Bali.","fact":"Monaco's flag has the same colours but is less wide."},
+{"id":"ng","name":"Nigeria","look":"upright","clue":"This country has the most people in Africa.","fact":"The flag was designed by a student."},
+{"id":"gh","name":"Ghana","look":"stripes","clue":"Its capital is Accra.","fact":"The black star stands for freedom in Africa."},
+{"id":"pk","name":"Pakistan","look":"star","clue":"Its capital is Islamabad.","fact":"The crescent stands for progress and the star for light and knowledge."}
+]},
+{"name":"Flag master","points":50,"items":[
+{"id":"ec","name":"Ecuador","look":"stripes","clue":"The Galápagos Islands belong to this country.","fact":"The big bird at the top of the shield is a condor."},
+{"id":"ee","name":"Estonia","look":"stripes","clue":"Its capital is Tallinn.","fact":"People here simply call the flag \"the blue, black and white\"."},
+{"id":"lv","name":"Latvia","look":"stripes","clue":"Its capital is Riga.","fact":"The dark red is known as Latvian red."},
+{"id":"lt","name":"Lithuania","look":"stripes","clue":"Its capital is Vilnius.","fact":"The green stripe stands for the country's forests."},
+{"id":"ro","name":"Romania","look":"upright","clue":"Its capital is Bucharest.","fact":"Chad's flag looks almost exactly the same."},
+{"id":"bg","name":"Bulgaria","look":"stripes","clue":"Its capital is Sofia.","fact":"This country is famous for growing roses."},
+{"id":"sn","name":"Senegal","look":"upright","clue":"Its capital is Dakar.","fact":"The green star tells this flag apart from Mali's."},
+{"id":"ci","name":"Ivory Coast","look":"upright","clue":"This country grows more cocoa than any other.","fact":"Ireland's flag has the same colours in the opposite order."},
+{"id":"ml","name":"Mali","look":"upright","clue":"The old city of Timbuktu is here.","fact":"Guinea's flag has the same colours in the opposite order."},
+{"id":"bt","name":"Bhutan","look":"badge","clue":"This small kingdom is high in the Himalayas.","fact":"The dragon is holding jewels in its claws."},
+{"id":"lk","name":"Sri Lanka","look":"badge","clue":"This island is just south of India.","fact":"The lion on the flag is holding a sword."},
+{"id":"uy","name":"Uruguay","look":"stripes","clue":"Its capital is Montevideo.","fact":"The nine stripes stand for the first nine parts of the country."}
+]}
+]}

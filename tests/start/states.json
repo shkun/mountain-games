@@ -1,0 +1,62 @@
+{"version":"a8a3f8289ff5","levels":[
+{"name":"Road tripper","points":10,"items":[
+{"id":"Massachusetts","state":"Massachusetts","region":"ne","city":"Boston","clue":"Colonists threw tea into the harbor here.","fact":"It opened the first subway in the United States, in 1897."},
+{"id":"Georgia","state":"Georgia","region":"so","city":"Atlanta","clue":"It hosted the Summer Olympics in 1996.","fact":"Its airport is one of the busiest in the world."},
+{"id":"Colorado","state":"Colorado","region":"we","city":"Denver","clue":"It is called the Mile High City.","fact":"One step of its capitol building is exactly one mile above sea level."},
+{"id":"Arizona","state":"Arizona","region":"we","city":"Phoenix","clue":"It is named after a bird that rises from the ashes.","fact":"It has more people than any other state capital."},
+{"id":"Hawaii","state":"Hawaii","region":"we","city":"Honolulu","clue":"You can surf at Waikiki Beach here.","fact":"It has the only royal palace in the United States."},
+{"id":"Texas","state":"Texas","region":"so","city":"Austin","clue":"It is known for live music, and it is not Dallas or Houston.","fact":"More than a million bats live under one of its bridges in summer."},
+{"id":"Utah","state":"Utah","region":"we","city":"Salt Lake City","clue":"It is named after a very salty body of water nearby.","fact":"It hosted the Winter Olympics in 2002."},
+{"id":"Oklahoma","state":"Oklahoma","region":"so","city":"Oklahoma City","clue":"The state's name is a big hint!","fact":"There have been oil wells on the grounds of its capitol building."},
+{"id":"Indiana","state":"Indiana","region":"mw","city":"Indianapolis","clue":"A famous 500-mile car race happens here.","fact":"It has the largest children's museum in the world."},
+{"id":"California","state":"California","region":"we","city":"Sacramento","clue":"It is not Los Angeles or San Francisco. It grew during the Gold Rush.","fact":"The Pony Express mail route ended here."}
+]},
+{"name":"Trail rider","points":20,"items":[
+{"id":"Tennessee","state":"Tennessee","region":"so","city":"Nashville","clue":"It is the home of country music.","fact":"It is nicknamed Music City."},
+{"id":"Florida","state":"Florida","region":"so","city":"Tallahassee","clue":"It is not Miami. The name has three double letters.","fact":"It is in the north of the state, close to Georgia."},
+{"id":"New York","state":"New York","region":"ne","city":"Albany","clue":"It is not the Big Apple. It is farther up the Hudson River.","fact":"It is one of the oldest cities from the first 13 colonies."},
+{"id":"Ohio","state":"Ohio","region":"mw","city":"Columbus","clue":"It is named after a famous explorer.","fact":"It is the biggest city in the state."},
+{"id":"Minnesota","state":"Minnesota","region":"mw","city":"Saint Paul","clue":"It has a twin city called Minneapolis.","fact":"It was once called Pig's Eye."},
+{"id":"Louisiana","state":"Louisiana","region":"so","city":"Baton Rouge","clue":"Its name is French for \"red stick\".","fact":"Its capitol building is the tallest in the country, with 34 floors."},
+{"id":"Virginia","state":"Virginia","region":"so","city":"Richmond","clue":"The first part of its name means having lots of money.","fact":"Thomas Jefferson helped design its capitol building."},
+{"id":"New Mexico","state":"New Mexico","region":"we","city":"Santa Fe","clue":"Its name is Spanish for \"holy faith\".","fact":"It is the highest state capital, about 7,000 feet up."},
+{"id":"Alaska","state":"Alaska","region":"we","city":"Juneau","clue":"It sounds like \"Do you know?\"","fact":"No roads connect it to the rest of the state. You go by boat or plane."},
+{"id":"Pennsylvania","state":"Pennsylvania","region":"ne","city":"Harrisburg","clue":"It is not Philadelphia. The name starts with a boy's name.","fact":"It stands on the Susquehanna River."}
+]},
+{"name":"Pathfinder","points":30,"items":[
+{"id":"Illinois","state":"Illinois","region":"mw","city":"Springfield","clue":"It is not Chicago. The first part of its name is a season.","fact":"Abraham Lincoln lived here before he became president."},
+{"id":"Michigan","state":"Michigan","region":"mw","city":"Lansing","clue":"It is not Detroit. The name starts with L.","fact":"It was once a center for building Oldsmobile cars."},
+{"id":"New Jersey","state":"New Jersey","region":"ne","city":"Trenton","clue":"George Washington won a battle here after crossing the Delaware River.","fact":"A bridge here says \"The World Takes\" what the city makes."},
+{"id":"North Carolina","state":"North Carolina","region":"so","city":"Raleigh","clue":"It is named after an English explorer called Sir Walter.","fact":"It is nicknamed the City of Oaks."},
+{"id":"Oregon","state":"Oregon","region":"we","city":"Salem","clue":"It shares its name with a Massachusetts town famous for witch trials.","fact":"A golden pioneer stands on top of its capitol building."},
+{"id":"Washington","state":"Washington","region":"we","city":"Olympia","clue":"It sounds like the home of the Greek gods.","fact":"It is at the southern end of Puget Sound."},
+{"id":"Iowa","state":"Iowa","region":"mw","city":"Des Moines","clue":"Its name is French, and you don't say the letter S at the end of either word.","fact":"Its capitol building has a shiny golden dome."},
+{"id":"Arkansas","state":"Arkansas","region":"so","city":"Little Rock","clue":"Its name means a small stone.","fact":"Nine brave students helped end separate schooling here in 1957."},
+{"id":"Idaho","state":"Idaho","region":"we","city":"Boise","clue":"Its name comes from a French word for \"wooded\".","fact":"It is nicknamed the City of Trees."},
+{"id":"Nebraska","state":"Nebraska","region":"mw","city":"Lincoln","clue":"It is named after the 16th president.","fact":"The state has the only one-house legislature in the country."}
+]},
+{"name":"Frontier scout","points":40,"items":[
+{"id":"Alabama","state":"Alabama","region":"so","city":"Montgomery","clue":"Rosa Parks refused to give up her bus seat here.","fact":"The Wright brothers ran a flying school here in 1910."},
+{"id":"South Carolina","state":"South Carolina","region":"so","city":"Columbia","clue":"Its name comes from the explorer Columbus.","fact":"Bronze stars on its capitol building mark where cannonballs hit."},
+{"id":"Wisconsin","state":"Wisconsin","region":"mw","city":"Madison","clue":"It is named after the fourth president.","fact":"The center of the city sits on a strip of land between two lakes."},
+{"id":"Kansas","state":"Kansas","region":"mw","city":"Topeka","clue":"Its name is said to mean \"a good place to dig potatoes\".","fact":"A famous court case about schools, Brown v. Board of Education, began here."},
+{"id":"Nevada","state":"Nevada","region":"we","city":"Carson City","clue":"It is not Las Vegas. It is named after an explorer called Kit.","fact":"It is close to Lake Tahoe."},
+{"id":"Mississippi","state":"Mississippi","region":"so","city":"Jackson","clue":"It is named after the seventh president, Andrew.","fact":"It stands on the Pearl River."},
+{"id":"Maryland","state":"Maryland","region":"so","city":"Annapolis","clue":"The United States Naval Academy is here.","fact":"It was the nation's capital for a short time, in 1783 and 1784."},
+{"id":"Connecticut","state":"Connecticut","region":"ne","city":"Hartford","clue":"Its name starts like the word \"heart\".","fact":"Mark Twain wrote some of his best-known books here."},
+{"id":"Rhode Island","state":"Rhode Island","region":"ne","city":"Providence","clue":"It is the capital of the smallest state.","fact":"The marble dome on its capitol building is one of the largest in the world."},
+{"id":"Wyoming","state":"Wyoming","region":"we","city":"Cheyenne","clue":"It is named after a Native American people.","fact":"It holds a huge rodeo every July."}
+]},
+{"name":"State champion","points":50,"items":[
+{"id":"Kentucky","state":"Kentucky","region":"so","city":"Frankfort","clue":"It is not Louisville. It sounds like a kind of sausage.","fact":"It is one of the smallest state capitals."},
+{"id":"Missouri","state":"Missouri","region":"mw","city":"Jefferson City","clue":"It is named after the third president.","fact":"It stands on the Missouri River, between St. Louis and Kansas City."},
+{"id":"Maine","state":"Maine","region":"ne","city":"Augusta","clue":"It sounds like a summer month.","fact":"It is the state capital farthest to the east."},
+{"id":"Vermont","state":"Vermont","region":"ne","city":"Montpelier","clue":"It shares its name, almost, with a city in France.","fact":"It has fewer people than any other state capital."},
+{"id":"New Hampshire","state":"New Hampshire","region":"ne","city":"Concord","clue":"A kind of grape has the same name.","fact":"Its capitol is the oldest where lawmakers still use their original rooms."},
+{"id":"Delaware","state":"Delaware","region":"ne","city":"Dover","clue":"Famous white cliffs in England share this name.","fact":"Its state was the first to approve the Constitution, in 1787."},
+{"id":"West Virginia","state":"West Virginia","region":"so","city":"Charleston","clue":"South Carolina has a famous city with the same name.","fact":"The gold dome of its capitol is taller than the one in Washington, D.C."},
+{"id":"North Dakota","state":"North Dakota","region":"mw","city":"Bismarck","clue":"It is named after a German leader.","fact":"Its capitol building is a tower nicknamed the Skyscraper on the Prairie."},
+{"id":"South Dakota","state":"South Dakota","region":"mw","city":"Pierre","clue":"People here say it like the word \"peer\".","fact":"It is one of the smallest state capitals, with about 14,000 people."},
+{"id":"Montana","state":"Montana","region":"we","city":"Helena","clue":"It began as a gold mining camp called Last Chance Gulch.","fact":"Its main street is still called Last Chance Gulch."}
+]}
+]}

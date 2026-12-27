@@ -4,8 +4,8 @@
 // the title of their English Wikipedia article. Clues and facts are built here from checked values, never copied as free text.
 const fs=require('fs'),path=require('path'),{load,save}=require('./data'),{loadAll}=require('../tests/load');
 const SITE=path.join(__dirname,'../site'),NEW_PER_RUN=3,PHOTOS_PER_RUN=5,MAX_PLACES=200,MAX_CHANGES=3;
-// Flags that look the same as one already here, or are in dispute. Capitals that are in dispute, shared or moving.
-const NO_FLAG=['td','mc','lu','af'],NO_CAPITAL=['il','ps','za','bo','lk','id','nl'];
+// Flags that look the same as one already here, or are in dispute. Capitals that are in dispute, shared or moving. Landmarks where the country itself may be in dispute.
+const NO_FLAG=['td','mc','lu','af'],NO_CAPITAL=['il','ps','za','bo','lk','id','nl'],NO_PLACE=['il','ps'];
 // Places of mourning are not for a children's quiz.
 const NOT_FOR_KIDS=/camp|genocide|memorial|prison|slave|slavery|atomic|nuclear|\bwar\b|battle|massacre|cemetery|tomb of|Robben|Gor[ée]e|penal|convict/i;
 const NAME=/^\p{L}[\p{L} .,'’()-]{1,39}$/u;
@@ -50,8 +50,9 @@ const landOf=r=>LANDS[r.land]||r.land.replace(/^the /i,'');
 function newPlaces(data,rows,continentOf){
   const by={};rows.filter(r=>trusted(r)&&NAME.test(landOf(r))).forEach(r=>{const id='w'+r.l.split('/').pop().toLowerCase();(by[id]=by[id]||{id,rows:[],lands:new Set(),known:+r.known}).rows.push(r);by[id].lands.add(r.land)});
   const names=new Set([].concat(...items(data).map(p=>[plain(p.place),plain(p.see.replace(/^the /,''))]))),have=new Set(items(data).map(p=>p.id)),all=Object.values(by).map(x=>x.known);
+  const already=n=>[...names].some(x=>n==x||(x.length>=5&&n.includes(x))); // so no Tower of London beside London
   if(items(data).filter(p=>p.drawn===false).length>=MAX_PLACES)return[];
-  return newest(Object.values(by).filter(x=>x.lands.size==1&&!names.has(plain(x.rows[0].name))&&!plain(x.rows[0].name).includes(plain(landOf(x.rows[0])))&&continentOf(x.rows[0].code)),have)
+  return newest(Object.values(by).filter(x=>x.lands.size==1&&NO_PLACE.indexOf(x.rows[0].code.toLowerCase())<0&&!already(plain(x.rows[0].name))&&!plain(x.rows[0].name).includes(plain(landOf(x.rows[0])))&&continentOf(x.rows[0].code)),have)
     .map(x=>{const r=x.rows[0],where=continentOf(r.code);return{level:levelFor(x.known,all),photo:r.photo,item:{id:x.id,place:r.name,land:landOf(r),region:where.id,see:r.name,clue:'This place is in '+where.name+'. '+spell(r.name),fact:'This is a World Heritage Site, a place the whole world wants to look after.',drawn:false,photos:[]}}});
 }
 const CONTINENTS={Europe:['eu','Europe'],Asia:['as','Asia'],Africa:['af','Africa'],Oceania:['oc','Oceania'],'North America':['na','North America'],'South America':['sa','South America']};
@@ -68,7 +69,7 @@ const isFlag=b=>{const s=b.toString('utf8');return b.length<200000&&/<svg[\s>]/.
 function write(file,b){const f=path.join(SITE,file);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)}
 
 async function run(src,second,opts){
-  const say=opts.say||console.log,files=[],{games,peek,MG}=loadAll(),map=peek('WORLD_MAP'),all={};['flags','capitals','states','where-am-i'].forEach(id=>{all[id]=load(id)});
+  const say=opts.say||console.log,files=[],{games,peek,MG}=loadAll(),map=peek('WORLD_MAP'),all={};['flags','capitals','states','where-am-i'].forEach(id=>{all[id]=(opts.load||load)(id)});
   const where=code=>{const s=second.find(x=>x.cca2.toLowerCase()==code.toLowerCase());if(!s)return null;const n=CONTINENTS[s.region=='Americas'?(s.subregion=='South America'?s.subregion:'North America'):s.region];return n?{id:n[0],name:n[1]}:null};
   const found=gather(await src.countries(),second);found.forEach(c=>{const s=second.find(x=>x.cca2.toLowerCase()==c.id);c.second=s&&s.region});
   if(found.length<150)throw new Error('Only '+found.length+' countries came back, so the source looks broken. Nothing was saved.');

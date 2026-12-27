@@ -19,13 +19,13 @@ button.quiet{background:transparent;box-shadow:none;min-height:2.6rem;font-size:
 .tv{background:var(--ink);border-radius:1.2rem;padding:.55rem}
 .scr{position:relative;padding-top:56.25%;border-radius:.8rem;overflow:hidden;background:#79c0e8}
 canvas{position:absolute;left:0;top:0;width:100%;height:100%}
-#clock{display:flex;align-items:center;height:1.4rem;margin-top:.45rem}#bonus{flex:none;margin-left:.6rem;font-size:1.3rem;line-height:1.4rem}#bonus:empty{display:none}.paused #cv,.paused #pics{opacity:0}
-#timer{flex:1;height:1.1rem;border-radius:.6rem;background:var(--deep);border:.2rem solid var(--ink);overflow:hidden;visibility:hidden}#timer.on{visibility:visible}
+#clock{display:none;flex:none;order:-1;width:100%;align-items:center;margin-bottom:.5rem}#clock.on{display:flex}#bonus{flex:none;order:1;margin-left:.6rem;font-size:1.3rem;line-height:1.4rem}#bonus:empty{display:none}.paused #cv,.paused #pics{opacity:0}
+#timer{flex:1;height:1.1rem;border-radius:.6rem;background:var(--deep);border:.2rem solid var(--ink);overflow:hidden}
 #timer i{display:block;width:100%;height:100%;background:#2e8b3d}#timer.low i{background:var(--hot)}
 #sign{position:absolute;left:0;right:0;bottom:5%;text-align:center}#sign div{display:inline-block;background:var(--paper);border-radius:.9rem;padding:.2rem 1.3rem;font-weight:700;font-size:1.7rem;line-height:1.1;animation:pop .45s cubic-bezier(.3,1.7,.5,1)}#sign span{display:block;font-size:.55em;font-weight:500}
 #banner{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;font-weight:700;font-size:2.1rem;line-height:1.15}#banner small{font-size:.52em;font-weight:500}
 @keyframes pop{from{transform:scale(.3)}}@keyframes hop{50%{transform:translateY(-.8rem)}}
-.pip{display:flex;align-items:center;margin:.5rem 0 1rem}.pip svg{width:5rem;height:5rem;flex:none;margin-right:.4rem;overflow:visible}.pip svg.yay{animation:hop .45s ease-in-out 5}
+.pip{display:flex;flex-wrap:wrap;align-items:center;margin:.5rem 0 1rem}.pip svg{width:5rem;height:5rem;flex:none;margin-right:.4rem;overflow:visible}.pip svg.yay{animation:hop .45s ease-in-out 5}
 #talk{background:var(--paper);border-radius:1.1rem;padding:.7rem 1rem;min-height:4.2rem;flex:1;min-width:0;display:flex;align-items:center;font-size:1.1rem}
 #scores{display:flex;margin-bottom:1rem}.who{flex:1}.who+.who{margin-left:.7rem}
 .who{border-radius:1rem;padding:.35rem .4rem;text-align:center;color:var(--ink);background:var(--deep);font-size:.95rem}.who b{display:block;font-size:1.7rem;line-height:1.05;font-weight:700}
@@ -50,11 +50,12 @@ header{display:flex;flex-wrap:wrap;align-items:center;margin-bottom:1rem}header 
 @media (min-aspect-ratio:5/4){
   /* TV and laptop: picture on the left, everything to press on the right. Sizes follow the screen width. */
   html{font-size:1.55vw}main{max-width:none;min-height:100vh;padding:2vh 2vw 1.5vh;display:flex}.left{width:69vw;flex:none;display:flex;flex-direction:column}.right{flex:1;min-width:0;margin-left:1.8vw}
-  .pip{margin:auto 0 0}.pip svg{width:4.6rem;height:4.6rem}#talk{font-size:1.25rem;min-height:4.8rem;padding:.4rem 1rem}button{min-height:4.05rem;margin-bottom:.8rem;font-size:1.3rem}h1{font-size:2.3rem}#sign div{font-size:2.3rem}#banner{font-size:3.4rem}
+  /* The timer stands beside the duck and its words, with the speed bonus above it. */
+  .pip{margin:auto 0 0;flex-wrap:nowrap}#clock{order:0;width:12rem;margin:0 0 0 1rem;flex-direction:column;align-items:stretch;justify-content:center;text-align:center}#bonus{order:0;margin:0 0 .35rem;font-size:2.1rem;line-height:1}#timer{flex:none;height:1.5rem;border-radius:.8rem}.pip svg{width:4.6rem;height:4.6rem}#talk{font-size:1.25rem;min-height:4.8rem;padding:.4rem 1rem}button{min-height:4.05rem;margin-bottom:.8rem;font-size:1.3rem}h1{font-size:2.3rem}#sign div{font-size:2.3rem}#banner{font-size:3.4rem}
   #home{padding:2.2vh 6vw 1.5vh}header{margin-bottom:.7rem}header svg{width:4.2rem;height:4.2rem}header h1{font-size:2.6rem}#note{font-size:1.15rem}#resume{width:auto;min-width:19rem;min-height:3.4rem;margin:0 0 0 1rem}
   .cell{width:25%;max-width:18rem;padding-bottom:.9rem}.tile{padding:.4rem .4rem .55rem;font-size:1.15rem}.tile img{margin-bottom:.35rem}.setup{display:inline-flex;margin-top:.2rem}#nums{flex:none}.num{width:3.6rem;flex:none}#pl{font-size:1.4rem}#music{margin:0 0 0 .8rem;width:11rem}.setup button{min-height:3.4rem}
 }
 /* Wide screens: a taller picture that fills the space, trimming a sliver off its sides. Duck and trivia sit at the bottom. */
-@media (min-aspect-ratio:17/10){.scr{height:72vh;padding-top:0}#cv{object-fit:cover}}
+@media (min-aspect-ratio:17/10){.scr{height:75vh;padding-top:0}#cv{object-fit:cover}}
 @media (min-aspect-ratio:19/10){.left{width:125vh}html{font-size:2.7vh}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}

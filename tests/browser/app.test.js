@@ -33,8 +33,8 @@ test('the speed bonus drops as time passes, waits in the menu, and stops on the 
 });
 test('the picture is large, and the duck sits at the bottom, on common TV shapes',async()=>{
   for(const [w,h] of [[1280,720],[1920,1080],[960,540],[1920,970]]){const a=await open({players:6});await a.page.setViewportSize({width:w,height:h});await a.start('where-am-i');await a.key('Enter');await a.wait(1700);
-    const b=await a.page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return{pic:r('.scr').height,pip:r('.pip').bottom,clock:r('#clock').bottom,pipTop:r('.pip').top,page:document.documentElement.scrollHeight}});
-    assert.ok(b.pic/h>=.7,'picture '+b.pic/h);assert.ok(b.pip/h>.96&&b.pip<=h,'duck '+b.pip/h);assert.ok(b.pipTop>=b.clock,'overlap');assert.ok(b.page<=h+1,'scrolls '+w+'x'+h+' '+b.page);await a.close()}
+    const b=await a.page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return{pic:r('.scr').height,pip:r('.pip').bottom,clock:r('#clock'),talk:r('#talk'),tv:r('.tv').bottom,pipTop:r('.pip').top,page:document.documentElement.scrollHeight}});
+    assert.ok(b.pic/h>=.7,'picture '+b.pic/h);assert.ok(b.pip/h>.96&&b.pip<=h,'duck '+b.pip/h);assert.ok(b.pipTop>=b.tv,'overlap');assert.ok(b.clock.left>=b.talk.right&&b.clock.width>80&&b.clock.top>=b.pipTop-1&&b.clock.bottom<=b.pip+1,'the timer is beside the words');assert.ok(b.page<=h+1,'scrolls '+w+'x'+h+' '+b.page);await a.close()}
 });
 test('the timer gives a clue, then the answer, and waits while the menu is open',async()=>{
   const a=await open({players:1});await a.start('states');await a.key('Enter');await a.wait(5000);await a.key('Escape');await a.wait(60000);await a.key('Escape');

@@ -112,7 +112,7 @@ function drawTimer(d){
   const b=$('timer'),on=S.phase=='play'&&set.timer;
   if(on&&!paused&&ready&&$('banner').hidden){S.left=Math.max(0,S.left-Math.min(1,d/1000));if(!S.left){if(!missed(-1))reveal(700);return drawTimer(0)}}
   const part=on?S.left/R.SECONDS[S.miss.length?1:0]*100:0;
-  b.className=on?(S.left<=6?'on low':'on'):'';b.firstChild.style.width=part+'%';b.setAttribute('aria-valuenow',Math.round(part));
+  $('clock').className=on?'on':'';b.className=on?(S.left<=6?'on low':'on'):'';b.firstChild.style.width=part+'%';b.setAttribute('aria-valuenow',Math.round(part));
   const extra=bonusNow(),x=$('bonus'),words=extra?'+'+extra:'';if(x.textContent!=words)x.textContent=words;
 }
 function open(id,saved){

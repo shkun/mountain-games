@@ -1,0 +1,62 @@
+{"version":"1bb6f95bea72","levels":[
+{"name":"Day tripper","points":10,"items":[
+{"id":"fr","land":"France","region":"eu","city":"Paris","clue":"You can climb the Eiffel Tower here.","fact":"The river Seine runs right through the city."},
+{"id":"gb","land":"the United Kingdom","region":"eu","city":"London","clue":"Big Ben rings in this city.","fact":"Its Underground, opened in 1863, was the first underground railway in the world."},
+{"id":"us","land":"the United States","region":"am","city":"Washington, D.C.","clue":"It is named after the first president.","fact":"The president lives here, in the White House."},
+{"id":"it","land":"Italy","region":"eu","city":"Rome","clue":"Gladiators fought in the Colosseum here.","fact":"People throw coins into the Trevi Fountain here for luck."},
+{"id":"jp","land":"Japan","region":"as","city":"Tokyo","clue":"It is one of the biggest cities in the world.","fact":"This city used to be called Edo."},
+{"id":"cn","land":"China","region":"as","city":"Beijing","clue":"The Forbidden City is a palace here.","fact":"It has hosted both the Summer and the Winter Olympics."},
+{"id":"es","land":"Spain","region":"eu","city":"Madrid","clue":"A famous football team called Real plays here.","fact":"It sits almost exactly in the middle of the country."},
+{"id":"eg","land":"Egypt","region":"af","city":"Cairo","clue":"The Pyramids are just outside this city.","fact":"The river Nile flows through it."},
+{"id":"gr","land":"Greece","region":"eu","city":"Athens","clue":"It shares its name with the goddess Athena.","fact":"The first modern Olympic Games were held here in 1896."},
+{"id":"de","land":"Germany","region":"eu","city":"Berlin","clue":"A famous wall once split this city in two.","fact":"The wall came down in 1989."}
+]},
+{"name":"Backpacker","points":20,"items":[
+{"id":"in","land":"India","region":"as","city":"New Delhi","clue":"The first word of its name is the opposite of old.","fact":"It became the capital in 1931."},
+{"id":"ie","land":"Ireland","region":"eu","city":"Dublin","clue":"The river Liffey runs through this city.","fact":"Its name comes from words meaning \"black pool\"."},
+{"id":"kr","land":"South Korea","region":"as","city":"Seoul","clue":"It sounds like the word \"soul\".","fact":"It hosted the Summer Olympics in 1988."},
+{"id":"ar","land":"Argentina","region":"am","city":"Buenos Aires","clue":"Its name means \"good airs\" or \"fair winds\" in Spanish.","fact":"The tango grew up in this city."},
+{"id":"se","land":"Sweden","region":"eu","city":"Stockholm","clue":"Nobel Prizes are handed out here.","fact":"The city is built on 14 islands."},
+{"id":"th","land":"Thailand","region":"as","city":"Bangkok","clue":"Three-wheeled taxis called tuk-tuks zoom around this city.","fact":"Its full name in Thai is one of the longest place names in the world."},
+{"id":"pt","land":"Portugal","region":"eu","city":"Lisbon","clue":"Yellow trams climb the steep hills here.","fact":"It began as a trading port about 3,000 years ago."},
+{"id":"cu","land":"Cuba","region":"am","city":"Havana","clue":"This city is known for its colourful old American cars.","fact":"Its old town is a World Heritage Site."},
+{"id":"ca","land":"Canada","region":"am","city":"Ottawa","clue":"It is not Toronto! The name starts with O.","fact":"In cold winters, people skate for miles along its frozen canal."},
+{"id":"no","land":"Norway","region":"eu","city":"Oslo","clue":"It has only four letters, and it starts and ends with the same one.","fact":"The Nobel Peace Prize is handed out here."}
+]},
+{"name":"Navigator","points":30,"items":[
+{"id":"au","land":"Australia","region":"oc","city":"Canberra","clue":"It is not Sydney! The name starts with C.","fact":"It was built as a new capital because Sydney and Melbourne both wanted the job."},
+{"id":"br","land":"Brazil","region":"am","city":"Brasília","clue":"Its name sounds a lot like the country's.","fact":"Seen from above, the city is shaped a bit like an aeroplane."},
+{"id":"dk","land":"Denmark","region":"eu","city":"Copenhagen","clue":"A statue of the Little Mermaid sits by the water here.","fact":"Tivoli Gardens, one of the oldest theme parks in the world, is here."},
+{"id":"pl","land":"Poland","region":"eu","city":"Warsaw","clue":"Its name sounds like \"war\" and \"saw\".","fact":"Its old town was rebuilt almost brick by brick after the Second World War."},
+{"id":"at","land":"Austria","region":"eu","city":"Vienna","clue":"Mozart and Beethoven both lived in this city.","fact":"It is home to one of the oldest zoos in the world."},
+{"id":"be","land":"Belgium","region":"eu","city":"Brussels","clue":"A small green vegetable is named after this city.","fact":"The Atomium here looks like a giant iron crystal."},
+{"id":"nl","land":"the Netherlands","region":"eu","city":"Amsterdam","clue":"This city has more than 100 kilometres of canals.","fact":"It has more bicycles than people."},
+{"id":"ke","land":"Kenya","region":"af","city":"Nairobi","clue":"This African city has a national park with lions right beside it.","fact":"Its name comes from Maasai words for \"cool water\"."},
+{"id":"pe","land":"Peru","region":"am","city":"Lima","clue":"A kind of bean has the same name.","fact":"It sits by the Pacific Ocean, and it hardly ever rains there."},
+{"id":"ua","land":"Ukraine","region":"eu","city":"Kyiv","clue":"It stands on the river Dnipro.","fact":"One of its metro stations is among the deepest in the world."}
+]},
+{"name":"Trailblazer","points":40,"items":[
+{"id":"ch","land":"Switzerland","region":"eu","city":"Bern","clue":"It is not Zurich or Geneva. Bears are its symbol.","fact":"The famous scientist Einstein worked in an office here."},
+{"id":"tr","land":"Turkey","region":"as","city":"Ankara","clue":"It is not Istanbul! The name starts and ends with A.","fact":"Fluffy Angora cats and rabbits are named after this city's old name."},
+{"id":"nz","land":"New Zealand","region":"oc","city":"Wellington","clue":"Some people call rubber boots by nearly the same name.","fact":"It is the southernmost capital of any independent country."},
+{"id":"fi","land":"Finland","region":"eu","city":"Helsinki","clue":"You can take a ferry from here to Tallinn.","fact":"It hosted the Summer Olympics in 1952."},
+{"id":"hu","land":"Hungary","region":"eu","city":"Budapest","clue":"Its name joins two towns on either side of the Danube.","fact":"It is famous for its warm baths fed by hot springs."},
+{"id":"cz","land":"Czechia","region":"eu","city":"Prague","clue":"It has a medieval clock with moving figures.","fact":"That clock has been running since 1410."},
+{"id":"vn","land":"Vietnam","region":"as","city":"Hanoi","clue":"It is in the north of the country, on the Red River.","fact":"Its name means \"inside the river\"."},
+{"id":"cl","land":"Chile","region":"am","city":"Santiago","clue":"From this city you can see the snowy Andes mountains.","fact":"Its name is Spanish for Saint James."},
+{"id":"jm","land":"Jamaica","region":"am","city":"Kingston","clue":"Its name sounds like a place for a king.","fact":"Reggae star Bob Marley lived in this city."},
+{"id":"is","land":"Iceland","region":"eu","city":"Reykjavik","clue":"Its name means \"smoky bay\".","fact":"It is the northernmost capital of any independent country."}
+]},
+{"name":"World explorer","points":50,"items":[
+{"id":"co","land":"Colombia","region":"am","city":"Bogotá","clue":"It is high in the Andes, and its name ends with a strong \"ta\".","fact":"Every Sunday, many of its main streets close to cars so people can cycle."},
+{"id":"ec","land":"Ecuador","region":"am","city":"Quito","clue":"This mountain city is very close to the equator.","fact":"It was one of the first two cities to be named a World Heritage Site."},
+{"id":"np","land":"Nepal","region":"as","city":"Kathmandu","clue":"Many climbers stop here on their way to Everest.","fact":"Its old squares are full of temples and palaces."},
+{"id":"pk","land":"Pakistan","region":"as","city":"Islamabad","clue":"It was built in the 1960s to be the new capital.","fact":"Karachi was the capital before it."},
+{"id":"ng","land":"Nigeria","region":"af","city":"Abuja","clue":"It is not Lagos! The name starts with A.","fact":"It took over from Lagos as the capital in 1991."},
+{"id":"gh","land":"Ghana","region":"af","city":"Accra","clue":"This city is on the Gulf of Guinea, on the west coast of Africa.","fact":"Its Black Star Gate celebrates independence, won in 1957."},
+{"id":"ro","land":"Romania","region":"eu","city":"Bucharest","clue":"It is easy to mix up with Budapest.","fact":"Its Palace of the Parliament is one of the heaviest buildings in the world."},
+{"id":"bg","land":"Bulgaria","region":"eu","city":"Sofia","clue":"It is also a girl's name.","fact":"A mountain called Vitosha rises right beside the city."},
+{"id":"ee","land":"Estonia","region":"eu","city":"Tallinn","clue":"Its old town has walls and towers from the Middle Ages.","fact":"It is just across the sea from Helsinki."},
+{"id":"uy","land":"Uruguay","region":"am","city":"Montevideo","clue":"Its name starts like the word \"mountain\".","fact":"The first football World Cup was held here in 1930."}
+]}
+]}

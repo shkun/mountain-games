@@ -11,7 +11,7 @@ test('Where Am I: every drawn place draws in every way to travel',()=>{
   const G=peek('({LM,PROPS,SKY,GROUND,BACK,MODES})'),g=games['where-am-i'],drawn=items(g).filter(p=>p.drawn!==false),grad={addColorStop(){}};assert.ok(drawn.length>=50);
   const ctx=new Proxy({},{get:(o,k)=>k in o?o[k]:/^create.*Gradient$/.test(k)?()=>grad:(...a)=>a.forEach(v=>{if(typeof v=='number')assert.ok(isFinite(v),String(k))}),set:(o,k,v)=>{o[k]=v;return true}});
   drawn.forEach((p,i)=>{assert.ok(G.LM[p.id]&&G.SKY[p.sky]&&G.GROUND[p.ground]&&G.BACK[p.back],p.id);p.props.forEach(x=>assert.ok(G.PROPS[x],x));g.option.choices.forEach(c=>[0,8,20,60].forEach(t=>[0,1,2,3].map(n=>n*2501+i).forEach(look=>g.draw(ctx,p,t,c[0],i,look))))})});
-test('nothing loads from another website, and paths work in any folder',()=>files().filter(f=>/\.(js|css|html)$/.test(f)).forEach(f=>{const s=read(f).replace(/http:\/\/www\.w3\.org\/\S*/g,'');assert.ok(!/https?:\/\//.test(s),f);assert.ok(!/(src|href)="\/|url\(\//.test(s),f)}));
+test('nothing loads from another website, and paths work in any folder',()=>files().filter(f=>/\.(js|css|html)$/.test(f)).forEach(f=>{const s=read(f).replace(/http:\/\/www\.w3\.org\/\S*/g,'').replace(/"source":"https:\/\/commons\.wikimedia\.org\/[^"]*"/g,'');assert.ok(!/https?:\/\//.test(s),f);assert.ok(!/(src|href)="\/|url\(\//.test(s),f)}));
 test('no syntax that older TV browsers reject',()=>files().filter(f=>f.endsWith('.js')).forEach(f=>assert.ok(!/\?\.[a-zA-Z_[(]|\?\?|catch\s*\{|\.\.\.\w+\s*[},]|\.(flatMap|flat|replaceAll|replaceChildren|matchAll)\(|Object\.fromEntries|\w\.at\(/.test(read(f)),f)));
 test('no page styles that older TV browsers ignore',()=>{const s=read('style.css').replace(/\/\*[^]*?\*\//g,'');assert.ok(!/grid|[^-]gap:|aspect-ratio:\s*\d+\s*\/\s*\d+\s*;|inset:|clamp\(|[^-]min\(|:is\(|:focus-visible/.test(s))});
 test('US State Capitals: all 50 states are there, each on the map',()=>{const MAP=peek('US_MAP'),all=items(games.states).map(p=>p.state);assert.equal(all.length,50);assert.deepEqual([...all].sort(),Object.keys(MAP).sort());Object.values(MAP).forEach(d=>assert.match(d,/^M[-\d.]+ [-\d.]+L[-\d. LMZ]+Z$/))});
@@ -24,7 +24,7 @@ test('each version of a picture is different',()=>Object.entries(games).filter((
 test('Where Am I: a landmark that comes up again has a different setting, camera, trees and layout',()=>{
   const G=peek('({planScene,SCENES,PROPS,BACK,GROUND,LOOKS})'),g=games['where-am-i'],rand=seeded(12);let n=0;const same={plants:0,layout:0};
   items(g).filter(p=>p.drawn!==false).forEach((p,i)=>{assert.ok(G.SCENES[p.id],p.id);let look=i*97;
-    for(let k=0;k<25;k++){const a=G.planScene(p,look),next=R.pickLook({looks:G.LOOKS},p,look,rand),b=G.planScene(p,next);n++;
+    for(let k=0;k<25;k++){const a=G.planScene(p,look),next=R.pickLook({looks:G.LOOKS},{},look,rand),b=G.planScene(p,next);n++;
       [...a.plants,...a.things,...a.front,...a.afloat,...a.around.map(q=>q[0])].forEach(x=>assert.ok(G.PROPS[x],p.id+' '+x));assert.ok(G.BACK[a.back]&&(G.GROUND[a.ground]||a.ground=='river'||a.ground=='shore')&&G.GROUND[a.bank],p.id+' '+a.back);
       assert.notEqual(a.ground+a.back,b.ground+b.back,p.id);assert.notEqual(look%4,next%4);
       if(a.plants.join()==b.plants.join())same.plants++;if(Math.abs(a.x-b.x)<10&&a.around.length==b.around.length)same.layout++;look=next}});
