@@ -41,7 +41,7 @@ After editing a file by hand, run `npm run data`, then `npm test`. To serve the 
 ### Daily refresh
 `.github/workflows/refresh-data.yml` runs `npm run refresh` every day. Each run:
 - checks every country and state capital against Wikidata
-- adds up to three new flags, three new capitals and fifteen new landmarks with photos
+- adds up to three new flags, three new capitals and twenty new landmarks with photos
 - adds photos of landmarks that so far only had a drawing, as one more version of the picture
 
 Anyone can edit Wikidata, so nothing is taken from it alone. Countries and capitals must match a second source ([world-countries](https://github.com/mledoze/countries)), and a landmark must match the title of its English Wikipedia article. Clues and facts are built from checked values, never copied as free text. Photos need a free licence, and the maker's name is shown. If anything looks wrong, nothing is saved. Lines marked LOOK AT in the run's summary need a person.
